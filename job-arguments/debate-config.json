@@ -1,0 +1,266 @@
+{
+  "note": "Copied from the Panel Backchannel config/panel.json on 2026-12-11 (read-only copy). The CSV gives issue ids and labels; this adds descriptions, families and the aspects.",
+  "panel_title": "Governance in the Information Systems Research Community: Quo Vadis?",
+  "phases": [
+    {
+      "id": "opening",
+      "label": "Opening",
+      "debate": "debate_1"
+    },
+    {
+      "id": "r1_statements",
+      "label": "Debate 1 — Panel statements",
+      "debate": "debate_1"
+    },
+    {
+      "id": "r1_audience",
+      "label": "Debate 1 — Discussion with the audience",
+      "debate": "debate_1"
+    },
+    {
+      "id": "r2_statements",
+      "label": "Debate 2 — Panel statements",
+      "debate": "debate_2"
+    },
+    {
+      "id": "r2_audience",
+      "label": "Debate 2 — Discussion with the audience",
+      "debate": "debate_2"
+    },
+    {
+      "id": "closing",
+      "label": "Closing",
+      "debate": "debate_2"
+    }
+  ],
+  "debates": [
+    {
+      "id": "debate_1",
+      "title": "Governance for Autonomy vs Integration",
+      "aspects": {
+        "a": "Autonomy",
+        "b": "Integration with academic fields, industry and AI"
+      },
+      "instit_action": {
+        "id": "d1_ia",
+        "label": "Instit-Action",
+        "families": [
+          "d1_t1",
+          "d1_t6"
+        ]
+      },
+      "issues": [
+        {
+          "id": "d1_t1",
+          "label": "Institutions",
+          "description": "Governance of institutions: associations, journals, conferences, universities, departments",
+          "family": null
+        },
+        {
+          "id": "d1_t2",
+          "label": "Associations",
+          "description": "Governance of academic associations",
+          "family": "d1_t1"
+        },
+        {
+          "id": "d1_t3",
+          "label": "Journals",
+          "description": "Governance of journals",
+          "family": "d1_t1"
+        },
+        {
+          "id": "d1_t4",
+          "label": "Conferences",
+          "description": "Governance of conferences",
+          "family": "d1_t1"
+        },
+        {
+          "id": "d1_t15",
+          "label": "Universities",
+          "description": "Governance of universities",
+          "family": "d1_t1"
+        },
+        {
+          "id": "d1_t5",
+          "label": "Departments",
+          "description": "Governance of departments",
+          "family": "d1_t1"
+        },
+        {
+          "id": "d1_t6",
+          "label": "Action",
+          "description": "Governance of action: research, teaching, practice & development, social action",
+          "family": null
+        },
+        {
+          "id": "d1_t7",
+          "label": "Research",
+          "description": "Research and its application: autonomy vs integration",
+          "family": "d1_t6"
+        },
+        {
+          "id": "d1_t8",
+          "label": "Teaching",
+          "description": "Teaching: autonomy vs integration",
+          "family": "d1_t6"
+        },
+        {
+          "id": "d1_t9",
+          "label": "Practice",
+          "description": "Practice & development: autonomy vs integration",
+          "family": "d1_t6"
+        },
+        {
+          "id": "d1_t10",
+          "label": "Social action",
+          "description": "Social action: autonomy vs integration",
+          "family": "d1_t6"
+        },
+        {
+          "id": "d1_t11",
+          "label": "People-centered",
+          "description": "For example: career development, digital divide, welfare",
+          "family": null
+        },
+        {
+          "id": "d1_t12",
+          "label": "Feasibility",
+          "description": "Feasibility and necessary infrastructure",
+          "family": null
+        },
+        {
+          "id": "d1_t13",
+          "label": "Change",
+          "description": "Incremental vs radical change",
+          "family": null
+        },
+        {
+          "id": "d1_t14",
+          "label": "Who decides",
+          "description": "In what forum and how are governance decisions made, e.g., is it participative or hierarchical",
+          "family": null
+        },
+        {
+          "id": "uncategorized",
+          "label": "Other",
+          "description": "Does not fit any predefined issue.",
+          "family": null
+        }
+      ]
+    },
+    {
+      "id": "debate_2",
+      "title": "Governance for Performance vs Shared Values",
+      "aspects": {
+        "a": "Performance",
+        "b": "Shared values (equivalent to values: fairness, equity and trustworthiness)"
+      },
+      "instit_action": {
+        "id": "d2_ia",
+        "label": "Instit-Action",
+        "families": [
+          "d2_t1",
+          "d2_t6"
+        ]
+      },
+      "issues": [
+        {
+          "id": "d2_t1",
+          "label": "Institutions",
+          "description": "Governance of institutions: associations, journals, conferences, universities, departments",
+          "family": null
+        },
+        {
+          "id": "d2_t2",
+          "label": "Associations",
+          "description": "Governance of academic associations",
+          "family": "d2_t1"
+        },
+        {
+          "id": "d2_t3",
+          "label": "Journals",
+          "description": "Governance of journals",
+          "family": "d2_t1"
+        },
+        {
+          "id": "d2_t4",
+          "label": "Conferences",
+          "description": "Governance of conferences",
+          "family": "d2_t1"
+        },
+        {
+          "id": "d2_t15",
+          "label": "Universities",
+          "description": "Governance of universities",
+          "family": "d2_t1"
+        },
+        {
+          "id": "d2_t5",
+          "label": "Departments",
+          "description": "Governance of departments",
+          "family": "d2_t1"
+        },
+        {
+          "id": "d2_t6",
+          "label": "Action",
+          "description": "Governance of action: research, teaching, practice & development, social action",
+          "family": null
+        },
+        {
+          "id": "d2_t7",
+          "label": "Research",
+          "description": "Research: performance and values",
+          "family": "d2_t6"
+        },
+        {
+          "id": "d2_t8",
+          "label": "Teaching",
+          "description": "Teaching: performance and values",
+          "family": "d2_t6"
+        },
+        {
+          "id": "d2_t9",
+          "label": "Practice",
+          "description": "Practice & development: performance and values",
+          "family": "d2_t6"
+        },
+        {
+          "id": "d2_t10",
+          "label": "Social action",
+          "description": "Social action: performance and values",
+          "family": "d2_t6"
+        },
+        {
+          "id": "d2_t11",
+          "label": "People-centered",
+          "description": "For example: career development, digital divide, welfare",
+          "family": null
+        },
+        {
+          "id": "d2_t12",
+          "label": "AI impact",
+          "description": "AI’s impact on governance",
+          "family": null
+        },
+        {
+          "id": "d2_t13",
+          "label": "Change",
+          "description": "Incremental vs radical change",
+          "family": null
+        },
+        {
+          "id": "d2_t14",
+          "label": "Who decides",
+          "description": "In what forum and how are governance decisions made, e.g., is it participative or hierarchical",
+          "family": null
+        },
+        {
+          "id": "uncategorized",
+          "label": "Other",
+          "description": "Does not fit any predefined issue.",
+          "family": null
+        }
+      ]
+    }
+  ]
+}

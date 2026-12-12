@@ -1,0 +1,780 @@
+{
+  "job": "find-arguments",
+  "made_at": "2026-12-11T23:00:10.974Z",
+  "source": "debate-1.csv",
+  "debate": {
+    "id": "debate_1",
+    "title": "Governance for Autonomy vs Integration",
+    "aspects": {
+      "a": "Autonomy",
+      "b": "Integration with academic fields, industry and AI"
+    }
+  },
+  "settings": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "splitConfidence": 0.8,
+    "audienceLevels": [
+      "strong"
+    ]
+  },
+  "usage": {
+    "calls": 9,
+    "input": 30132,
+    "output": 7115,
+    "failed": 0
+  },
+  "arguments": [
+    {
+      "id": "A1",
+      "name": "Jointly governed tracks bridging fields for social action",
+      "claim": "Our journals, conferences and associations should create jointly governed tracks, special issues and agreements with neighbouring fields, with contributors' accountability agreed in advance, so that they become a bridge for social action rather than a boundary.",
+      "reasons": [
+        "Social action problems are shared with policymakers, citizens and other disciplines, so integration is not optional.",
+        "Making each contributor's role accountable and visible preserves autonomy while integrating, with thresholds suited to each research genre.",
+        "Governance must be enforceable in practice, backed by secure infrastructure and legal agreements, or it is only symbolic."
+      ],
+      "issues": [
+        {
+          "id": "d1_t10",
+          "label": "Social action"
+        },
+        {
+          "id": "d1_t3",
+          "label": "Journals"
+        },
+        {
+          "id": "d1_t4",
+          "label": "Conferences"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 1,
+      "made_at": "2026-12-11T19:06:48.076Z",
+      "evidence": "So I propose joint tracks and joint special issues with neighbouring fields, governed together rather than by us alone.",
+      "source": {
+        "at_mic_id": "c8ab34dd-aa00-45db-aa55-4836fe3e5d91",
+        "first_row_id": "8291e935-4d17-48af-8b4d-d8886055a2eb"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A2",
+      "name": "Autonomy by default, integration governed case-by-case",
+      "claim": "Academic autonomy in research and teaching should be the default, with industry integration allowed case by case under data and independence rules set in advance by departments and associations.",
+      "reasons": [
+        "Industry integration brings valuable data, real problems and funding, but also partner agendas over questions, results and tools",
+        "Teaching built around vendors makes students users of someone else's agenda rather than critical questioners of systems",
+        "Individual researchers and teachers are usually in a weak position to refuse partner terms"
+      ],
+      "issues": [
+        {
+          "id": "d1_t7",
+          "label": "Research"
+        },
+        {
+          "id": "d1_t8",
+          "label": "Teaching"
+        },
+        {
+          "id": "d1_t14",
+          "label": "Who decides"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 2,
+      "made_at": "2026-12-11T19:08:01.055Z",
+      "evidence": "So my position is that autonomy should be the default, and integration a choice we govern case by case.",
+      "source": {
+        "at_mic_id": "7c6e6ae1-8877-4cff-b3c5-a5f32ed64d5d",
+        "first_row_id": "37dc491c-397d-49e6-8b01-7380d68171a2"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A3",
+      "name": "Associations supporting departments facing mergers",
+      "claim": "IS associations should treat departments as part of what they govern and help them negotiate mergers, so that integration happens from a position of strength rather than as absorption.",
+      "reasons": [
+        "Mergers are decided top-down by deans or executives, and each department faces them alone without shared experience",
+        "Mergers decided without IS input can erase the degree name, absorb courses and redirect hiring lines, hurting early career and teaching staff most",
+        "Associations could share restructuring experience, evidence on graduates, a statement of the discipline and advisers"
+      ],
+      "issues": [
+        {
+          "id": "d1_t5",
+          "label": "Departments"
+        },
+        {
+          "id": "d1_t2",
+          "label": "Associations"
+        },
+        {
+          "id": "d1_t14",
+          "label": "Who decides"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 3,
+      "made_at": "2026-12-11T19:09:19.675Z",
+      "evidence": "Our associations could support departments in those negotiations, instead of leaving each one to face them alone.",
+      "source": {
+        "at_mic_id": "fe44d5a7-b0e0-4ab8-9d12-4764e7b830b1",
+        "first_row_id": "0f677cee-27d1-476a-87d0-628210fb5538"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A4",
+      "name": "Hybrid governance as a bridge for AI",
+      "claim": "Because AI tools that shape research and teaching are controlled by industry, the IS community should build jointly governed partnerships with industry, government and other fields, on its own rules, rather than guarding autonomy at a distance.",
+      "reasons": [
+        "Key AI resources (data, models, computing, funding) now lie outside academia, so distance no longer gives independence",
+        "Integration through joint labs, association-negotiated access agreements, standards seats and alliances gives the field a voice",
+        "Industry dominance can be contained by rules on funding transparency, publication independence and knowledge validation"
+      ],
+      "issues": [
+        {
+          "id": "d1_t6",
+          "label": "Action"
+        },
+        {
+          "id": "d1_t7",
+          "label": "Research"
+        },
+        {
+          "id": "d1_t2",
+          "label": "Associations"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 4,
+      "made_at": "2026-12-11T19:10:27.056Z",
+      "evidence": "governance now has to work as a bridge, and that the bridge is being built with us or without us.",
+      "source": {
+        "at_mic_id": "91f1a943-e794-4240-a94c-a595a9e4ea6a",
+        "first_row_id": "5f83e2ca-ecda-4d8e-959d-83f9a703abe4"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A5",
+      "name": "Research dependence on industry-held data",
+      "claim": "Because the data IS research needs is held by industry, access to industry data should be governed as a distinct concern rather than as a side condition of integration.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d1_t7",
+          "label": "Research"
+        },
+        {
+          "id": "d1_t9",
+          "label": "Practice"
+        }
+      ],
+      "aspect": "B",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:10:24.742Z",
+      "beyond": "A2 treats industry data only as a condition to regulate when integration is allowed case by case. This message holds that research actually depends on industry data, so access to it needs governance attention of its own.",
+      "source": {
+        "message_id": "bc980607-9b6a-415a-8182-b0fa8e35c078"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A2",
+          "relation": "extends"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Sustaining social action partnerships beyond grants",
+      "claim": "Social action partnerships with NGOs collapse when grant funding ends, so governance must assign who sustains them beyond the project's funding.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d1_t10",
+          "label": "Social action"
+        },
+        {
+          "id": "d1_t12",
+          "label": "Feasibility"
+        }
+      ],
+      "aspect": "B",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:11:29.031Z",
+      "beyond": "A1 proposes jointly governed tracks and agreements bridging fields for social action; this adds that such social action work with NGOs is not feasible without ongoing responsibility and resourcing after grants end.",
+      "source": {
+        "message_id": "218008ef-8a6d-47a7-bd1c-4bec7094d2c1"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A1",
+          "relation": "qualifies"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Industry conference tracks as decoration",
+      "claim": "Conference industry tracks draw crowds but produce rarely cited papers, so they risk being symbolic decoration rather than real integration with practice.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d1_t4",
+          "label": "Conferences"
+        },
+        {
+          "id": "d1_t9",
+          "label": "Practice"
+        }
+      ],
+      "aspect": "B",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:14:06.776Z",
+      "beyond": "It adds evidence that existing conference tracks with industry yield little scholarly impact, questioning whether track-based bridges actually integrate practice.",
+      "source": {
+        "message_id": "35d0ae9a-a56c-4a0a-8d1c-fece2caef978"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A1",
+          "relation": "challenges"
+        },
+        {
+          "argument_id": "A4",
+          "relation": "qualifies"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "message_id": "0667490c-9e94-4382-8610-74edb23fa004",
+      "sent_at": "2026-12-11T19:08:45.440Z",
+      "argument_id": "A1",
+      "relation": "asks_about",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.8,
+      "new_argument": null
+    },
+    {
+      "message_id": "bc980607-9b6a-415a-8182-b0fa8e35c078",
+      "sent_at": "2026-12-11T19:10:24.742Z",
+      "argument_id": "A2",
+      "relation": "extends",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.6,
+      "new_argument": "A5"
+    },
+    {
+      "message_id": "218008ef-8a6d-47a7-bd1c-4bec7094d2c1",
+      "sent_at": "2026-12-11T19:11:29.031Z",
+      "argument_id": "A1",
+      "relation": "qualifies",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.55,
+      "new_argument": "A6"
+    },
+    {
+      "message_id": "35d0ae9a-a56c-4a0a-8d1c-fece2caef978",
+      "sent_at": "2026-12-11T19:14:06.776Z",
+      "argument_id": "A1",
+      "relation": "challenges",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.6,
+      "new_argument": "A7"
+    },
+    {
+      "message_id": "35d0ae9a-a56c-4a0a-8d1c-fece2caef978",
+      "sent_at": "2026-12-11T19:14:06.776Z",
+      "argument_id": "A4",
+      "relation": "qualifies",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.4,
+      "new_argument": "A7"
+    }
+  ],
+  "audit": {
+    "statements": [
+      {
+        "statement": 1,
+        "presented_at": "2026-12-11T19:06:48.076Z",
+        "words": 459,
+        "chunks": 12,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A1"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Jointly governed tracks bridging fields for social action",
+            "claim": "Our journals, conferences and associations should create jointly governed tracks, special issues and agreements with neighbouring fields, with contributors' accountability agreed in advance, so that they become a bridge for social action rather than a boundary.",
+            "reasons": [
+              "Social action problems are shared with policymakers, citizens and other disciplines, so integration is not optional.",
+              "Making each contributor's role accountable and visible preserves autonomy while integrating, with thresholds suited to each research genre.",
+              "Governance must be enforceable in practice, backed by secure infrastructure and legal agreements, or it is only symbolic."
+            ],
+            "issues": [
+              "d1_t10",
+              "d1_t3",
+              "d1_t4"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "So I propose joint tracks and joint special issues with neighbouring fields, governed together rather than by us alone."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.25,
+          "split": [
+            {
+              "name": "Jointly governed tracks bridging fields for social action",
+              "claim": "Our journals, conferences and associations should create jointly governed tracks, special issues and agreements with neighbouring fields, with contributors' accountability agreed in advance, so that they become a bridge for social action rather than a boundary.",
+              "reasons": [
+                "Social action problems are shared with policymakers, citizens and other disciplines, so integration is not optional.",
+                "Making each contributor's role accountable and visible preserves autonomy while integrating, with thresholds suited to each research genre.",
+                "Governance must be enforceable in practice, backed by secure infrastructure and legal agreements, or it is only symbolic."
+              ],
+              "issues": [
+                "d1_t10",
+                "d1_t3",
+                "d1_t4"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "So I propose joint tracks and joint special issues with neighbouring fields, governed together rather than by us alone."
+            }
+          ],
+          "why": "The points on accountability, genre-specific thresholds and enforceability are premises and conditions that lead, signalled by 'So I propose', to one final proposal for jointly governed institutions. The statement is therefore a single chained argument."
+        }
+      },
+      {
+        "statement": 2,
+        "presented_at": "2026-12-11T19:08:01.055Z",
+        "words": 475,
+        "chunks": 12,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A2"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Autonomy by default, integration governed case-by-case",
+            "claim": "Academic autonomy in research and teaching should be the default, with industry integration allowed case by case under data and independence rules set in advance by departments and associations.",
+            "reasons": [
+              "Industry integration brings valuable data, real problems and funding, but also partner agendas over questions, results and tools",
+              "Teaching built around vendors makes students users of someone else's agenda rather than critical questioners of systems",
+              "Individual researchers and teachers are usually in a weak position to refuse partner terms"
+            ],
+            "issues": [
+              "d1_t7",
+              "d1_t8",
+              "d1_t14"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "So my position is that autonomy should be the default, and integration a choice we govern case by case."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.25,
+          "split": [
+            {
+              "name": "Autonomy by default, integration governed case-by-case",
+              "claim": "Academic autonomy in research and teaching should be the default, with industry integration allowed case by case under data and independence rules set in advance by departments and associations.",
+              "reasons": [
+                "Industry integration brings valuable data, real problems and funding, but also partner agendas over questions, results and tools",
+                "Teaching built around vendors makes students users of someone else's agenda rather than critical questioners of systems",
+                "Individual researchers and teachers are usually in a weak position to refuse partner terms"
+              ],
+              "issues": [
+                "d1_t7",
+                "d1_t8",
+                "d1_t14"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "So my position is that autonomy should be the default, and integration a choice we govern case by case."
+            }
+          ],
+          "why": "The statement is a chain. It weighs the benefits and risks of integration in research, then uses teaching as a further case of partner agendas. Both lead to one summarised position: autonomy as the default, with integration governed by rules set in advance at department and association level. The teaching point feeds that final claim, and the speaker gives no explicit marker of a separate claim."
+        }
+      },
+      {
+        "statement": 3,
+        "presented_at": "2026-12-11T19:09:19.675Z",
+        "words": 444,
+        "chunks": 11,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A3"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Associations supporting departments facing mergers",
+            "claim": "IS associations should treat departments as part of what they govern and help them negotiate mergers, so that integration happens from a position of strength rather than as absorption.",
+            "reasons": [
+              "Mergers are decided top-down by deans or executives, and each department faces them alone without shared experience",
+              "Mergers decided without IS input can erase the degree name, absorb courses and redirect hiring lines, hurting early career and teaching staff most",
+              "Associations could share restructuring experience, evidence on graduates, a statement of the discipline and advisers"
+            ],
+            "issues": [
+              "d1_t5",
+              "d1_t2",
+              "d1_t14"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "Our associations could support departments in those negotiations, instead of leaving each one to face them alone."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.15,
+          "split": [
+            {
+              "name": "Associations supporting departments facing mergers",
+              "claim": "IS associations should treat departments as part of what they govern and help them negotiate mergers, so that integration happens from a position of strength rather than as absorption.",
+              "reasons": [
+                "Mergers are decided top-down by deans or executives, and each department faces them alone without shared experience",
+                "Mergers decided without IS input can erase the degree name, absorb courses and redirect hiring lines, hurting early career and teaching staff most",
+                "Associations could share restructuring experience, evidence on graduates, a statement of the discipline and advisers"
+              ],
+              "issues": [
+                "d1_t5",
+                "d1_t2",
+                "d1_t14"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "Our associations could support departments in those negotiations, instead of leaving each one to face them alone."
+            }
+          ],
+          "why": "The statement is one chain. The problem of top-down mergers, the governance gap, the concrete support associations could give and the risks to people all lead to one final claim: associations should help departments integrate from strength. The people-side remark changes the topic but supports the same claim rather than adding an independent one."
+        }
+      },
+      {
+        "statement": 4,
+        "presented_at": "2026-12-11T19:10:27.056Z",
+        "words": 453,
+        "chunks": 11,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A4"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Hybrid governance as a bridge for AI",
+            "claim": "Because AI tools that shape research and teaching are controlled by industry, the IS community should build jointly governed partnerships with industry, government and other fields, on its own rules, rather than guarding autonomy at a distance.",
+            "reasons": [
+              "Key AI resources (data, models, computing, funding) now lie outside academia, so distance no longer gives independence",
+              "Integration through joint labs, association-negotiated access agreements, standards seats and alliances gives the field a voice",
+              "Industry dominance can be contained by rules on funding transparency, publication independence and knowledge validation"
+            ],
+            "issues": [
+              "d1_t6",
+              "d1_t7",
+              "d1_t2"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "governance now has to work as a bridge, and that the bridge is being built with us or without us."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.15,
+          "split": [
+            {
+              "name": "Hybrid governance as a bridge for AI",
+              "claim": "Because AI tools that shape research and teaching are controlled by industry, the IS community should build jointly governed partnerships with industry, government and other fields, on its own rules, rather than guarding autonomy at a distance.",
+              "reasons": [
+                "Key AI resources (data, models, computing, funding) now lie outside academia, so distance no longer gives independence",
+                "Integration through joint labs, association-negotiated access agreements, standards seats and alliances gives the field a voice",
+                "Industry dominance can be contained by rules on funding transparency, publication independence and knowledge validation"
+              ],
+              "issues": [
+                "d1_t6",
+                "d1_t7",
+                "d1_t2"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "governance now has to work as a bridge, and that the bridge is being built with us or without us."
+            }
+          ],
+          "why": "The statement is one chain: AI has moved key resources outside academia, so old-style autonomy fails, so hybrid governance with its own safeguards is needed. The concrete proposals, the rebuttal of the objection and the field's expertise all support that final claim."
+        }
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "6b8345ad-45f9-4ac6-836e-8dcf519e5b1a",
+        "sent_at": "2026-12-11T19:06:36.742Z",
+        "text": "Joint degrees with computer science and management need their own issue: who designs them, and who owns them?",
+        "ticked": "Action",
+        "got_mic": true,
+        "signals": {
+          "exchange": "Its sender got the mic at 19:11:56; no panelist answered in the same exchange.",
+          "timing": "When it was sent, the chair had the mic.",
+          "issues": "no argument above shares its issues"
+        },
+        "decision": "not_an_argument",
+        "new_argument": null,
+        "related": [],
+        "answer": {
+          "has_claim": false,
+          "claim_reading": "The message asks for a new issue on joint degrees with computer science and management and poses open questions about who designs and owns them; it takes no position on the answer.",
+          "decision": "not_an_argument",
+          "related": [],
+          "new_argument": {
+            "name": "",
+            "claim": "",
+            "beyond": "",
+            "issues": [],
+            "aspect": "neither"
+          },
+          "why": "This is a request to add an issue to the list, framed as open questions about the design and ownership of joint degrees. It asserts no position, and there are no earlier arguments for it to address."
+        }
+      },
+      {
+        "message_id": "0667490c-9e94-4382-8610-74edb23fa004",
+        "sent_at": "2026-12-11T19:08:45.440Z",
+        "text": "Should our top journals publish joint special issues with computer science journals, under shared editors?",
+        "ticked": "Journals, Change",
+        "got_mic": true,
+        "signals": {
+          "exchange": "Its sender got the mic at 19:12:13. In the same exchange, a panelist then answered: \"Doctoral students face conflicting demands to specialise and be interdisciplinary; programs should be co-governed with neighbouring fields through joint supervision, coursework, and consortia.\" (that panelist's own statement made A3); and a panelist then answered: \"Industry partners could co-supervise doctoral students if agreements secure student ownership of research questions, freedom to publish unwelcome findings, and pre-settled data arrangements.\" (that panelist's own statement made A2).",
+          "timing": "When it was sent, a panelist was presenting the statement that had so far made A2.",
+          "issues": "A1 (Journals)"
+        },
+        "decision": "not_an_argument",
+        "new_argument": null,
+        "related": [
+          {
+            "argument_id": "A1",
+            "relation": "asks_about",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "answer": {
+          "has_claim": false,
+          "claim_reading": "A genuine question asking whether top IS journals should run joint special issues with computer science journals under shared editors; it takes no position itself.",
+          "decision": "not_an_argument",
+          "related": [
+            {
+              "argument_id": "A1",
+              "relation": "asks_about",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.8
+            }
+          ],
+          "new_argument": {
+            "name": "",
+            "claim": "",
+            "beyond": "",
+            "issues": [],
+            "aspect": "neither"
+          },
+          "why": "The message is an open question, not a stated position, so it is not an argument. It asks about the jointly governed special issues with neighbouring fields proposed in A1. The timing signal points to A2 and the exchange answers concern doctoral programs, but neither matches its content."
+        }
+      },
+      {
+        "message_id": "bc980607-9b6a-415a-8182-b0fa8e35c078",
+        "sent_at": "2026-12-11T19:10:24.742Z",
+        "text": "Industry holds the data we need for our research. Access to it deserves its own issue.",
+        "ticked": "Action",
+        "got_mic": true,
+        "signals": {
+          "exchange": "Its sender got the mic at 19:14:06. In the same exchange, a panelist then answered: \"Integration requires community-designed governance; associations should now draft and publish rules on data sharing, ownership, independence and disputes so researchers needn't negotiate alone.\" (that panelist's own statement made A4).",
+          "timing": "When it was sent, a panelist was presenting the statement that had so far made no argument yet.",
+          "issues": "A1 (Action), A2 (Action)"
+        },
+        "decision": "builds_on",
+        "new_argument": "A5",
+        "related": [
+          {
+            "argument_id": "A2",
+            "relation": "extends",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.6
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "IS research depends on data held by industry, so securing access to that data is a governance concern in its own right; the request to list it as a separate issue is not itself the claim.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A2",
+              "relation": "extends",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.6
+            }
+          ],
+          "new_argument": {
+            "name": "Research dependence on industry-held data",
+            "claim": "Because the data IS research needs is held by industry, access to industry data should be governed as a distinct concern rather than as a side condition of integration.",
+            "beyond": "A2 treats industry data only as a condition to regulate when integration is allowed case by case. This message holds that research actually depends on industry data, so access to it needs governance attention of its own.",
+            "issues": [
+              "d1_t7",
+              "d1_t9"
+            ],
+            "aspect": "B"
+          },
+          "why": "The message asserts that research depends on industry-held data and that access to it needs dedicated governance, which goes beyond A2's case-by-case data rules. The timing and exchange signals point to a later panelist's argument rather than to A1 or A3."
+        }
+      },
+      {
+        "message_id": "218008ef-8a6d-47a7-bd1c-4bec7094d2c1",
+        "sent_at": "2026-12-11T19:11:29.031Z",
+        "text": "Social action projects with NGOs die when the grant ends. Who keeps them going?",
+        "ticked": "Social action, Feasibility",
+        "got_mic": false,
+        "signals": {
+          "exchange": "Its sender did not get the mic.",
+          "timing": "Nobody had the mic when it was sent.",
+          "issues": "A1 (Social action), A4 (Social action, Action)"
+        },
+        "decision": "builds_on",
+        "new_argument": "A6",
+        "related": [
+          {
+            "argument_id": "A1",
+            "relation": "qualifies",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.55
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Social action projects run with NGOs are not sustainable because they collapse once grant funding ends, and nobody is responsible for keeping them going.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A1",
+              "relation": "qualifies",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.55
+            }
+          ],
+          "new_argument": {
+            "name": "Sustaining social action partnerships beyond grants",
+            "claim": "Social action partnerships with NGOs collapse when grant funding ends, so governance must assign who sustains them beyond the project's funding.",
+            "beyond": "A1 proposes jointly governed tracks and agreements bridging fields for social action; this adds that such social action work with NGOs is not feasible without ongoing responsibility and resourcing after grants end.",
+            "issues": [
+              "d1_t10",
+              "d1_t12"
+            ],
+            "aspect": "B"
+          },
+          "why": "The message asserts that NGO social action projects die when grants end, which raises a feasibility condition on A1's bridging arrangements for social action. It adds a new point: someone must be responsible for sustaining these partnerships."
+        }
+      },
+      {
+        "message_id": "35d0ae9a-a56c-4a0a-8d1c-fece2caef978",
+        "sent_at": "2026-12-11T19:14:06.776Z",
+        "text": "Conferences with industry tracks draw bigger crowds, but those papers are rarely cited. Is that integration or decoration?",
+        "ticked": "Conferences, Practice",
+        "got_mic": false,
+        "signals": {
+          "exchange": "Its sender did not get the mic.",
+          "timing": "When it was sent, an audience member had the mic.",
+          "issues": "A1 (Social action, Journals, Conferences, Practice), A2 (Research, Teaching), A3 (Departments, Associations), A4 (Action, Research, Associations, Conferences, Practice), A5 (Research, Practice), A6 (Social action)"
+        },
+        "decision": "builds_on",
+        "new_argument": "A7",
+        "related": [
+          {
+            "argument_id": "A1",
+            "relation": "challenges",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.6
+          },
+          {
+            "argument_id": "A4",
+            "relation": "qualifies",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.4
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Industry tracks at conferences draw larger audiences, but their papers are rarely cited, which suggests they are symbolic decoration rather than genuine integration of practice into research.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A1",
+              "relation": "challenges",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.6
+            },
+            {
+              "argument_id": "A4",
+              "relation": "qualifies",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.4
+            }
+          ],
+          "new_argument": {
+            "name": "Industry conference tracks as decoration",
+            "claim": "Conference industry tracks draw crowds but produce rarely cited papers, so they risk being symbolic decoration rather than real integration with practice.",
+            "beyond": "It adds evidence that existing conference tracks with industry yield little scholarly impact, questioning whether track-based bridges actually integrate practice.",
+            "issues": [
+              "d1_t4",
+              "d1_t9"
+            ],
+            "aspect": "B"
+          },
+          "why": "The rhetorical question asserts that industry tracks are more decoration than integration, which challenges the idea of conference tracks as bridges (A1) and qualifies industry partnership (A4). It adds a new evidence-based claim about the low impact of such tracks."
+        }
+      }
+    ]
+  }
+}

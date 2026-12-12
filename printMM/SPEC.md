@@ -1,0 +1,178 @@
+# Job: Find the arguments of one debate
+
+_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, **one version behind** (see "Not yet in the code") · Last changed: 2026-12-11, night_
+
+> **Changed 2026-12-11, night** (Dov's answers 1–4): a request to add an issue that gives a reason which is itself a claim is an argument (rule 9); questions are listed but never arguments (rules 9 and 16); the panelists' answers in the discussion become arguments when they make a new claim (rules 10–15, a new prompt, `place-answer.md`); the rule that only arguments already made can be related is kept (rule 6).
+>
+> **Changed 2026-12-11, later** (Dov: "any new argument must go beyond previous claims"): an answer is a new argument only when its new claim **builds on** claims already made (rule 12, with Dov's reviewers example); an answer whose claim builds on none is dropped (Dov: "drop"). The independent-claims test is only for splitting a statement (rule 4). To keep the two apart, an audience message related to no argument but to the issues is now called **issues only** (was "independent"; rule 9).
+
+## Purpose
+
+Find every argument made in one debate, for the map of the discussion: the panel's arguments in the four statements, the new claims in the panelists' answers, and the arguments the audience adds with Strong air time. For each argument that builds on another, say which one and what it adds. List the audience's questions apart. The map is per debate, is kept to a minimum, and never shows who made an argument.
+
+## Words
+
+- **Argument:** a claim about one or more of the debate's issues, with any reasons given for it.
+- **Claim:** a position someone takes: something they hold to be true, right, or to be done. A greeting, thanks, or a remark about the session or the technology is not a claim.
+- **Request to add an issue:** not a claim by itself; but when it gives a reason that is itself a claim, it is an argument.
+- **Question:** a message made only of questions, even when it hints at a position. Never an argument; listed apart. A message that states a claim and also asks a question is judged by its claim.
+- **Independent claims** stand on their own. A **chain** (premises, reasons, examples or consequences leading to one final claim) is one argument, whose claim is the final one. This test is used only to decide whether one statement holds more than one argument (rule 4).
+- **Builds on:** a new claim that goes beyond the claims of an established argument: it extends, qualifies, challenges or applies them, for example by answering a question or an objection about them.
+- **Established argument:** one already made, by the panel or the audience, before the item being judged.
+- **Answer:** a panelist's time at the mic in the debate's discussion phase, with their own words.
+
+## Input
+
+1. One **Export CSV** of the Panel Backchannel. Export reactions is not used. **One debate at a time:** if the file holds two, the user chooses one.
+2. `debate-config.json`: the debate's title, its two aspects (A and B), and its issues with their descriptions, their families and Instit-Action (a copy of the Panel Backchannel's `config/panel.json`; the CSV has only the labels).
+
+## Behavior
+
+### No names
+
+1. The panelists' and the chair's names (from `speaker_name` on their rows) are replaced by "a panelist" and "the chair" in every text sent to the AI or written out. The audience's names are never sent. The output keeps row ids only.
+
+### The panel's statements
+
+2. **A statement** is all of one panelist's own words (`utterance` rows with their `speaker_id`) in the debate's statements phase, in time order. The chair's words in between are left out. A time at the mic with no words gives no statement.
+3. **One AI call per statement** (`split-statement.md`). The AI always gives the statement as one argument, and also: any explicit markers, its confidence (0 to 1) that the statement makes two or more independent claims, and the split it sees.
+4. **The default is one argument per statement.** The app, not the AI, decides a split. It splits only when the AI sees more than one claim **and** either:
+   - the speaker explicitly announced a further claim ("another claim I make is…"; a change of topic, or "first, second" for one claim's reasons, doesn't count); or
+   - the AI's confidence is **above 0.8** (a Setting).
+5. So there are at least 4 panel arguments from the statements. Each keeps the time of the chunk where it begins.
+
+### One timeline
+
+6. **After the statements, the Strong messages and the answers are judged together, in time order:** a message by when it was sent, an answer by when the panelist got the mic. Each can be related only to arguments **already made** by then: a statement's argument from the chunk where it begins, and every argument accepted before it. A new argument is established for everything after it. (Kept, Dov, 11 Dec night: the map grows over time.)
+
+### The audience's messages
+
+7. **Candidates:** the debate's audience messages with **Strong** air time (`mic_level` = strong; a Setting), whether or not they got the mic.
+8. **Three signals, worked out by the app** and given to the AI, which decides by the content:
+   - **Exchange:** if the sender got the mic, the panelists who answered in the same exchange, their answers' summaries, and the arguments of those panelists' own statements. The answer may have been meant for an earlier floor speaker.
+   - **Timing:** who held the mic when the message was sent; if a panelist was presenting, the arguments of that statement so far.
+   - **Issues:** the established arguments that share an issue with the message: the same issue, an issue and its family, or Instit-Action with either family.
+   - Also, as a hint: the earlier automatic reading of the message's ideas (`ideas_detail`), when there is one.
+9. **One AI call per message** (`place-message.md`). The AI decides in this order:
+   1. Only questions → **question** (rule 16).
+   2. No claim → **not an argument**. A request to add an issue with no claim as its reason is one of these.
+   3. Related to an established argument with no new claim (it only agrees or repeats) → **adds nothing new**: a link only.
+   4. Related, with a new claim → **builds on**: a new argument stating only what is new, with "beyond" saying what it adds.
+   5. A claim related to no established argument, but about the issues → **issues only**: a new argument (Dov's "second case").
+
+### The panelists' answers
+
+10. **Candidates:** every answer (a panelist's time at the mic in the discussion phase) with at least one word of their own. The chair's words are never arguments.
+11. **What the app gives the AI:** the answer's own words; **what was on the floor** (the row heading the answer's exchange: the audience message whose sender had the mic, the question from the floor, or the message read out from the screen); the established arguments, with those of the same panelist's own statement marked "own statement"; and the established arguments that share an issue with the answer's tags.
+12. **An answer is a new argument only when it goes beyond the claims already made:** its new claim builds on the claims of one or more established arguments (Dov, 11 Dec). Dov's example: a statement claims that people will produce more papers, and therefore we will need more reviewers; an audience member asks how, when reviewers are few and have little time; the answer "we will need to use AI to help reviewers" is a new claim that builds on the statement, so it is a new argument.
+    One AI call per answer (`place-answer.md`). The AI decides in this order:
+    1. No claim (only thanks, agreement, handing the floor back) → **not an argument**.
+    2. Its claim is already made by an established argument, the panelist's own statement included → **adds nothing new**: a link only.
+    3. A new claim that builds on one or more established arguments → **builds on**: a new argument stating only what is new, with "beyond" saying what it adds.
+    4. A claim that builds on no established argument → **unrelated claim**: dropped. It is not on the map and not in the arguments file (Dov, 11 Dec: "drop"); only the report shows the decision, for checking, as for every answer.
+13. **At most one new argument per answer:** its main new claim (Dov agreed, 11 Dec).
+14. A new argument from an answer keeps the time the panelist got the mic.
+15. An answer that builds on an audience argument links the panel to the floor: e.g. a panelist's answer extending the message that was on the floor.
+15a. **An answer to a question** builds on the argument the question was about. A question is never an argument (rule 16), so the answer links to the argument the question addresses, as in the reviewers example (Dov agreed, 11 Dec).
+
+### Questions
+
+16. **Questions are listed, never put on the map as arguments** (Dov, 11 Dec night: "questions add (support or criticize) but I want to keep the map to minimum"). Each question keeps its text, its time, the argument it addresses (if any) and its **lean** towards that argument: supportive, critical or neutral.
+
+### Output
+
+17. **The arguments file** (for the map), one debate:
+    - every **argument**: id, name, claim, reasons (statements only), issues, aspect, origin (panel statement, panel answer, or audience), the time it was made, the rows it came from (row ids, never names), what it builds on (argument ids with the relation), and what it adds ("beyond");
+    - every **link** that is not a new argument: a message or answer that adds nothing new, with the argument it relates to and how;
+    - every **question**: text, time, the argument it addresses, and its lean;
+    - the full record of each AI answer, for checking.
+18. **The report** (to read): the arguments in the order made; each statement's decision and why; then each message and answer in time order, with its signals, decision and why; then the questions.
+
+### The AI
+
+19. **Model:** Claude Opus 5.5 (`claude-opus-5-5`), effort high, its answer in a fixed format (below). If Claude declines a request, a fallback model answers it.
+20. **Calls:** one per statement, one per Strong message and one per answer: about 14 a debate in the samples (4 + 5 + 5), about $0.40 a debate.
+21. **If a call fails,** that statement, message or answer is recorded as failed, and the job goes on.
+
+## The three prompts: blanks and answers
+
+All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title}`, `{aspect A}`, `{aspect B}`, `{issues}` (one line per issue: id · label, "part of" its family when narrower · description).
+
+### `split-statement.md`: one per statement
+
+- **Blanks:** `{statement}` (the words in numbered chunks, one per `utterance` row: "[1] …"); `{tags}` (the labels of the app's issue tags on the statement's words, or "none").
+- **The AI returns:**
+  - `as_one`: the statement as one argument;
+  - `explicit_markers`: a list of chunk number and exact words, possibly empty;
+  - `independent_claims_confidence`: 0 to 1;
+  - `split`: the arguments in order;
+  - `why`: one or two sentences.
+- **Each argument** has:
+  - `name`, `claim`;
+  - `reasons`: up to 3;
+  - `issues`: up to 3 issue ids from the list;
+  - `aspect`: A, B, both or neither;
+  - `starts_at_chunk`;
+  - `evidence`: an exact quote of up to 25 words.
+
+### `place-message.md`: one per Strong message
+
+- **Blanks:**
+  - `{message}`, `{ticked issues}` (labels), `{sent}` (HH:MM:SS), `{phase}` (the phase's label);
+  - `{established}`: one line per argument: id · name · claim · issues · made at · by the panel or the audience;
+  - `{exchange}`, `{timing}`, `{issue matches}` (rule 8, each in one plain sentence);
+  - `{ideas}`: each idea's type, aspect, stance, novelty and wording, or "none".
+- **The AI returns:**
+  - `has_claim`, `claim_reading`;
+  - `decision`: question, not_an_argument, adds_nothing_new, builds_on or issues_only;
+  - `question_lean`: supportive, critical, neutral, or none when not a question;
+  - `related`: a list of `argument_id` (an established id), `relation` (supports, challenges, extends, qualifies, applies or asks_about), `signals` (exchange, timing, issues, content) and `confidence` (0 to 1);
+  - `new_argument`: `name`, `claim`, `beyond`, `issues`, `aspect`, empty unless builds_on or issues_only;
+  - `why`.
+
+### `place-answer.md`: one per answer
+
+- **Blanks:**
+  - `{answer}`: the panelist's own words in the answer;
+  - `{on the floor}`: the text of the row heading the answer's exchange, saying what it is: "the message of an audience member at the mic", "a question from the floor repeated by the chair" or "a message read out from the screen", or "nothing yet";
+  - `{start}`, `{end}`: HH:MM:SS;
+  - `{established}`: as for messages, with "own statement" on the same panelist's statement arguments;
+  - `{issue matches}`.
+- **The AI returns:**
+  - `has_claim`, `claim_reading`;
+  - `decision`: not_an_argument, adds_nothing_new, builds_on or unrelated_claim;
+  - `related`: a list of `argument_id`, `relation` (repeats, supports, challenges, extends, qualifies or applies), `signals` (floor, own statement, issues, content) and `confidence`;
+  - `new_argument` as for messages, empty unless builds_on;
+  - `why`.
+
+### Rules the app applies, not the AI
+
+- The split (rule 4).
+- A new argument is created only with a claim (has_claim true): for a message, builds_on or issues_only; for an answer, builds_on only.
+- An `argument_id` the AI gives that is not established is dropped.
+- Builds_on with no related argument left becomes issues_only for a message, and unrelated_claim for an answer.
+
+## Settings
+
+| Setting | Value | What it does |
+|---|---|---|
+| `model` | `claude-opus-5-5` | The AI |
+| `effort` | `high` | How hard it thinks |
+| `splitConfidence` | 0.8 | A statement splits without an explicit marker only above this |
+| `audienceLevels` | `strong` | Which air time makes a message a candidate |
+
+## Not yet in the code
+
+`find-arguments.mjs` and the results in `out/` are the first version (11 Dec, evening). They do not yet:
+- send the answers (rules 10–15, `place-answer.md`);
+- judge messages and answers on one timeline (rule 6);
+- know the question decision and its lean (rules 9 and 16), or `question_lean` in the message answer;
+- use the name issues_only (it still says independent).
+
+The prompts are the new ones, so the old script would now ask for a `question_lean` it doesn't read, and it never fills `place-answer.md`.
+
+## Open questions and known gaps
+
+- **"Made only of questions"** (rule 9, Dov agreed): a rhetorical question alone ("Is that integration or decoration?") is a question, not an argument, to keep the map small. A message that states a claim before its question is judged by the claim.
+- The **issues signal** is broad: a message ticking a family in general (e.g. Institutions) matches every argument with any of its narrower issues.
+- In the first version, all 8 sample statements gave one argument each (confidence 0.15 to 0.35). The split was tested on two test copies that glue two statements together: the announced one split on the marker, the unannounced one at confidence 0.85, close to 0.8.

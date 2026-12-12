@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Secrets: never commit a key
+.env
+.env.*
+
+# Office lock files (created while a .docx is open in Word)
+~$*
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

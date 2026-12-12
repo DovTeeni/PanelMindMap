@@ -1,0 +1,9 @@
+{
+  "name": "panelmindmap-find-arguments",
+  "private": true,
+  "type": "module",
+  "description": "PanelMindMap job: find the arguments of one debate from a Panel Backchannel Export CSV (see SPEC.md)",
+  "scripts": { "arguments": "node find-arguments.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.3.0" }
+}
