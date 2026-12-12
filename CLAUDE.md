@@ -11,7 +11,7 @@ A collective mind map of an expert panel's debate: the arguments made, and how t
 
 - **Phases of the panel:** Introduction (15 min, the chairs), Debate 1 (30 min), Debate 2 (30 min), Conclusion (15 min). Each debate has two phases: **Statements** (15 min, the 4 panelists, one statement each) and **Q&A** (15 min, the audience). In the export: `opening`, `r1_statements`, `r1_audience`, `r2_statements`, `r2_audience`, `closing`.
 - **Statement:** anything the extractor classifies: a panelist's statement, a panelist's answer in the Q&A, or an audience statement (what the older documents call a "message"). Each has a `statement_type`: argument, question or other.
-- **`statement_type` = argument means a new line on the map:** a panelist statement's argument, `builds_on` or `issues_only`. A repeat (`adds_nothing_new`) and an answer's claim that builds on nothing (`unrelated_claim`, dropped) are `other`, though they make a claim (Dov, 12 Dec). The key for the simulated debates is `job-arguments/answer-key.md`.
+- **`statement_type` = argument means a new argument on the map** (a rectangle for a panelist, a circle for the audience): a panelist statement's argument, `builds_on` or `issues_only`. A repeat (`adds_nothing_new`) and an answer's claim that builds on nothing (`unrelated_claim`, dropped) are `other`, though they make a claim (Dov, 12 Dec). The key for the simulated debates is `job-arguments/answer-key.md`.
 - **Argument:** unchanged (a claim about the debate's issues, with any reasons given for it).
 - **One map per debate:** the Introduction and the Conclusion are never mapped, nor anything sent during them.
 - **What the extractor classifies:** the 4 panelist statements, the panelists' answers in the Q&A, and audience statements with **Strong** air time only. Not Maybe, not unrated, and not the questions from the floor or the screen (Dov, 12 Dec: "stick to the strong only").
@@ -27,7 +27,7 @@ A collective mind map of an expert panel's debate: the arguments made, and how t
 
 - `PanelMindMap - finding arguments, for discussion (12 Dec 2026).docx`: the high-level description of the arguments job, for discussion. Section 12 lists the columns used.
 - `job-arguments/SPEC.md`: the exact rules. `job-arguments/prompts/`: the exact words sent to Claude. `find-arguments.mjs`: the code, which can lag behind the spec.
-- `map-table/`: what the map reads (one row per argument, question or other item; 18 columns approved by Dov on 12 Dec), `issues.csv`, and examples with 20-second snapshots. The colleague building the map clusters by issue and refreshes every 20 seconds. On the map, **issues are nodes and arguments are lines** pointing first at their `main_issue`: the app's `argument_issue` rule (Instit-Action, then the family) applied to the argument's two most relevant issues (Dov, 12 Dec). `job-arguments/map-table.mjs` writes it.
+- `map-table/`: what the map reads (one row per argument, question or other item; 18 columns approved by Dov on 12 Dec), `issues.csv`, and examples with 20-second snapshots. The colleague building the map clusters by issue and refreshes every 20 seconds. On the map, **arguments are shapes: rectangles for panelists, circles for the audience** (the map builders, 12 Dec), clustered by issue. Each has a `main_issue`: the app's `argument_issue` rule (Instit-Action, then the family) applied to the argument's two most relevant issues (Dov, 12 Dec). The map builders get two files per debate and join them on `id`: `CleanedMessages-debate2.csv` (the 18 columns) and `Reactions-debate2.csv` (every 👍/👎, with `id` and `reacted_to`). `job-arguments/map-table.mjs` writes both.
 - `sample-data/`: simulated exports only.
 
 ## Rules
@@ -35,5 +35,5 @@ A collective mind map of an expert panel's debate: the arguments made, and how t
 - **Only simulated data** goes in this repository (it's public), never a real export.
 - **Keys:** `.env` at the repository root holds Dov's keys (`ANTHROPIC_API_KEY`, and others for later). It's git-ignored: never commit it, and never print, copy or quote its values. Pass it only to the run that needs it: `node --env-file=.env …`.
 - **No names, ever:** never send a person's name to the AI or write one out ("a panelist", "the chair"; audience by row id).
-- **`main` is protected:** work on a branch and open a pull request. Merging needs one approving review.
+- **`main` is protected:** work on a branch and open a pull request. Merging needs one approving review, except for Dov (repository admin), who may merge without one: `gh pr merge --squash --admin` (Dov, 12 Dec).
 - **Commits** use the GitHub no-reply address set in the repository's git config. In Windows PowerShell, a commit message containing quotation marks gets split into separate arguments: write it to a file and use `git commit -F <file>`.

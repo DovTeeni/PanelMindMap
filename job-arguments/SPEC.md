@@ -1,7 +1,9 @@
 # Job: Find the arguments of one debate
 
-_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, **one version behind** (see "Not yet in the code") · Last changed: 2026-12-11, night_
+_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, **one version behind** (see "Not yet in the code") · Last changed: 2026-12-12_
 
+> **Changed 2026-12-12** (Dov's terms): phases, statement, Q&A, question from the floor, `statement_type`; a statement naming people or a problem the issues leave out is an argument, unlike a request for a new topic (AS2 and AS5 in the answer key).
+>
 > **Changed 2026-12-11, night** (Dov's answers 1–4): a request to add an issue that gives a reason which is itself a claim is an argument (rule 9); questions are listed but never arguments (rules 9 and 16); the panelists' answers in the discussion become arguments when they make a new claim (rules 10–15, a new prompt, `place-answer.md`); the rule that only arguments already made can be related is kept (rule 6).
 >
 > **Changed 2026-12-11, later** (Dov: "any new argument must go beyond previous claims"): an answer is a new argument only when its new claim **builds on** claims already made (rule 12, with Dov's reviewers example); an answer whose claim builds on none is dropped (Dov: "drop"). The independent-claims test is only for splitting a statement (rule 4). To keep the two apart, an audience message related to no argument but to the issues is now called **issues only** (was "independent"; rule 9).
@@ -12,14 +14,18 @@ Find every argument made in one debate, for the map of the discussion: the panel
 
 ## Words
 
+- **Phases** (Dov, 12 Dec): Introduction (15 min, the chairs), Debate 1 (30 min), Debate 2 (30 min), Conclusion (15 min). Each debate has **Statements** (15 min: the 4 panelists, one statement each) and **Q&A** (15 min: the audience). In the export: `opening`, `r1_statements`, `r1_audience`, `r2_statements`, `r2_audience`, `closing`. **One map per debate:** the Introduction and the Conclusion are never mapped, nor anything sent during them.
+- **Statement:** anything this job classifies: a **panelist statement** (one per panelist, in the Statements phase), a panelist's **answer** in the Q&A, or an **audience statement** (was "message") with Strong air time.
 - **Argument:** a claim about one or more of the debate's issues, with any reasons given for it.
 - **Claim:** a position someone takes: something they hold to be true, right, or to be done. A greeting, thanks, or a remark about the session or the technology is not a claim.
-- **Request to add an issue:** not a claim by itself; but when it gives a reason that is itself a claim, it is an argument.
-- **Question:** a message made only of questions, even when it hints at a position. Never an argument; listed apart. A message that states a claim and also asks a question is judged by its claim.
+- **Request to add an issue:** a statement that only asks for a **new topic** to be added, naming what it would cover ("Industry partnerships need their own issue: funding, data access and independence"). Not a claim by itself; but when it gives a reason that is itself a claim, it is an argument. **A statement that says the issues leave out people, or a problem they face** ("None of the issues covers scholars from the Global South: visas, fees and access to data"), **makes a claim**: that the debate should address them. It is an argument.
+- **Question:** an audience statement made only of questions, even when it hints at a position. Never an argument; listed apart. A statement that makes a claim and also asks a question is judged by its claim.
+- **Question from the floor:** an audience question with no statement sent beforehand and no invitation to the mic. Not classified, but an answer may respond to it (rule 11).
 - **Independent claims** stand on their own. A **chain** (premises, reasons, examples or consequences leading to one final claim) is one argument, whose claim is the final one. This test is used only to decide whether one statement holds more than one argument (rule 4).
 - **Builds on:** a new claim that goes beyond the claims of an established argument: it extends, qualifies, challenges or applies them, for example by answering a question or an objection about them.
-- **Established argument:** one already made, by the panel or the audience, before the item being judged.
-- **Answer:** a panelist's time at the mic in the debate's discussion phase, with their own words.
+- **Established argument:** one already made, by a panelist or the audience, before the statement being judged.
+- **Answer:** a panelist's time at the mic in the debate's **Q&A**, with their own words.
+- **`statement_type`:** what the map does with a statement. **argument:** a new argument on the map (a rectangle for a panelist, a circle for the audience): a panelist statement's argument, `builds_on` or `issues_only`. **question:** listed beside the map. **other:** everything else, including a repeat (`adds_nothing_new`) and an answer's claim that builds on nothing (`unrelated_claim`, dropped), though they make a claim (Dov, 12 Dec).
 
 ## Input
 
