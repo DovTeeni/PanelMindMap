@@ -1,0 +1,152 @@
+// PanelMindMap · writes the map table (see map-table/README.md) from the arguments job's result.
+// For now it converts a first-version result (out/<name>-arguments.json); later the job writes the table itself.
+// Also writes the table as it would stand every 20 seconds of the debate (snapshots/HH-MM-SS.csv), to test a
+// map that refreshes every 20 seconds.
+//
+// Usage: node map-table.mjs <out/…-arguments.json> <the export CSV it was made from> --out <folder>
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const SNAPSHOT_SECONDS = 20;
+
+const COLUMNS = [
+  'id', 'statement_type', 'debate', 'time', 'phase', 'origin', 'name', 'claim', 'main_issue', 'family', 'issues',
+  'instit_action', 'aspect', 'links', 'beyond', 'lean', 'air_time', 'source_rows',
+];
+
+// ---- Reading the CSV (same rules as find-arguments.mjs) ----------------------------------------------------
+function parseCsv(text) {
+  text = text.replace(/^﻿/, '');
+  const rows = [];
+  let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; } else q = false;
+      } else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\r') { /* CRLF */ }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  const [head, ...body] = rows;
+  return body.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+}
+
+// ---- Writing: UTF-8, no BOM; written to a temporary file and then renamed, so a reader never sees half a file --
+const csvCell = (v) => (/[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+function writeTable(file, rows) {
+  const text = [COLUMNS, ...rows.map((r) => COLUMNS.map((c) => r[c] ?? ''))].map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
+  fs.writeFileSync(`${file}.tmp`, text, 'utf8');
+  fs.renameSync(`${file}.tmp`, file);
+}
+
+// ---- Main ---------------------------------------------------------------------------------------------------
+const argv = process.argv.slice(2);
+const outIdx = argv.indexOf('--out');
+const [resultFile, exportFile] = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--out');
+if (!resultFile || !exportFile || outIdx < 0 || !argv[outIdx + 1]) {
+  console.error('Usage: node map-table.mjs <out/…-arguments.json> <export.csv> --out <folder>');
+  process.exit(1);
+}
+const outDir = argv[outIdx + 1];
+
+const result = JSON.parse(fs.readFileSync(resultFile, 'utf8'));
+const debateId = result.debate.id;
+const rows = parseCsv(fs.readFileSync(exportFile, 'utf8')).filter((r) => r.debate === debateId);
+const byId = new Map(rows.map((r) => [r.id, r]));
+const t = (s) => Date.parse(s);
+
+// Issues: families and Instit-Action, from debate-config.json.
+const config = JSON.parse(fs.readFileSync(path.join(here, 'debate-config.json'), 'utf8'));
+const debate = config.debates.find((d) => d.id === debateId);
+const family = (id) => debate.issues.find((i) => i.id === id)?.family || null;
+const top = (id) => family(id) || id;
+const IA = debate.instit_action.families;
+const isInstitAction = (ids) => ids.some((i) => top(i) === IA[0]) && ids.some((i) => top(i) === IA[1]);
+
+function phaseOf(panelPhase) {
+  if (panelPhase.endsWith('_statements')) return 'statements';
+  if (panelPhase.endsWith('_audience')) return 'discussion';
+  throw new Error(`Unexpected phase "${panelPhase}"`);
+}
+
+// When a row becomes known (for the snapshots): a statement's arguments when the statement ends; a message when
+// it is sent, but a message sent during a statement waits until that statement ends (it is judged against it).
+const statementTurns = result.arguments.filter((a) => a.origin === 'panel statement').map((a) => byId.get(a.source.at_mic_id));
+const endOfTurn = (turn) => {
+  if (turn.ended_at) return turn.ended_at;
+  const words = rows.filter((r) => r.kind === 'utterance' && r.at_mic_id === turn.id);
+  return words[words.length - 1].timestamp_utc;
+};
+function knownAtOfMessage(sent) {
+  const during = statementTurns.find((turn) => t(turn.timestamp_utc) <= t(sent) && t(sent) < t(endOfTurn(turn)));
+  return during ? endOfTurn(during) : sent;
+}
+
+const links = (list) => list.map((x) => `${x.argument_id}:${x.relation}`).join(';');
+const entries = [];
+
+for (const a of result.arguments) {
+  const ids = a.issues.map((i) => i.id);
+  const main = ids[0] || '';
+  const row = {
+    id: a.id, statement_type: 'argument', debate: debateId, time: a.made_at, origin: a.origin,
+    name: a.name, claim: a.claim, main_issue: main, family: main ? top(main) : '', issues: ids.join(';'),
+    instit_action: isInstitAction(ids) ? 'yes' : 'no', aspect: a.aspect, links: links(a.builds_on), beyond: a.beyond || '',
+  };
+  if (a.origin === 'panel statement') {
+    const turn = byId.get(a.source.at_mic_id);
+    Object.assign(row, { phase: 'statements', air_time: '', source_rows: turn.id, known_at: endOfTurn(turn), order: 0 });
+  } else {
+    const m = byId.get(a.source.message_id);
+    Object.assign(row, { phase: phaseOf(m.panel_phase), air_time: m.mic_level, source_rows: m.id, known_at: knownAtOfMessage(m.timestamp_utc), order: 1 });
+  }
+  entries.push(row);
+}
+
+// Messages judged but not made into an argument: "other" for now (the first version had no question decision).
+for (const r of result.audit.messages.filter((x) => !x.new_argument && !x.error)) {
+  const m = byId.get(r.message_id);
+  entries.push({
+    statement_type: 'other', debate: debateId, time: m.timestamp_utc, phase: phaseOf(m.panel_phase), origin: 'audience',
+    name: '', claim: r.text, main_issue: '', family: '', issues: '', instit_action: '', aspect: '',
+    links: links(r.related), beyond: '', lean: '', air_time: m.mic_level, source_rows: m.id,
+    known_at: knownAtOfMessage(m.timestamp_utc), order: 1,
+  });
+}
+
+// The file grows only at its end: rows in the order they become known. Ids for "other" are given in that order.
+entries.sort((x, y) => t(x.known_at) - t(y.known_at) || x.order - y.order || t(x.time) - t(y.time));
+let nextOther = 1;
+for (const e of entries) if (!e.id) e.id = `O${nextOther++}`;
+for (let i = 1; i < entries.length; i++) {
+  if (t(entries[i].time) < t(entries[i - 1].time)) console.warn(`  note: ${entries[i].id} was made before ${entries[i - 1].id} but becomes known after it`);
+}
+
+// The whole table, then the snapshots: every 20 seconds of the clock, from the debate's first row to its last.
+const snapDir = path.join(outDir, 'snapshots');
+fs.rmSync(snapDir, { recursive: true, force: true });
+fs.mkdirSync(snapDir, { recursive: true });
+writeTable(path.join(outDir, 'map-table.csv'), entries);
+
+const step = SNAPSHOT_SECONDS * 1000;
+const first = Math.ceil(t(rows[0].timestamp_utc) / step) * step;
+const last = Math.ceil(Math.max(...rows.map((r) => t(r.timestamp_utc)), ...entries.map((e) => t(e.known_at))) / step) * step;
+let snapshots = 0;
+for (let at = first; at <= last; at += step) {
+  const name = new Date(at).toISOString().slice(11, 19).replace(/:/g, '-');
+  writeTable(path.join(snapDir, `${name}.csv`), entries.filter((e) => t(e.known_at) <= at));
+  snapshots++;
+}
+
+const count = (type) => entries.filter((e) => e.statement_type === type).length;
+console.log(`${result.debate.title}: ${entries.length} rows (${count('argument')} arguments, ${count('question')} questions, ${count('other')} other)`);
+console.log(`  ${snapshots} snapshots, ${new Date(first).toISOString().slice(11, 19)} to ${new Date(last).toISOString().slice(11, 19)} UTC, every ${SNAPSHOT_SECONDS} s`);
+console.log(`  written: ${outDir}`);

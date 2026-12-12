@@ -1,0 +1,74 @@
+# The map table
+
+What the map reads: **one row per argument, question or other item** of one debate, as the arguments job decided them. Each row is ready to cluster by issue. The map never shows names, and the table holds none.
+
+| File | What it is |
+|---|---|
+| `examples/debate-1/map-table.csv`, `examples/debate-2/map-table.csv` | The whole table for each simulated debate |
+| `examples/debate-N/snapshots/HH-MM-SS.csv` | The table as it stood at that moment (UTC), every 20 seconds of the debate: to test a map that refreshes every 20 seconds |
+| [`issues.csv`](issues.csv) | Every issue's label, family and colors, keyed by id |
+
+CSV, UTF-8 (no BOM). Where a cell holds several values, they're separated by `;`. GitHub shows each file as a table.
+
+## The columns
+
+| # | Column | Values | Example |
+|---|---|---|---|
+| 1 | `id` | `A1`, `A2`… for arguments; `Q1`… for questions; `O1`… for other. **Never changes, never reused** | `A7` |
+| 2 | `statement_type` | `argument`, `question` or `other` | `argument` |
+| 3 | `debate` | `debate_1` or `debate_2` | `debate_2` |
+| 4 | `time` | When it was made, in UTC (ISO 8601): a statement's argument from the moment it begins; a message when it was sent | `2026-12-11T19:20:54.710Z` |
+| 5 | `phase` | `statements` or `discussion` | `statements` |
+| 6 | `origin` | `panel statement`, `panel answer` or `audience` | `audience` |
+| 7 | `name` | The node's label, at most 8 words. Arguments only | Count reviewing work in promotion decisions |
+| 8 | `claim` | One sentence. For a question, the question; for other, the words of the message | Peer reviewing is invisible academic work and should be formally credited in promotion criteria, just as teaching is. |
+| 9 | `main_issue` | **The cluster:** the argument's most relevant issue (an id from `issues.csv`) | `d2_t5` (Departments) |
+| 10 | `family` | The main issue's family; the main issue itself when it has none. For clusters of clusters | `d2_t1` (Institutions) |
+| 11 | `issues` | Up to 3 issue ids, most relevant first: the main issue, then pulls toward other clusters | `d2_t5;d2_t11;d2_t3` |
+| 12 | `instit_action` | `yes` when the issues span both families, Institutions and Action: a candidate to sit between them | `no` |
+| 13 | `aspect` | `A`, `B`, `both` or `neither`: which of the debate's two aspects it's about | `both` |
+| 14 | `links` | The map's lines: `argument id:relation`. For an argument, the arguments it builds on; for a question, the argument it asks about; for other, the argument it relates to without adding anything. Relations: `supports`, `challenges`, `extends`, `qualifies`, `applies`, `repeats`, `asks_about` | `A3:extends;A1:extends` |
+| 15 | `beyond` | What a building-on argument adds to the ones it links to | Extends the call to recognise teaching… |
+| 16 | `lean` | Questions only: `supportive`, `critical` or `neutral` towards the argument they ask about | |
+| 17 | `air_time` | Audience items: `strong` or `maybe` | `strong` |
+| 18 | `source_rows` | Export row ids, to trace a row back: a statement's turn at the mic, or the message | `2e567673-…` |
+
+Columns 7–13 and 15 are empty for `other` rows: they aren't arguments, so they aren't clustered. `links` says what an `other` row relates to, if anything.
+
+## Reading it every 20 seconds
+
+- **Rows are only ever added, at the end of the file.** A row, once written, never changes, and an id is never reused. So the map can key on `id` and add only the rows it hasn't seen.
+- **The file is always complete.** Each version is written to a temporary file, then swapped in, so a read never sees half a file.
+- **A row appears once it's decided.** A statement's arguments appear when the statement ends. A message sent during a statement waits until then, because it's judged against that statement.
+- **Rows are in the order they become known.** That's almost always the order of `time`. The exception is a message sent in the few seconds between a panelist getting the mic and their first words: it's judged after that statement, so it comes after the statement's argument. Debate 1 has one: `A5` (19:10:24) comes after `A4` (19:10:27).
+
+## `issues.csv`
+
+| Column | What it holds |
+|---|---|
+| `id` | The issue's id. **Key on it:** the moderator can rename issues during the session, but an id and its color never change |
+| `label` | The name shown today |
+| `family` | The family's id, for a narrower issue; empty for a family or a main issue |
+| `color` | The issue's color, for boxes and dots |
+| `text_color` | The issue's name written in its color, a little darker so it stays readable |
+
+The values come from *Panel Backchannel: the issues and their colors* (12 Dec 2026). Every id, label and family matches `job-arguments/debate-config.json`. Some rows need a note:
+- **Instit-Action** (`d1_ia`, `d2_ia`) has no color: a map that shows it must choose one, for example half blue and half teal.
+- **Other** (`uncategorized`) is grey. Its text color isn't in the colors document, so it's computed with the document's rule: `#565C67`.
+- **Backchannel / IT** (`d2_bit`) appears only in Debate 2's Closing.
+- **Never green or red:** those mean 👍 / 👎.
+
+## The examples
+
+These were made from the first version's results (`job-arguments/out/`, 11 Dec), with no new calls to Claude:
+
+```
+node job-arguments/map-table.mjs job-arguments/out/debate-2-debate_2-arguments.json sample-data/debate-2/debate-2.csv --out map-table/examples/debate-2
+```
+
+| Debate | Arguments | Questions | Other | Snapshots |
+|---|---|---|---|---|
+| 1 | 7 | 0 | 2 | 31 (19:05:40 to 19:15:40) |
+| 2 | 8 | 0 | 1 | 32 (19:15:40 to 19:26:00) |
+
+**Their limits.** The first version predates questions and panelists' answers. So there's no `question` and no `panel answer` row yet, and `lean` is always empty. Debate 1's `O2` ("Should our top journals publish joint special issues…") is a question under the current rules, and will be a `Q` row once the job is updated. The time the AI takes to decide is ignored: a row appears in the snapshot taken just after it's known.
