@@ -4,7 +4,8 @@ What the map reads: **one row per argument, question or other item** of one deba
 
 | File | What it is |
 |---|---|
-| `examples/debate-1/map-table.csv`, `examples/debate-2/map-table.csv` | The whole table for each simulated debate |
+| [`examples/debate-2/CleanedMessages-debate2.csv`](examples/debate-2/CleanedMessages-debate2.csv) | The whole table for debate 2 (`examples/debate-1/map-table.csv` for debate 1, for now) |
+| [`examples/debate-2/Reactions-debate2.csv`](examples/debate-2/Reactions-debate2.csv) | Every 👍/👎 of debate 2, as exported without the speaker's name, plus `id`: the table row it belongs to. A reaction goes to whoever is at the mic: a panelist's turn, or an audience member invited to the mic to voice their statement. Empty `id`: the chair, or an answer not yet in the table. Use `given_at` to replay it every 20 seconds |
 | `examples/debate-N/snapshots/HH-MM-SS.csv` | The table as it stood at that moment (UTC), every 20 seconds of the debate: to test a map that refreshes every 20 seconds |
 | [`issues.csv`](issues.csv) | Every issue's label, family and colors, keyed by id |
 

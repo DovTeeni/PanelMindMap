@@ -2,8 +2,11 @@
 // For now it converts a first-version result (out/<name>-arguments.json); later the job writes the table itself.
 // Also writes the table as it would stand every 20 seconds of the debate (snapshots/HH-MM-SS.csv), to test a
 // map that refreshes every 20 seconds.
+// With --reactions, also writes the debate's reactions (👍/👎), each with the id of the table row it belongs to.
+// Files: CleanedMessages-debateN.csv, snapshots/HH-MM-SS.csv and Reactions-debateN.csv (names chosen by Dov, 12 Dec).
 //
 // Usage: node map-table.mjs <out/…-arguments.json> <the export CSV it was made from> --out <folder>
+//          [--reactions <the export's -reactions CSV>]
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,24 +44,26 @@ function parseCsv(text) {
 
 // ---- Writing: UTF-8, no BOM; written to a temporary file and then renamed, so a reader never sees half a file --
 const csvCell = (v) => (/[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-function writeTable(file, rows) {
-  const text = [COLUMNS, ...rows.map((r) => COLUMNS.map((c) => r[c] ?? ''))].map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
+function writeTable(file, rows, columns = COLUMNS) {
+  const text = [columns, ...rows.map((r) => columns.map((c) => r[c] ?? ''))].map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
   fs.writeFileSync(`${file}.tmp`, text, 'utf8');
   fs.renameSync(`${file}.tmp`, file);
 }
 
 // ---- Main ---------------------------------------------------------------------------------------------------
 const argv = process.argv.slice(2);
-const outIdx = argv.indexOf('--out');
-const [resultFile, exportFile] = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--out');
-if (!resultFile || !exportFile || outIdx < 0 || !argv[outIdx + 1]) {
-  console.error('Usage: node map-table.mjs <out/…-arguments.json> <export.csv> --out <folder>');
+const opt = (name) => (argv.indexOf(`--${name}`) >= 0 ? argv[argv.indexOf(`--${name}`) + 1] : null);
+const [resultFile, exportFile] = argv.filter((a, i) => !a.startsWith('--') && !['--out', '--reactions'].includes(argv[i - 1]));
+const outDir = opt('out');
+const reactionsFile = opt('reactions');
+if (!resultFile || !exportFile || !outDir) {
+  console.error('Usage: node map-table.mjs <out/…-arguments.json> <export.csv> --out <folder> [--reactions <…-reactions.csv>]');
   process.exit(1);
 }
-const outDir = argv[outIdx + 1];
 
 const result = JSON.parse(fs.readFileSync(resultFile, 'utf8'));
 const debateId = result.debate.id;
+const fileTag = debateId.replace('_', ''); // debate_2 -> debate2
 const rows = parseCsv(fs.readFileSync(exportFile, 'utf8')).filter((r) => r.debate === debateId);
 const byId = new Map(rows.map((r) => [r.id, r]));
 const t = (s) => Date.parse(s);
@@ -151,7 +156,7 @@ for (let i = 1; i < entries.length; i++) {
 const snapDir = path.join(outDir, 'snapshots');
 fs.rmSync(snapDir, { recursive: true, force: true });
 fs.mkdirSync(snapDir, { recursive: true });
-writeTable(path.join(outDir, 'map-table.csv'), entries);
+writeTable(path.join(outDir, `CleanedMessages-${fileTag}.csv`), entries);
 
 const step = SNAPSHOT_SECONDS * 1000;
 const first = Math.ceil(t(rows[0].timestamp_utc) / step) * step;
@@ -161,6 +166,24 @@ for (let at = first; at <= last; at += step) {
   const name = new Date(at).toISOString().slice(11, 19).replace(/:/g, '-');
   writeTable(path.join(snapDir, `${name}.csv`), entries.filter((e) => t(e.known_at) <= at));
   snapshots++;
+}
+
+// The reactions: every 👍/👎 of this debate, as exported, without the speaker's name (no names, ever), and with the id
+// of the table row it belongs to. A reaction is given to whoever is at the mic: a panelist's turn is the row's
+// source_rows; an audience member invited to the mic is linked (linked_id) to the audience statement that is the row.
+// Empty id: a turn with no row (the chair, or an answer not yet in the table).
+if (reactionsFile) {
+  const rowOfTurn = new Map();
+  for (const e of entries) {
+    if (e.origin === 'panelist') rowOfTurn.set(e.source_rows, e.id);
+    else for (const turn of rows.filter((r) => r.kind === 'at_mic' && r.linked_id === e.source_rows)) rowOfTurn.set(turn.id, e.id);
+  }
+  const reactions = parseCsv(fs.readFileSync(reactionsFile, 'utf8')).filter((r) => r.debate === debateId);
+  if (!reactions.length || !('at_mic_id' in reactions[0] && 'reaction' in reactions[0])) throw new Error(`${reactionsFile}: no reactions for ${debateId}`);
+  const columns = ['id', ...Object.keys(reactions[0]).filter((c) => c !== 'speaker_name')];
+  writeTable(path.join(outDir, `Reactions-${fileTag}.csv`), reactions.map((r) => ({ ...r, id: rowOfTurn.get(r.at_mic_id) || '' })), columns);
+  const on = reactions.filter((r) => rowOfTurn.has(r.at_mic_id));
+  console.log(`  ${reactions.length} reactions, ${on.length} on ${new Set(on.map((r) => rowOfTurn.get(r.at_mic_id))).size} rows of the table`);
 }
 
 const count = (type) => entries.filter((e) => e.statement_type === type).length;
