@@ -4,7 +4,7 @@
 
 **What's checked:** the `statement_type`; the decision; and what an argument builds on, or what a question asks about. The wording of names and claims, the issues and the aspect are left to the AI and aren't checked.
 
-**What's classified:** the 4 panelist statements, the panelists' answers in the Q&A, and the audience statements with Strong air time. A **question from the floor** is an audience question with no message sent beforehand and no invitation to the mic (the chair repeats it). It has no air time, so it isn't classified. Neither is the debate 1 item read from the screen, which matches no statement sent.
+**What's classified:** the 4 panelist statements, the panelists' answers in the Q&A, and the audience statements with Strong air time. A **question from the floor** is an audience question with no message sent beforehand and no invitation to the mic by the mic manager. It is ignored: what the chair repeats from the floor, or reads out from the screen, is credited to the chair (Dov, 12 Dec).
 
 **Labels:** PS = panelist statement, AS = audience statement (Strong only), AN = a panelist's answer in the Q&A. Arguments are named by the statement they come from (PS2, AS3…), because the ids `A1`, `A2`… can differ between runs.
 
@@ -30,10 +30,10 @@
 | AS4 | 19:11:29 | Statements | "Social action projects with NGOs die when the grant ends. Who keeps them going?" | argument: `builds_on` | qualifies PS1 | Judged by its claim, although it ends with a question |
 | AN1 | 19:12:30 | Q&A | Doctoral programs should be governed together with the fields students will work in… | argument: `builds_on` | applies PS1 | **It answers AS1 (joint degrees), not the floor item AS2:** see finding 1 |
 | AN2 | 19:13:09 | Q&A | "I agree…" industry partners could co-supervise doctoral students without owning the questions… | argument: `builds_on` | extends AN1; applies PS2 | |
-| AN3 | 19:13:43 | Q&A | Conferences can take sponsorship without losing independence, under published rules… | argument: `builds_on` | applies PS2 | Answers the question from the floor (not classified). PS2, not PS1 (Dov) |
+| AN3 | 19:13:43 | Q&A | Conferences can take sponsorship without losing independence, under published rules… | argument: `builds_on` | applies PS2 | Answers the question the chair repeated from the floor (credited to the chair). PS2, not PS1 (Dov) |
 | AS5 | 19:14:06 | Q&A | "Conferences with industry tracks draw bigger crowds, but those papers are rarely cited. Is that integration or decoration?" | argument: `builds_on` | challenges PS1 | Your document's example. It may also challenge AN3 (sponsored conferences), made 23 s before |
 | AN4 | 19:14:17 | Q&A | Integration needs governance we design ourselves; associations should design and publish data-sharing rules now… | argument: `builds_on` | extends AS3; applies PS4 | New (Dov): associations writing the data rules for everyone goes beyond PS4's "on its own rules" |
-| AN5 | 19:14:51 | Q&A | Feasibility: integration needs funding and staff; associations could pool templates, agreements, a shared data facility… | argument: `builds_on` | extends PS3 | Answers the question read from the screen (not classified) |
+| AN5 | 19:14:51 | Q&A | Feasibility: integration needs funding and staff; associations could pool templates, agreements, a shared data facility… | argument: `builds_on` | extends PS3 | Answers the question the chair read out from the screen (credited to the chair) |
 
 **Totals:** 12 arguments (4 panelist statements, 3 audience, 5 answers), 1 question, 1 other.
 
@@ -51,10 +51,10 @@
 | AS4 | 19:22:06 | Q&A | "AI will change teaching first. Our programs are still designed for a world without it." | argument: `builds_on` | extends PS4 | Your section 9 example |
 | AN1 | 19:22:37 | Q&A | Doctoral students carry the cost of our metrics; journals should open review tracks for research on values… | argument: `builds_on` | extends PS2; supports AS1 | **It answers AS1 (students), not the floor item AS2:** see finding 1 |
 | AN2 | 19:23:12 | Q&A | "I agree…" mentoring should count for senior faculty too, documented, not a box to tick… | argument: `builds_on` | extends PS3 | |
-| AN3 | 19:23:53 | Q&A | Associations should keep a record of reviewing and give members a statement for promotion files… | argument: `builds_on` | extends AS3 | Says *how* reviewing can count. Answers the question from the floor (not classified) |
+| AN3 | 19:23:53 | Q&A | Associations should keep a record of reviewing and give members a statement for promotion files… | argument: `builds_on` | extends AS3 | Says *how* reviewing can count. Answers the question the chair repeated from the floor (credited to the chair) |
 | AN4 | 19:24:29 | Q&A | Metrics change behaviour; when we redesign evaluation, ask what behaviour a measure produces and who carries the risk… | argument: `builds_on` | extends PS2 | New (Dov): the behaviour a measure produces goes beyond PS2 |
 | AS5 | 19:24:36 | Q&A | "Industry partnerships need their own issue: funding, data access and independence." | other: `not_an_argument` | | A request to add an issue with no claim as its reason |
-| AN5 | 19:25:10 | Q&A | AI should support reviewing openly, with a human reviewer accountable for every report… | argument: `builds_on` | extends AS3 | Mainly AS3 (Dov). A link to PS4 as well isn't wrong. Close to your own reviewers example |
+| AN5 | 19:25:10 | Q&A | AI should support reviewing openly, with a human reviewer accountable for every report… | argument: `builds_on` | extends PS1; applies PS4 | **Changed by Dov, 12 Dec**, after step 5's runs (3 of 3): open AI support with a human accountable extends PS1's published standards for journals, and applies PS4's redesign for AI to reviewing. It was AS3, which no run linked. Close to your own reviewers example |
 
 **Totals:** 13 arguments (4 panelist statements, 4 audience, 5 answers), 0 questions, 1 other.
 

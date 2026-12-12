@@ -15,7 +15,7 @@ A collective mind map of an expert panel's debate: the arguments made, and how t
 - **Argument:** unchanged (a claim about the debate's issues, with any reasons given for it).
 - **One map per debate:** the Introduction and the Conclusion are never mapped, nor anything sent during them.
 - **What the extractor classifies:** the 4 panelist statements, the panelists' answers in the Q&A, and audience statements with **Strong** air time only. Not Maybe, not unrated, and not the questions from the floor or the screen (Dov, 12 Dec: "stick to the strong only").
-- **Question from the floor:** an audience question with no message sent beforehand and no invitation to the mic. In the export it's a `floor` row under the chair's turn, with no `linked_id`. The audience members invited to the mic (by the mic manager) are linked to their Strong statement.
+- **Question from the floor:** an audience question with no message sent beforehand and no invitation to the mic. In the export it's a `floor` row under the chair's turn, with no `linked_id`. Ignored: anything the chair repeats from the floor or reads from the screen is credited to the chair (Dov, 12 Dec). The audience members invited to the mic (by the mic manager) are linked to their Strong statement.
 - Use "Q&A", not "discussion". `SPEC.md`, the prompts and the Word document still use the older words ("message", "discussion"). Bring them in line as each step touches them, with Dov's OK on the wording.
 
 ## Working order

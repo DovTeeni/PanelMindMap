@@ -5,7 +5,7 @@ What the map reads: **one row per argument, question or other item** of one deba
 | File | What it is |
 |---|---|
 | [`examples/debate-2/CleanedMessages-debate2.csv`](examples/debate-2/CleanedMessages-debate2.csv) | The whole table for debate 2 (`examples/debate-1/map-table.csv` for debate 1, for now) |
-| [`examples/debate-2/Reactions-debate2.csv`](examples/debate-2/Reactions-debate2.csv) | Every 👍/👎 of debate 2, as exported without the speaker's name, plus two columns. **`id`:** the table row it belongs to; join on it. **`reacted_to`:** what was at the mic: `panelist statement`, `answer`, `audience statement`, `question from the floor`, `message from the screen` or `chair`. A reaction goes to whoever holds the mic: a panelist's turn (a split statement's reactions go to the argument being made at the time), or an audience member invited to the mic to voice their statement. Empty `id`: the chair, a question from the floor, or an answer not yet in the table. Use `given_at` to replay it every 20 seconds |
+| [`examples/debate-2/Reactions-debate2.csv`](examples/debate-2/Reactions-debate2.csv) | Every 👍/👎 of debate 2, as exported without the speaker's name, plus two columns. **`id`:** the table row it belongs to; join on it. **`reacted_to`:** what was at the mic: `panelist statement`, `answer`, `audience statement` or `chair` (anything the chair repeats from the floor or reads out from the screen is credited to the chair). A reaction goes to whoever holds the mic: a panelist's turn (a split statement's reactions go to the argument being made at the time), or an audience member invited to the mic to voice their statement. Empty `id`: the chair, or a turn with no row (debate 2 has one: a panelist at the mic for 6 seconds, with no words). Use `given_at` to replay it every 20 seconds |
 | `examples/debate-N/snapshots/HH-MM-SS.csv` | The table as it stood at that moment (UTC), every 20 seconds of the debate: to test a map that refreshes every 20 seconds |
 | [`issues.csv`](issues.csv) | Every issue's label, family and colors, keyed by id |
 
@@ -50,13 +50,35 @@ CSV, UTF-8 (no BOM). Where a cell holds several values, they're separated by `;`
 | 11 | `issues` | Up to 3 issue ids, most relevant first. For now only the main issue is used; the others may get lines later | `d2_t5;d2_t11;d2_t3` |
 | 12 | `instit_action` | `yes` when the main issue is Instit-Action | `no` |
 | 13 | `aspect` | `A`, `B`, `both` or `neither`: which of the debate's two aspects it's about | `both` |
-| 14 | `links` | How arguments connect: `argument id:relation`. For an argument, the arguments it builds on; for a question, the argument it asks about; for other, the argument it repeats or relates to. Relations: `supports`, `challenges`, `extends`, `qualifies`, `applies`, `repeats`, `asks_about` | `A3:extends;A1:extends` |
+| 14 | `links` | How arguments connect: `argument id:relation`. For an argument, the arguments it builds on; for a question, the argument it asks about; for other, the argument it repeats or relates to. Relations: `supports`, `challenges`, `extends`, `qualifies`, `applies`, `repeats`, `asks_about`. Only links with confidence 0.5 or more; a row whose links are all weaker keeps its strongest. | `A3:extends;A1:extends` |
 | 15 | `beyond` | What a building-on argument adds to the ones it links to | Extends the call to recognise teaching… |
 | 16 | `lean` | Questions only: `supportive`, `critical` or `neutral` towards the argument they ask about | |
 | 17 | `air_time` | `strong` for audience rows (only Strong statements are classified); empty for panelists | `strong` |
 | 18 | `source_rows` | Export row ids, to trace a row back: a panelist's turn at the mic, or the audience statement | `2e567673-…` |
 
 Columns 7–13 and 15 are empty for `other` rows, because they draw no line. `links` says what an `other` row relates to, if anything.
+
+## Links and confidence: an example
+
+A link is a line from a new argument to an earlier one it builds on: `A2:extends` means "this argument extends `A2`". A link only points to an argument already made. With each link, the AI gives its confidence, from 0 to 1: its own estimate of how clearly the statement builds on that argument, not a measured probability. **`links` keeps only links with confidence 0.5 or more**; a row whose links are all weaker keeps its strongest one. Every link, with its confidence, stays in the job's arguments file.
+
+**The example: `A12` in [`CleanedMessages-debate2.csv`](examples/debate-2/CleanedMessages-debate2.csv)**, a panelist's answer in the Q&A at 19:24:29. Just before it, an audience member at the mic voiced "Reviewing is invisible work. It should count in promotion, like teaching does." (that statement is `A7`). The AI read the answer as: "When the community redesigns how it evaluates people, it should judge each metric not only by its accuracy but by the behaviour it produces and who bears the career risk."
+
+The AI linked it to four earlier arguments:
+
+| Earlier argument | Made by | Relation | What points to it | Confidence | In `links`? |
+|---|---|---|---|---|---|
+| `A7` Counting reviewing work in promotion | an audience member, 19:20 | extends | at the mic just before, issues, content | 0.85 | yes |
+| `A2` Evaluating research by impact, not counts | a panelist's statement, 19:17 | extends | content | 0.6 | yes |
+| `A11` Association-wide reviewing records for promotion | a panelist's answer, 19:23 | qualifies | issues, content | 0.5 | yes: 0.5 is enough |
+| `A3` Fair governance through mentoring, access, teaching recognition | a panelist's statement, 19:18 | supports | issues, content | 0.45 | no |
+
+So `A12`'s row has `links` = `A7:extends;A2:extends;A11:qualifies`, and the map draws three lines from it: to `A7` (a circle: audience) and to `A2` and `A11` (rectangles: panelists). The link to `A3` is a generic "supports": the answer is about how metrics are judged, `A3` about mentoring and access. They share an issue, not an argument.
+
+- **Exactly 0.5 counts.** `A5`, an audience statement ("Students learn from us what counts…"), has one link, `A1:extends`, at 0.5. Under a stricter rule it would have no line at all.
+- **If every link is weak, the strongest is kept**, so an argument that builds on others always has a line. Tested on a made-up case; it doesn't happen in these examples.
+- **In this example**, the AI gave 21 links and `links` keeps 14. Of the 7 left out, all at 0.3 to 0.45, 6 are "supports" and 6 point at `A1` or `A3`, the two broadest panelist statements. Without the cut, those two would be covered in weak lines.
+- Questions (`asks_about`) and `other` rows (`repeats`) follow the same rule.
 
 ## The main issue
 
@@ -68,7 +90,7 @@ The main issue follows the Panel Backchannel's own rule for `argument_issue` ("I
 2. Two narrower issues of the same family → **that family**. For example, Departments and Associations → Institutions.
 3. Otherwise → **the most relevant issue**.
 
-Other (`uncategorized`) counts only when an argument has no real issue. In the examples, 3 of the 15 lines point at Instit-Action and 4 at a family. Instit-Action has no color: the map must choose one, for example half blue and half teal.
+Other (`uncategorized`) counts only when an argument has no real issue. In the examples, 4 of the 20 lines point at Instit-Action and 3 at a family. Instit-Action has no color: the map must choose one, for example half blue and half teal.
 
 ## Reading it every 20 seconds
 
@@ -95,15 +117,15 @@ The values come from *Panel Backchannel: the issues and their colors* (12 Dec 20
 
 ## The examples
 
-These were made from the first version's results (`job-arguments/out/`, 11 Dec), with no new calls to Claude:
+Debate 2's were made from step 5's run 1 (`job-arguments/runs/step5-run1/`, 12 Dec: 14 of 14 statements right against the answer key), debate 1's from the first version's results (`job-arguments/out/`, 11 Dec). Neither needed new calls to Claude:
 
 ```
-node job-arguments/map-table.mjs job-arguments/out/debate-2-debate_2-arguments.json sample-data/debate-2/debate-2.csv --out map-table/examples/debate-2
+node job-arguments/map-table.mjs job-arguments/runs/step5-run1/debate-2-debate_2-arguments.json sample-data/debate-2/debate-2.csv --out map-table/examples/debate-2 --reactions sample-data/debate-2/debate-2-reactions.csv
 ```
 
 | Debate | Arguments | Questions | Other | Snapshots |
 |---|---|---|---|---|
 | 1 | 7 | 0 | 2 | 31 (19:05:40 to 19:15:40) |
-| 2 | 8 | 0 | 1 | 32 (19:15:40 to 19:26:00) |
+| 2 | 13 | 0 | 1 | 33 (19:15:40 to 19:26:20) |
 
-**Their limits.** The first version predates questions and panelists' answers. So there's no `question` row and no panelist row in `Q&A` yet, and `lean` is always empty. Debate 1's `O2` ("Should our top journals publish joint special issues…") is a question under the current rules, and will be a `Q` row once the job is updated. The time the AI takes to decide is ignored: a row appears in the snapshot taken just after it's known.
+**Their limits.** Debate 1's example is still the first version, which predates questions and panelists' answers: it has no `question` row and no panelist row in `Q&A`, and `lean` is always empty. Its `O2` ("Should our top journals publish joint special issues…") is a question under the current rules, and will be a `Q` row once debate 1 is run again. Debate 2's example has the 5 answers, as panelist rows in `Q&A`, but no question: none of its Strong audience statements is one. The time the AI takes to decide is ignored: a row appears in the snapshot taken just after it's known.

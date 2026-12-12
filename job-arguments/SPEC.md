@@ -1,7 +1,11 @@
 # Job: Find the arguments of one debate
 
-_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, **one version behind** (see "Not yet in the code") · Last changed: 2026-12-12_
+_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, up to date (see "Not yet in the code") · Last changed: 2026-12-12_
 
+> **Changed 2026-12-12, night** (Dov): the map table's `links` column shows only links with confidence 0.5 or more; the arguments file keeps them all.
+>
+> **Changed 2026-12-12, evening** (Dov): questions from the floor are ignored, and what the chair repeats is credited to the chair; an answer is given everything said at the mic since the previous panelist spoke, with how each audience statement was judged; every answer gets a row in the table for the map.
+>
 > **Changed 2026-12-12** (Dov's terms): phases, statement, Q&A, question from the floor, `statement_type`; a statement naming people or a problem the issues leave out is an argument, unlike a request for a new topic (AS2 and AS5 in the answer key).
 >
 > **Changed 2026-12-11, night** (Dov's answers 1–4): a request to add an issue that gives a reason which is itself a claim is an argument (rule 9); questions are listed but never arguments (rules 9 and 16); the panelists' answers in the discussion become arguments when they make a new claim (rules 10–15, a new prompt, `place-answer.md`); the rule that only arguments already made can be related is kept (rule 6).
@@ -20,7 +24,7 @@ Find every argument made in one debate, for the map of the discussion: the panel
 - **Claim:** a position someone takes: something they hold to be true, right, or to be done. A greeting, thanks, or a remark about the session or the technology is not a claim.
 - **Request to add an issue:** a statement that only asks for a **new topic** to be added, naming what it would cover ("Industry partnerships need their own issue: funding, data access and independence"). Not a claim by itself; but when it gives a reason that is itself a claim, it is an argument. **A statement that says the issues leave out people, or a problem they face** ("None of the issues covers scholars from the Global South: visas, fees and access to data"), **makes a claim**: that the debate should address them. It is an argument.
 - **Question:** an audience statement made only of questions, even when it hints at a position. Never an argument; listed apart. A statement that makes a claim and also asks a question is judged by its claim.
-- **Question from the floor:** an audience question with no statement sent beforehand and no invitation to the mic. Not classified, but an answer may respond to it (rule 11).
+- **Question from the floor:** an audience question with no statement sent beforehand and no invitation to the mic by the mic manager. **Ignored** (Dov, 12 Dec): the uninvited audience is never classified, and whatever the chair repeats from the floor or reads out from the screen is credited to the chair, as the chair's words.
 - **Independent claims** stand on their own. A **chain** (premises, reasons, examples or consequences leading to one final claim) is one argument, whose claim is the final one. This test is used only to decide whether one statement holds more than one argument (rule 4).
 - **Builds on:** a new claim that goes beyond the claims of an established argument: it extends, qualifies, challenges or applies them, for example by answering a question or an objection about them.
 - **Established argument:** one already made, by a panelist or the audience, before the statement being judged.
@@ -70,17 +74,19 @@ Find every argument made in one debate, for the map of the discussion: the panel
 
 ### The panelists' answers
 
-10. **Candidates:** every answer (a panelist's time at the mic in the discussion phase) with at least one word of their own. The chair's words are never arguments.
-11. **What the app gives the AI:** the answer's own words; **what was on the floor** (the row heading the answer's exchange: the audience message whose sender had the mic, the question from the floor, or the message read out from the screen); the established arguments, with those of the same panelist's own statement marked "own statement"; and the established arguments that share an issue with the answer's tags.
+10. **Candidates:** every answer (a panelist's time at the mic in the Q&A) with at least one word of their own. The chair's words are never arguments. Every answer is judged and gets a row in the table for the map, even when it makes no new argument (`statement_type` other), so the reactions to it have a row.
+11. **What the app gives the AI:** the answer's own words; **everything said at the mic since the previous panelist spoke** (the previous answer, or the last statement), in time order: each audience statement voiced at the mic by an invited audience member, **with how it was judged** (for example "became A6" or "a question about A3"), and **the chair's words, including anything the chair repeats from the floor or reads out from the screen** (finding 1 of the answer key); the established arguments, with those of the same panelist's own statement marked "own statement"; and the established arguments that share an issue with the answer's tags. The chair's words are sent with every name replaced: the panel's and the chair's (rule 1), and the audience's, as "an audience member".
 12. **An answer is a new argument only when it goes beyond the claims already made:** its new claim builds on the claims of one or more established arguments (Dov, 11 Dec). Dov's example: a statement claims that people will produce more papers, and therefore we will need more reviewers; an audience member asks how, when reviewers are few and have little time; the answer "we will need to use AI to help reviewers" is a new claim that builds on the statement, so it is a new argument.
     One AI call per answer (`place-answer.md`). The AI decides in this order:
     1. No claim (only thanks, agreement, handing the floor back) → **not an argument**.
     2. Its claim is already made by an established argument, the panelist's own statement included → **adds nothing new**: a link only.
     3. A new claim that builds on one or more established arguments → **builds on**: a new argument stating only what is new, with "beyond" saying what it adds.
-    4. A claim that builds on no established argument → **unrelated claim**: dropped. It is not on the map and not in the arguments file (Dov, 11 Dec: "drop"); only the report shows the decision, for checking, as for every answer.
+    4. A claim that builds on no established argument → **unrelated claim**: dropped from the map: it is not an argument in the arguments file (Dov, 11 Dec: "drop"); in the table for the map it is a row with `statement_type` other (rule 10).
+
+    Their `statement_type`: argument for 3; other for 1, 2 and 4.
 13. **At most one new argument per answer:** its main new claim (Dov agreed, 11 Dec).
 14. A new argument from an answer keeps the time the panelist got the mic.
-15. An answer that builds on an audience argument links the panel to the floor: e.g. a panelist's answer extending the message that was on the floor.
+15. An answer that builds on an audience argument links the panel to the floor: e.g. a panelist's answer extending the audience statement that was on the floor.
 15a. **An answer to a question** builds on the argument the question was about. A question is never an argument (rule 16), so the answer links to the argument the question addresses, as in the reviewers example (Dov agreed, 11 Dec).
 
 ### Questions
@@ -95,7 +101,7 @@ Find every argument made in one debate, for the map of the discussion: the panel
     - every **question**: text, time, the argument it addresses, and its lean;
     - the full record of each AI answer, for checking.
 17a. **The two files for the map** (names chosen by Dov, 12 Dec), written by `map-table.mjs` from the arguments file. The map builders join them on `id`:
-    - **`CleanedMessages-debateN.csv`:** one row per argument, question or other statement, with its `statement_type`, in the 18 columns of `map-table/README.md` (approved by Dov, 12 Dec). Rows are only added at the end, in the order they become known: a panelist statement's arguments when the statement ends; an audience statement when it is sent or, if sent during a panelist statement, when that statement ends. Also the table as it stood every 20 seconds (`snapshots/HH-MM-SS.csv`).
+    - **`CleanedMessages-debateN.csv`:** one row per argument, question or other statement, with its `statement_type`, in the 18 columns of `map-table/README.md` (approved by Dov, 12 Dec). Rows are only added at the end, in the order they become known: a panelist statement's arguments when the statement ends; an audience statement when it is sent or, if sent during a panelist statement, when that statement ends; an answer when it ends, and an audience statement sent during an answer when that answer ends. Also the table as it stood every 20 seconds (`snapshots/HH-MM-SS.csv`). Its `links` column shows only links with confidence 0.5 or more (`linkConfidence`), so the map draws the strong lines; a row whose links are all weaker keeps its strongest one. The arguments file keeps every link.
     - **The main issue** (`main_issue`, which the map clusters by): the Panel Backchannel's `argument_issue` rule applied to the argument's two most relevant issues. One from Institutions and one from Action → Instit-Action; two narrower issues of the same family → that family; otherwise the most relevant issue. Other (uncategorized) counts only when there is no real issue (Dov, 12 Dec).
     - **`Reactions-debateN.csv`:** every 👍/👎 of the debate as exported, without the speaker's name, plus `id`, the row it belongs to, and `reacted_to`, what was at the mic. A reaction goes to whoever holds the mic: a panelist's turn (split by time when a statement gave more than one argument), or an audience member invited to the mic to voice their statement.
 18. **The report** (to read): the arguments in the order made; each statement's decision and why; then each audience statement and answer in time order, with its signals, decision and why; then the questions.
@@ -146,15 +152,15 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 
 - **Blanks:**
   - `{answer}`: the panelist's own words in the answer;
-  - `{on the floor}`: the text of the row heading the answer's exchange, saying what it is: "the message of an audience member at the mic", "a question from the floor repeated by the chair" or "a message read out from the screen", or "nothing yet";
+  - `{on the floor}`: everything said at the mic since the previous panelist spoke, one line per item in time order, with its time: `an audience member at the mic: "…" (became A6)` (or "a question about A3", "adds nothing new to A2", "not an argument"), and `the chair: "…"`; or "nothing since the previous panelist spoke";
   - `{start}`, `{end}`: HH:MM:SS;
-  - `{established}`: as for messages, with "own statement" on the same panelist's statement arguments;
+  - `{established}`: as for audience statements, with "own statement" on the same panelist's statement arguments;
   - `{issue matches}`.
 - **The AI returns:**
   - `has_claim`, `claim_reading`;
   - `decision`: not_an_argument, adds_nothing_new, builds_on or unrelated_claim;
   - `related`: a list of `argument_id`, `relation` (repeats, supports, challenges, extends, qualifies or applies), `signals` (floor, own statement, issues, content) and `confidence`;
-  - `new_argument` as for messages, empty unless builds_on;
+  - `new_argument` as for audience statements, empty unless builds_on;
   - `why`.
 
 ### Rules the app applies, not the AI
@@ -171,15 +177,12 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 | `model` | `claude-opus-5-5` | The AI |
 | `effort` | `high` | How hard it thinks |
 | `splitConfidence` | 0.8 | A statement splits without an explicit marker only above this |
+| `linkConfidence` | 0.5 | A link goes in the map table's `links` column only at or above this |
 | `audienceLevels` | `strong` | Which air time makes an audience statement a candidate |
 
 ## Not yet in the code
 
-`find-arguments.mjs` handles the panel statements and the audience statements as specified (step 4, 12 Dec); the results in `out/` are still the first version (11 Dec, evening). It does not yet:
-- send the answers (rules 10–15, `place-answer.md`);
-- judge audience statements and answers on one timeline (rule 6).
-
-It never fills `place-answer.md`.
+`find-arguments.mjs` handles everything specified (step 5, 12 Dec): the panel statements, the audience statements and the answers, on one timeline. The results in `out/` are still the first version (11 Dec, evening).
 
 ## Open questions and known gaps
 

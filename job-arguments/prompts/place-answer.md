@@ -1,8 +1,9 @@
-In the discussion with the audience, a panelist answered at the mic. Their words, as the speech service transcribed them:
+In the Q&A, a panelist answered at the mic. Their words, as the speech service transcribed them:
 
 {answer}
 
-What was on the floor when they answered (the answer is likely about it, but it can be wrong: an answer is sometimes meant for an earlier speaker): {on the floor}
+Everything said at the mic since the previous panelist spoke, in time order: each audience statement voiced at the mic, with how it was judged, and the chair's words (including anything the chair repeats from the floor or reads out from the screen). The answer is likely about one of these, often the latest, but it can be meant for an earlier one:
+{on the floor}
 Answered from {start} to {end}.
 
 The arguments already made in the debate when the answer began, oldest first. Those marked "own statement" were made by the same panelist in their statement:

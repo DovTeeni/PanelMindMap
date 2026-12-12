@@ -98,20 +98,33 @@ function phaseOf(panelPhase) {
   throw new Error(`Phase "${panelPhase}" is not part of a debate`);
 }
 
-// When a row becomes known (for the snapshots): a panelist statement's arguments when it ends; an audience statement
-// when it is sent, but one sent during a panelist statement waits until that ends (it is judged against it).
+// When a row becomes known (for the snapshots, rule 17a): a panelist statement's arguments when it ends; an answer when
+// it ends; an audience statement when it is sent, but one sent during a panelist statement or an answer waits until
+// that ends.
 const statementTurns = result.arguments.filter((a) => a.origin === 'panel statement').map((a) => byId.get(a.source.at_mic_id));
 const endOfTurn = (turn) => {
   if (turn.ended_at) return turn.ended_at;
   const words = rows.filter((r) => r.kind === 'utterance' && r.at_mic_id === turn.id);
   return words[words.length - 1].timestamp_utc;
 };
+const answerTurns = (result.audit.answers || []).filter((r) => !r.error).map((r) => byId.get(r.at_mic_id));
 function knownAtOfMessage(sent) {
-  const during = statementTurns.find((turn) => t(turn.timestamp_utc) <= t(sent) && t(sent) < t(endOfTurn(turn)));
+  const during = [...statementTurns, ...answerTurns].find((turn) => t(turn.timestamp_utc) <= t(sent) && t(sent) < t(endOfTurn(turn)));
   return during ? endOfTurn(during) : sent;
 }
 
-const links = (list) => list.map((x) => `${x.argument_id}:${x.relation}`).join(';');
+// The links column (rule 17a): only links with confidence 0.5 or more (linkConfidence, a Setting); a row whose links are
+// all weaker keeps its strongest one. The arguments file keeps every link. An argument's builds_on has no confidence of
+// its own: it comes from the result's links, by the new argument and the argument it builds on. A link with no
+// confidence at all (none in the result) is kept.
+const LINK_CONFIDENCE = 0.5;
+const confidenceOf = new Map((result.links || []).filter((l) => l.new_argument).map((l) => [`${l.new_argument}|${l.argument_id}`, l.confidence]));
+function links(list, confidence = (x) => x.confidence) {
+  const scored = list.map((x) => ({ ...x, c: confidence(x) ?? 1 }));
+  let kept = scored.filter((x) => x.c >= LINK_CONFIDENCE);
+  if (!kept.length && scored.length) kept = [scored.reduce((best, x) => (x.c > best.c ? x : best))];
+  return kept.map((x) => `${x.argument_id}:${x.relation}`).join(';');
+}
 const entries = [];
 
 for (const a of result.arguments) {
@@ -120,11 +133,14 @@ for (const a of result.arguments) {
   const row = {
     id: a.id, statement_type: 'argument', debate: debateId, time: a.made_at, origin: a.origin.startsWith('panel') ? 'panelist' : 'audience',
     name: a.name, claim: a.claim, main_issue: main, family: main ? top(main) : '', issues: ids.join(';'),
-    instit_action: main === debate.instit_action.id ? 'yes' : 'no', aspect: a.aspect, links: links(a.builds_on), beyond: a.beyond || '',
+    instit_action: main === debate.instit_action.id ? 'yes' : 'no', aspect: a.aspect, links: links(a.builds_on, (x) => confidenceOf.get(`${a.id}|${x.argument_id}`)), beyond: a.beyond || '',
   };
   if (a.origin === 'panel statement') {
     const turn = byId.get(a.source.at_mic_id);
     Object.assign(row, { phase: 'statements', air_time: '', source_rows: turn.id, known_at: endOfTurn(turn), order: 0 });
+  } else if (a.origin === 'panel answer') {
+    const turn = byId.get(a.source.at_mic_id);
+    Object.assign(row, { phase: 'Q&A', air_time: '', source_rows: turn.id, known_at: endOfTurn(turn), order: 0 });
   } else {
     const m = byId.get(a.source.message_id);
     Object.assign(row, { phase: phaseOf(m.panel_phase), air_time: m.mic_level, source_rows: m.id, known_at: knownAtOfMessage(m.timestamp_utc), order: 1 });
@@ -143,6 +159,17 @@ for (const r of result.audit.messages.filter((x) => !x.new_argument && !x.error)
     name: '', claim: question ? r.answer.claim_reading : r.text, main_issue: '', family: '', issues: '', instit_action: '', aspect: '',
     links: links(r.related), beyond: '', lean: question ? r.question_lean || '' : '', air_time: m.mic_level, source_rows: m.id,
     known_at: knownAtOfMessage(m.timestamp_utc), order: 1,
+  });
+}
+
+// Answers that make no new argument: other, so the reactions to them have a row (rule 10). Their claim is the answer's
+// main claim in one sentence, as Claude read it (an answer runs to a hundred words or more).
+for (const r of (result.audit.answers || []).filter((x) => !x.new_argument && !x.error)) {
+  const turn = byId.get(r.at_mic_id);
+  entries.push({
+    statement_type: 'other', debate: debateId, time: turn.timestamp_utc, phase: 'Q&A', origin: 'panelist',
+    name: '', claim: r.answer.claim_reading, main_issue: '', family: '', issues: '', instit_action: '', aspect: '',
+    links: links(r.related), beyond: '', lean: '', air_time: '', source_rows: turn.id, known_at: endOfTurn(turn), order: 0,
   });
 }
 
@@ -175,7 +202,7 @@ for (let at = first; at <= last; at += step) {
 // columns: id, the table row it belongs to, and reacted_to, what was at the mic. A reaction is given to whoever holds
 // the mic: a panelist's turn is the row's source_rows (a split statement's reactions go to the argument being made
 // when each was given); an audience member invited to the mic is linked (linked_id) to the audience statement that
-// is the row. Empty id: a turn with no row (the chair, a question from the floor, an answer not yet in the table).
+// is the row. Empty id: a turn with no row (the chair, or an answer not yet in the table).
 if (reactionsFile) {
   const rowsOfTurn = new Map(); // turn id -> its rows, in time order
   const addRow = (turnId, e) => rowsOfTurn.set(turnId, [...(rowsOfTurn.get(turnId) || []), e].sort((x, y) => t(x.time) - t(y.time)));
@@ -190,12 +217,10 @@ if (reactionsFile) {
   };
   const reactedTo = (turnId) => {
     const turn = byId.get(turnId);
-    const inside = rows.filter((x) => x.at_mic_id === turnId);
     if (!turn) return '';
     if (turn.role === 'panelist') return turn.panel_phase.endsWith('_statements') ? 'panelist statement' : 'answer';
     if (turn.role === 'audience') return 'audience statement';
-    if (inside.some((x) => x.kind === 'floor')) return 'question from the floor';
-    if (inside.some((x) => x.kind === 'screen')) return 'message from the screen';
+    // Whatever the chair repeats from the floor or reads out from the screen is credited to the chair (Dov, 12 Dec).
     return 'chair';
   };
   const reactions = parseCsv(fs.readFileSync(reactionsFile, 'utf8')).filter((r) => r.debate === debateId);
