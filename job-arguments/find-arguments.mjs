@@ -322,7 +322,7 @@ for (const m of candidates) {
   if (holder?.role === 'panelist' && isStatements(holder.panel_phase)) {
     const so = statementArgsOf(holder.speaker_id, sent).map((x) => x.id);
     timing = `When it was sent, a panelist was presenting the statement that had so far made ${so.join(', ') || 'no argument yet'}.`;
-  } else if (holder?.role === 'panelist') timing = `When it was sent, a panelist was answering in the discussion: "${summaryOf(holder) || '(no summary)'}".`;
+  } else if (holder?.role === 'panelist') timing = `When it was sent, a panelist was answering in the Q&A: "${summaryOf(holder) || '(no summary)'}".`;
   else if (holder?.role === 'chair') timing = 'When it was sent, the chair had the mic.';
   else if (holder?.role === 'audience') timing = 'When it was sent, an audience member had the mic.';
 

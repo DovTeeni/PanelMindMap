@@ -175,13 +175,11 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 
 ## Not yet in the code
 
-`find-arguments.mjs` and the results in `out/` are the first version (11 Dec, evening). They do not yet:
+`find-arguments.mjs` handles the panel statements and the audience statements as specified (step 4, 12 Dec); the results in `out/` are still the first version (11 Dec, evening). It does not yet:
 - send the answers (rules 10–15, `place-answer.md`);
-- judge messages and answers on one timeline (rule 6);
-- know the question decision and its lean (rules 9 and 16), or `question_lean` in the message answer;
-- use the name issues_only (it still says independent).
+- judge audience statements and answers on one timeline (rule 6).
 
-The prompts are the new ones, so the old script would now ask for a `question_lean` it doesn't read, and it never fills `place-answer.md`.
+It never fills `place-answer.md`.
 
 ## Open questions and known gaps
 
