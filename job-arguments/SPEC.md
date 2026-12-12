@@ -2,6 +2,8 @@
 
 _Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, **one version behind** (see "Not yet in the code") · Last changed: 2026-12-12_
 
+> **Changed 2026-12-12, evening** (Dov): questions from the floor are ignored, and what the chair repeats is credited to the chair; an answer is given everything said at the mic since the previous panelist spoke, with how each audience statement was judged; every answer gets a row in the table for the map.
+>
 > **Changed 2026-12-12** (Dov's terms): phases, statement, Q&A, question from the floor, `statement_type`; a statement naming people or a problem the issues leave out is an argument, unlike a request for a new topic (AS2 and AS5 in the answer key).
 >
 > **Changed 2026-12-11, night** (Dov's answers 1–4): a request to add an issue that gives a reason which is itself a claim is an argument (rule 9); questions are listed but never arguments (rules 9 and 16); the panelists' answers in the discussion become arguments when they make a new claim (rules 10–15, a new prompt, `place-answer.md`); the rule that only arguments already made can be related is kept (rule 6).
@@ -148,15 +150,15 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 
 - **Blanks:**
   - `{answer}`: the panelist's own words in the answer;
-  - `{on the floor}`: the text of the row heading the answer's exchange, saying what it is: "the message of an audience member at the mic", "a question from the floor repeated by the chair" or "a message read out from the screen", or "nothing yet";
+  - `{on the floor}`: everything said at the mic since the previous panelist spoke, one line per item in time order, with its time: `an audience member at the mic: "…" (became A6)` (or "a question about A3", "adds nothing new to A2", "not an argument"), and `the chair: "…"`; or "nothing since the previous panelist spoke";
   - `{start}`, `{end}`: HH:MM:SS;
-  - `{established}`: as for messages, with "own statement" on the same panelist's statement arguments;
+  - `{established}`: as for audience statements, with "own statement" on the same panelist's statement arguments;
   - `{issue matches}`.
 - **The AI returns:**
   - `has_claim`, `claim_reading`;
   - `decision`: not_an_argument, adds_nothing_new, builds_on or unrelated_claim;
   - `related`: a list of `argument_id`, `relation` (repeats, supports, challenges, extends, qualifies or applies), `signals` (floor, own statement, issues, content) and `confidence`;
-  - `new_argument` as for messages, empty unless builds_on;
+  - `new_argument` as for audience statements, empty unless builds_on;
   - `why`.
 
 ### Rules the app applies, not the AI
