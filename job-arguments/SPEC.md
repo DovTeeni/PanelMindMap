@@ -1,7 +1,9 @@
 # Job: Find the arguments of one debate
 
-_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, **one version behind** (see "Not yet in the code") · Last changed: 2026-12-12_
+_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, up to date (see "Not yet in the code") · Last changed: 2026-12-12_
 
+> **Changed 2026-12-12, night** (Dov): the map table's `links` column shows only links with confidence 0.5 or more; the arguments file keeps them all.
+>
 > **Changed 2026-12-12, evening** (Dov): questions from the floor are ignored, and what the chair repeats is credited to the chair; an answer is given everything said at the mic since the previous panelist spoke, with how each audience statement was judged; every answer gets a row in the table for the map.
 >
 > **Changed 2026-12-12** (Dov's terms): phases, statement, Q&A, question from the floor, `statement_type`; a statement naming people or a problem the issues leave out is an argument, unlike a request for a new topic (AS2 and AS5 in the answer key).
@@ -99,7 +101,7 @@ Find every argument made in one debate, for the map of the discussion: the panel
     - every **question**: text, time, the argument it addresses, and its lean;
     - the full record of each AI answer, for checking.
 17a. **The two files for the map** (names chosen by Dov, 12 Dec), written by `map-table.mjs` from the arguments file. The map builders join them on `id`:
-    - **`CleanedMessages-debateN.csv`:** one row per argument, question or other statement, with its `statement_type`, in the 18 columns of `map-table/README.md` (approved by Dov, 12 Dec). Rows are only added at the end, in the order they become known: a panelist statement's arguments when the statement ends; an audience statement when it is sent or, if sent during a panelist statement, when that statement ends; an answer when it ends, and an audience statement sent during an answer when that answer ends. Also the table as it stood every 20 seconds (`snapshots/HH-MM-SS.csv`).
+    - **`CleanedMessages-debateN.csv`:** one row per argument, question or other statement, with its `statement_type`, in the 18 columns of `map-table/README.md` (approved by Dov, 12 Dec). Rows are only added at the end, in the order they become known: a panelist statement's arguments when the statement ends; an audience statement when it is sent or, if sent during a panelist statement, when that statement ends; an answer when it ends, and an audience statement sent during an answer when that answer ends. Also the table as it stood every 20 seconds (`snapshots/HH-MM-SS.csv`). Its `links` column shows only links with confidence 0.5 or more (`linkConfidence`), so the map draws the strong lines; a row whose links are all weaker keeps its strongest one. The arguments file keeps every link.
     - **The main issue** (`main_issue`, which the map clusters by): the Panel Backchannel's `argument_issue` rule applied to the argument's two most relevant issues. One from Institutions and one from Action → Instit-Action; two narrower issues of the same family → that family; otherwise the most relevant issue. Other (uncategorized) counts only when there is no real issue (Dov, 12 Dec).
     - **`Reactions-debateN.csv`:** every 👍/👎 of the debate as exported, without the speaker's name, plus `id`, the row it belongs to, and `reacted_to`, what was at the mic. A reaction goes to whoever holds the mic: a panelist's turn (split by time when a statement gave more than one argument), or an audience member invited to the mic to voice their statement.
 18. **The report** (to read): the arguments in the order made; each statement's decision and why; then each audience statement and answer in time order, with its signals, decision and why; then the questions.
@@ -175,6 +177,7 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 | `model` | `claude-opus-5-5` | The AI |
 | `effort` | `high` | How hard it thinks |
 | `splitConfidence` | 0.8 | A statement splits without an explicit marker only above this |
+| `linkConfidence` | 0.5 | A link goes in the map table's `links` column only at or above this |
 | `audienceLevels` | `strong` | Which air time makes an audience statement a candidate |
 
 ## Not yet in the code

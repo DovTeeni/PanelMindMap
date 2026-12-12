@@ -113,7 +113,18 @@ function knownAtOfMessage(sent) {
   return during ? endOfTurn(during) : sent;
 }
 
-const links = (list) => list.map((x) => `${x.argument_id}:${x.relation}`).join(';');
+// The links column (rule 17a): only links with confidence 0.5 or more (linkConfidence, a Setting); a row whose links are
+// all weaker keeps its strongest one. The arguments file keeps every link. An argument's builds_on has no confidence of
+// its own: it comes from the result's links, by the new argument and the argument it builds on. A link with no
+// confidence at all (none in the result) is kept.
+const LINK_CONFIDENCE = 0.5;
+const confidenceOf = new Map((result.links || []).filter((l) => l.new_argument).map((l) => [`${l.new_argument}|${l.argument_id}`, l.confidence]));
+function links(list, confidence = (x) => x.confidence) {
+  const scored = list.map((x) => ({ ...x, c: confidence(x) ?? 1 }));
+  let kept = scored.filter((x) => x.c >= LINK_CONFIDENCE);
+  if (!kept.length && scored.length) kept = [scored.reduce((best, x) => (x.c > best.c ? x : best))];
+  return kept.map((x) => `${x.argument_id}:${x.relation}`).join(';');
+}
 const entries = [];
 
 for (const a of result.arguments) {
@@ -122,7 +133,7 @@ for (const a of result.arguments) {
   const row = {
     id: a.id, statement_type: 'argument', debate: debateId, time: a.made_at, origin: a.origin.startsWith('panel') ? 'panelist' : 'audience',
     name: a.name, claim: a.claim, main_issue: main, family: main ? top(main) : '', issues: ids.join(';'),
-    instit_action: main === debate.instit_action.id ? 'yes' : 'no', aspect: a.aspect, links: links(a.builds_on), beyond: a.beyond || '',
+    instit_action: main === debate.instit_action.id ? 'yes' : 'no', aspect: a.aspect, links: links(a.builds_on, (x) => confidenceOf.get(`${a.id}|${x.argument_id}`)), beyond: a.beyond || '',
   };
   if (a.origin === 'panel statement') {
     const turn = byId.get(a.source.at_mic_id);

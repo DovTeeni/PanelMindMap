@@ -50,7 +50,7 @@ CSV, UTF-8 (no BOM). Where a cell holds several values, they're separated by `;`
 | 11 | `issues` | Up to 3 issue ids, most relevant first. For now only the main issue is used; the others may get lines later | `d2_t5;d2_t11;d2_t3` |
 | 12 | `instit_action` | `yes` when the main issue is Instit-Action | `no` |
 | 13 | `aspect` | `A`, `B`, `both` or `neither`: which of the debate's two aspects it's about | `both` |
-| 14 | `links` | How arguments connect: `argument id:relation`. For an argument, the arguments it builds on; for a question, the argument it asks about; for other, the argument it repeats or relates to. Relations: `supports`, `challenges`, `extends`, `qualifies`, `applies`, `repeats`, `asks_about` | `A3:extends;A1:extends` |
+| 14 | `links` | How arguments connect: `argument id:relation`. For an argument, the arguments it builds on; for a question, the argument it asks about; for other, the argument it repeats or relates to. Relations: `supports`, `challenges`, `extends`, `qualifies`, `applies`, `repeats`, `asks_about`. Only links with confidence 0.5 or more; a row whose links are all weaker keeps its strongest. | `A3:extends;A1:extends` |
 | 15 | `beyond` | What a building-on argument adds to the ones it links to | Extends the call to recognise teaching… |
 | 16 | `lean` | Questions only: `supportive`, `critical` or `neutral` towards the argument they ask about | |
 | 17 | `air_time` | `strong` for audience rows (only Strong statements are classified); empty for panelists | `strong` |
