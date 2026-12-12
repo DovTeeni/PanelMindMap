@@ -73,12 +73,13 @@ const isInstitAction = (ids) => ids.some((i) => top(i) === IA[0]) && ids.some((i
 
 function phaseOf(panelPhase) {
   if (panelPhase.endsWith('_statements')) return 'statements';
-  if (panelPhase.endsWith('_audience')) return 'discussion';
-  throw new Error(`Unexpected phase "${panelPhase}"`);
+  if (panelPhase.endsWith('_audience')) return 'Q&A';
+  // The map is per debate: the Introduction (opening) and the Conclusion (closing) are never in it.
+  throw new Error(`Phase "${panelPhase}" is not part of a debate`);
 }
 
-// When a row becomes known (for the snapshots): a statement's arguments when the statement ends; a message when
-// it is sent, but a message sent during a statement waits until that statement ends (it is judged against it).
+// When a row becomes known (for the snapshots): a panelist statement's arguments when it ends; an audience statement
+// when it is sent, but one sent during a panelist statement waits until that ends (it is judged against it).
 const statementTurns = result.arguments.filter((a) => a.origin === 'panel statement').map((a) => byId.get(a.source.at_mic_id));
 const endOfTurn = (turn) => {
   if (turn.ended_at) return turn.ended_at;
@@ -97,7 +98,7 @@ for (const a of result.arguments) {
   const ids = a.issues.map((i) => i.id);
   const main = ids[0] || '';
   const row = {
-    id: a.id, statement_type: 'argument', debate: debateId, time: a.made_at, origin: a.origin,
+    id: a.id, statement_type: 'argument', debate: debateId, time: a.made_at, origin: a.origin.startsWith('panel') ? 'panelist' : 'audience',
     name: a.name, claim: a.claim, main_issue: main, family: main ? top(main) : '', issues: ids.join(';'),
     instit_action: isInstitAction(ids) ? 'yes' : 'no', aspect: a.aspect, links: links(a.builds_on), beyond: a.beyond || '',
   };
@@ -111,7 +112,8 @@ for (const a of result.arguments) {
   entries.push(row);
 }
 
-// Messages judged but not made into an argument: "other" for now (the first version had no question decision).
+// Audience statements judged but not made into an argument: "other" for now (the first version had no question
+// decision).
 for (const r of result.audit.messages.filter((x) => !x.new_argument && !x.error)) {
   const m = byId.get(r.message_id);
   entries.push({
