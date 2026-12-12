@@ -175,7 +175,7 @@ for (let at = first; at <= last; at += step) {
 // columns: id, the table row it belongs to, and reacted_to, what was at the mic. A reaction is given to whoever holds
 // the mic: a panelist's turn is the row's source_rows (a split statement's reactions go to the argument being made
 // when each was given); an audience member invited to the mic is linked (linked_id) to the audience statement that
-// is the row. Empty id: a turn with no row (the chair, a question from the floor, an answer not yet in the table).
+// is the row. Empty id: a turn with no row (the chair, or an answer not yet in the table).
 if (reactionsFile) {
   const rowsOfTurn = new Map(); // turn id -> its rows, in time order
   const addRow = (turnId, e) => rowsOfTurn.set(turnId, [...(rowsOfTurn.get(turnId) || []), e].sort((x, y) => t(x.time) - t(y.time)));
@@ -190,12 +190,10 @@ if (reactionsFile) {
   };
   const reactedTo = (turnId) => {
     const turn = byId.get(turnId);
-    const inside = rows.filter((x) => x.at_mic_id === turnId);
     if (!turn) return '';
     if (turn.role === 'panelist') return turn.panel_phase.endsWith('_statements') ? 'panelist statement' : 'answer';
     if (turn.role === 'audience') return 'audience statement';
-    if (inside.some((x) => x.kind === 'floor')) return 'question from the floor';
-    if (inside.some((x) => x.kind === 'screen')) return 'message from the screen';
+    // Whatever the chair repeats from the floor or reads out from the screen is credited to the chair (Dov, 12 Dec).
     return 'chair';
   };
   const reactions = parseCsv(fs.readFileSync(reactionsFile, 'utf8')).filter((r) => r.debate === debateId);
