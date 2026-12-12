@@ -37,25 +37,25 @@ CSV, UTF-8 (no BOM). Where a cell holds several values, they're separated by `;`
 | # | Column | Values | Example |
 |---|---|---|---|
 | 1 | `id` | `A1`, `A2`… for arguments; `Q1`… for questions; `O1`… for other. **Never changes, never reused** | `A7` |
-| 2 | `statement_type` | `argument`, `question` or `other` | `argument` |
+| 2 | `statement_type` | `argument` (a new line on the map), `question` or `other`: see *What each statement becomes* | `argument` |
 | 3 | `debate` | `debate_1` or `debate_2` | `debate_2` |
 | 4 | `time` | When it was made, in UTC (ISO 8601): a panelist's argument from the moment it begins; an audience statement when it was sent | `2026-12-11T19:20:54.710Z` |
 | 5 | `phase` | `statements` or `Q&A`: the debate's phase when it was made. Audience statements come in both | `statements` |
 | 6 | `origin` | `panelist` or `audience`. With `phase`: a panelist in `statements` made it in their statement, a panelist in `Q&A` in an answer | `audience` |
-| 7 | `name` | The node's label, at most 8 words. Arguments only | Count reviewing work in promotion decisions |
+| 7 | `name` | The line's label, at most 8 words. Arguments only | Count reviewing work in promotion decisions |
 | 8 | `claim` | One sentence. For a question, the question; for other, the words of the statement | Peer reviewing is invisible academic work and should be formally credited in promotion criteria, just as teaching is. |
 | 9 | `main_issue` | **Where the argument's line points first:** an id from `issues.csv`, which can be Instit-Action (see *The main issue* below) | `d2_t5` (Departments) |
 | 10 | `family` | The main issue's family; the main issue itself when it has none (a family, a main issue, or Instit-Action) | `d2_t1` (Institutions) |
 | 11 | `issues` | Up to 3 issue ids, most relevant first. For now only the main issue is used; the others may get lines later | `d2_t5;d2_t11;d2_t3` |
 | 12 | `instit_action` | `yes` when the main issue is Instit-Action | `no` |
 | 13 | `aspect` | `A`, `B`, `both` or `neither`: which of the debate's two aspects it's about | `both` |
-| 14 | `links` | The map's lines: `argument id:relation`. For an argument, the arguments it builds on; for a question, the argument it asks about; for other, the argument it relates to without adding anything. Relations: `supports`, `challenges`, `extends`, `qualifies`, `applies`, `repeats`, `asks_about` | `A3:extends;A1:extends` |
+| 14 | `links` | How arguments connect: `argument id:relation`. For an argument, the arguments it builds on; for a question, the argument it asks about; for other, the argument it repeats or relates to. Relations: `supports`, `challenges`, `extends`, `qualifies`, `applies`, `repeats`, `asks_about` | `A3:extends;A1:extends` |
 | 15 | `beyond` | What a building-on argument adds to the ones it links to | Extends the call to recognise teaching… |
 | 16 | `lean` | Questions only: `supportive`, `critical` or `neutral` towards the argument they ask about | |
-| 17 | `air_time` | Audience items: `strong` or `maybe` | `strong` |
+| 17 | `air_time` | `strong` for audience rows (only Strong statements are classified); empty for panelists | `strong` |
 | 18 | `source_rows` | Export row ids, to trace a row back: a panelist's turn at the mic, or the audience statement | `2e567673-…` |
 
-Columns 7–13 and 15 are empty for `other` rows: they aren't arguments, so they aren't clustered. `links` says what an `other` row relates to, if anything.
+Columns 7–13 and 15 are empty for `other` rows, because they draw no line. `links` says what an `other` row relates to, if anything.
 
 ## The main issue
 
