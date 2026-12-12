@@ -19,6 +19,6 @@ The `out/` folder holds the results on the two simulated debates (11 Dec 2026).
 
 `node check.mjs <…-arguments.json> [--out check.md]` compares a run with [answer-key.md](answer-key.md), statement by statement: is the `statement_type` right, is the decision right, and does it build on (or ask about) the right statement? The key's first target is required; an extra one is not counted wrong. Relations are shown but not scored.
 
-`runs/` keeps each checked run: its result, its report and its check (`runs/step3-baseline/`: the first version on debate 2, 12 Dec: 8 of 14 against the key as it was then; `runs/step4-run1` to `run3`: step 4, three runs of debate 2: 9 of 14 each, all but the 5 answers, which come in step 5).
+`runs/` keeps each checked run: its result, its report and its check (`runs/step3-baseline/`: the first version on debate 2, 12 Dec: 8 of 14 against the key as it was then; `runs/step4-run1` to `run3`: step 4, three runs of debate 2: 9 of 14 each, all but the 5 answers, which come in step 5; `runs/step5-run1` to `run3`: step 5, three runs with the answers: 14, 13 and 14 of 14, against the key with AN5 changed after these runs).
 
 Only simulated data belongs in this repository: never a real export.

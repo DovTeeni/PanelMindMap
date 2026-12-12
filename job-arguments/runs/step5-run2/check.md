@@ -2,7 +2,7 @@
 
 Run: `debate-2-debate_2-arguments.json`, made 2026-12-12 22:21 UTC with claude-opus-5-5. Key: `answer-key.md`.
 
-**12 of 14 statements fully right; 39 of 42 checks.**
+**13 of 14 statements fully right; 40 of 42 checks.**
 
 Checks: type · decision · builds on (or asks about). ✗ on a statement the run never judged counts all three.
 
@@ -21,4 +21,4 @@ Checks: type · decision · builds on (or asks about). ✗ on a statement the ru
 | AN3 | 19:23:53 | argument: builds_on | argument: builds_on | extends AS3 | extends AS3; supports PS1 | ✓ ✓ ✓ |
 | AN4 | 19:24:29 | argument: builds_on | argument: builds_on | extends PS2 | extends AS3; extends PS2; supports AS1; extends PS3 | ✓ ✓ ✓ |
 | AS5 | 19:24:36 | other: not_an_argument | other: not_an_argument |  |  | ✓ ✓ ✓ |
-| AN5 | 19:25:10 | argument: builds_on | argument: builds_on | extends AS3 | applies PS4; extends PS1 | ✓ ✓ ✗ |
+| AN5 | 19:25:10 | argument: builds_on | argument: builds_on | extends PS1; applies PS4 | applies PS4; extends PS1 | ✓ ✓ ✓ |

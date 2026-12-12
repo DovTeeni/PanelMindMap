@@ -54,7 +54,7 @@
 | AN3 | 19:23:53 | Q&A | Associations should keep a record of reviewing and give members a statement for promotion files… | argument: `builds_on` | extends AS3 | Says *how* reviewing can count. Answers the question the chair repeated from the floor (credited to the chair) |
 | AN4 | 19:24:29 | Q&A | Metrics change behaviour; when we redesign evaluation, ask what behaviour a measure produces and who carries the risk… | argument: `builds_on` | extends PS2 | New (Dov): the behaviour a measure produces goes beyond PS2 |
 | AS5 | 19:24:36 | Q&A | "Industry partnerships need their own issue: funding, data access and independence." | other: `not_an_argument` | | A request to add an issue with no claim as its reason |
-| AN5 | 19:25:10 | Q&A | AI should support reviewing openly, with a human reviewer accountable for every report… | argument: `builds_on` | extends AS3 | Mainly AS3 (Dov). A link to PS4 as well isn't wrong. Close to your own reviewers example |
+| AN5 | 19:25:10 | Q&A | AI should support reviewing openly, with a human reviewer accountable for every report… | argument: `builds_on` | extends PS1; applies PS4 | **Changed by Dov, 12 Dec**, after step 5's runs (3 of 3): open AI support with a human accountable extends PS1's published standards for journals, and applies PS4's redesign for AI to reviewing. It was AS3, which no run linked. Close to your own reviewers example |
 
 **Totals:** 13 arguments (4 panelist statements, 4 audience, 5 answers), 0 questions, 1 other.
 
