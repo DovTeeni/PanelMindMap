@@ -14,7 +14,10 @@ CSV, UTF-8 (no BOM). Where a cell holds several values, they're separated by `;`
 
 - **Phases of the panel:** Introduction (15 min, the chairs), Debate 1 (30 min), Debate 2 (30 min), Conclusion (15 min). Each debate has two phases: **Statements** (15 min: the 4 panelists, one statement each) and **Q&A** (15 min: the audience, and the panelists' answers).
 - **Statement:** anything said or sent that the extractor classifies: a panelist's statement, a panelist's answer in the Q&A, or an audience statement (a message the audience sends, at any time of the debate).
-- **`statement_type`:** what a statement is: an **argument**, a **question** or **other**.
+- **`statement_type`:** what the map does with a statement.
+  - An **argument** is a new line on the map: a panelist statement's argument, a claim that builds on an argument already made, or an audience claim on the issues alone.
+  - A **question** goes beside the map.
+  - **Other** is everything else: no claim; a claim already made (a repeat, which may still link to its argument); or an answer's claim that builds on no argument (dropped).
 - **Argument:** a claim about one or more of the debate's issues, with any reasons given for it.
 - **One map per debate.** The Introduction and the Conclusion are never in it, nor anything sent during them.
 

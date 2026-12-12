@@ -11,6 +11,7 @@ A collective mind map of an expert panel's debate: the arguments made, and how t
 
 - **Phases of the panel:** Introduction (15 min, the chairs), Debate 1 (30 min), Debate 2 (30 min), Conclusion (15 min). Each debate has two phases: **Statements** (15 min, the 4 panelists, one statement each) and **Q&A** (15 min, the audience). In the export: `opening`, `r1_statements`, `r1_audience`, `r2_statements`, `r2_audience`, `closing`.
 - **Statement:** anything the extractor classifies: a panelist's statement, a panelist's answer in the Q&A, or an audience statement (what the older documents call a "message"). Each has a `statement_type`: argument, question or other.
+- **`statement_type` = argument means a new line on the map:** a panelist statement's argument, `builds_on` or `issues_only`. A repeat (`adds_nothing_new`) and an answer's claim that builds on nothing (`unrelated_claim`, dropped) are `other`, though they make a claim (Dov, 12 Dec). The key for the simulated debates is `job-arguments/answer-key.md`.
 - **Argument:** unchanged (a claim about the debate's issues, with any reasons given for it).
 - **One map per debate:** the Introduction and the Conclusion are never mapped, nor anything sent during them.
 - **What the extractor classifies:** the 4 panelist statements, the panelists' answers in the Q&A, and audience statements with **Strong** air time only. Not Maybe, not unrated, and not the questions from the floor or the screen (Dov, 12 Dec: "stick to the strong only").
