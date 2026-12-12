@@ -14,11 +14,11 @@ Node 20 or later, no `npm install` needed. From the repository root:
 node clean-export/clean-export.mjs sample-data/debate-1/debate-1.csv
 ```
 
-This writes `sample-data/debate-1/debate-1-clean.csv`. Add `--out <file>` to write somewhere else. The input must be the Export CSV, not the `-reactions` file: the script stops and says so if columns are missing.
+This writes `sample-data/debate-1/debate-1-clean.csv`. Add `--out <file>` to write somewhere else, and `--example-types` to fill `statement_type` with made-up example values (see below). The input must be the Export CSV, not the `-reactions` file: the script stops and says so if columns are missing.
 
 ## Example files
 
-Made from the simulated data (12 Dec 2026):
+Made from the simulated data (12 Dec 2026), with `--example-types`:
 
 | File | Rows |
 |---|---|
@@ -57,7 +57,20 @@ Made from the simulated data (12 Dec 2026):
 | `other` | No claim: greetings, thanks, handing over the floor, remarks about the session or the technology |
 | *(empty)* | Not classified yet, or a row with no text (`at_mic`) |
 
-**For now the column is empty in every row.** A later job will fill it, so the format is fixed but the values aren't in yet. Code that reads the clean file should accept an empty value.
+A later job will fill this column with real values. Until then:
+
+- **By default** the column is empty in every row.
+- **With `--example-types`** it holds **made-up example values**, so the other jobs have something to build on. Every row with text is `argument`, except every third audience row with text (audience messages, `voiced`, `floor`, `screen`), which is `other`. Rows with no text stay empty. This is a fixed pattern, **not a judgement of the content**: some rows marked `other` are plainly arguments, and no row is `question` yet.
+
+The three example files below were made with `--example-types`:
+
+| File | `argument` | `other` | empty |
+|---|---|---|---|
+| `debate-1-clean.csv` | 142 | 21 | 17 |
+| `debate-2-clean.csv` | 137 | 21 | 17 |
+| `whole-run-clean.csv` | 282 | 43 | 35 |
+
+Code that reads the clean file should accept all three values and an empty one, `question` included.
 
 ## Known gap
 

@@ -1,10 +1,13 @@
 // Reads one Export CSV of the Panel Backchannel and writes a clean CSV for the PanelMindMap jobs:
 // - only the 16 columns the jobs use ("PanelMindMap - finding arguments", section 12), in that order;
 // - no names (section 8): speaker_name becomes "a panelist", "the chair" or "an audience member";
-// - one added column, statement_type: argument, question or other. Left empty for now; a later job fills it.
+// - one added column, statement_type: argument, question or other. Left empty; a later job fills it.
+//   With --example-types it holds made-up values, so the other jobs have something to build on:
+//   every row with text is "argument", except every third audience row with text, which is "other".
+//   These are NOT a judgement of the content.
 // Every row is kept, so the ids that link rows (at_mic_id, body_id, linked_id) still point to rows in the file.
 //
-// Usage: node clean-export.mjs <export.csv> [--out <clean.csv>]
+// Usage: node clean-export.mjs <export.csv> [--out <clean.csv>] [--example-types]
 // Default output: <export>-clean.csv, next to the input. No dependencies: Node 20 or later.
 
 import fs from 'node:fs';
@@ -56,9 +59,10 @@ const argv = process.argv.slice(2);
 const input = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--out');
 const outIdx = argv.indexOf('--out');
 if (!input) {
-  console.error('Usage: node clean-export.mjs <export.csv> [--out <clean.csv>]');
+  console.error('Usage: node clean-export.mjs <export.csv> [--out <clean.csv>] [--example-types]');
   process.exit(1);
 }
+const exampleTypes = argv.includes('--example-types');
 const output = outIdx >= 0 && argv[outIdx + 1]
   ? argv[outIdx + 1]
   : path.join(path.dirname(input), `${path.basename(input, '.csv')}-clean.csv`);
@@ -72,11 +76,23 @@ if (missing.length) {
 }
 
 const header = [...COLUMNS, 'statement_type'];
-const lines = [csvLine(header), ...rows.map(cleanRow).map((r) => csvLine(header.map((c) => r[c])))];
+const clean = rows.map(cleanRow);
+if (exampleTypes) {
+  let audienceTexts = 0;
+  for (const r of clean) {
+    if (!r.text.trim()) continue; // at_mic rows have no words: nothing to classify
+    r.statement_type = r.role === 'audience' && ++audienceTexts % 3 === 0 ? 'other' : 'argument';
+  }
+}
+const lines = [csvLine(header), ...clean.map((r) => csvLine(header.map((c) => r[c])))];
 // UTF-8 with a BOM, like the export, so Excel shows accents and emoji correctly.
 fs.writeFileSync(output, '﻿' + lines.join('\n') + '\n', 'utf8');
 
 const kinds = rows.reduce((m, r) => ((m[r.kind] = (m[r.kind] ?? 0) + 1), m), {});
 console.log(`${path.basename(input)}: ${rows.length} rows, ${head.length} columns -> ${header.length} columns`);
 console.log(`  rows by kind: ${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ')}`);
+if (exampleTypes) {
+  const types = clean.reduce((m, r) => ((m[r.statement_type || '(empty)'] = (m[r.statement_type || '(empty)'] ?? 0) + 1), m), {});
+  console.log(`  statement_type (example values): ${Object.entries(types).map(([k, n]) => `${k} ${n}`).join(', ')}`);
+}
 console.log(`  written: ${output}`);
