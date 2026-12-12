@@ -127,10 +127,10 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
   - `starts_at_chunk`;
   - `evidence`: an exact quote of up to 25 words.
 
-### `place-message.md`: one per Strong message
+### `place-message.md`: one per Strong audience statement
 
 - **Blanks:**
-  - `{message}`, `{ticked issues}` (labels), `{sent}` (HH:MM:SS), `{phase}` (the phase's label);
+  - `{statement}`, `{ticked issues}` (labels), `{sent}` (HH:MM:SS), `{phase}` (today's name: 'Debate 2: Statements' or 'Debate 2: Q&A');
   - `{established}`: one line per argument: id · name · claim · issues · made at · by the panel or the audience;
   - `{exchange}`, `{timing}`, `{issue matches}` (rule 8, each in one plain sentence);
   - `{ideas}`: each idea's type, aspect, stance, novelty and wording, or "none".
@@ -160,9 +160,9 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 ### Rules the app applies, not the AI
 
 - The split (rule 4).
-- A new argument is created only with a claim (has_claim true): for a message, builds_on or issues_only; for an answer, builds_on only.
+- A new argument is created only with a claim (has_claim true): for an audience statement, builds_on or issues_only; for an answer, builds_on only.
 - An `argument_id` the AI gives that is not established is dropped.
-- Builds_on with no related argument left becomes issues_only for a message, and unrelated_claim for an answer.
+- Builds_on with no related argument left becomes issues_only for an audience statement, and unrelated_claim for an answer.
 
 ## Settings
 
@@ -185,6 +185,6 @@ The prompts are the new ones, so the old script would now ask for a `question_le
 
 ## Open questions and known gaps
 
-- **"Made only of questions"** (rule 9, Dov agreed): a rhetorical question alone ("Is that integration or decoration?") is a question, not an argument, to keep the map small. A message that states a claim before its question is judged by the claim.
+- **"Made only of questions"** (rule 9, Dov agreed): a rhetorical question alone ("Is that integration or decoration?") is a question, not an argument, to keep the map small. An audience statement that makes a claim before its question is judged by the claim.
 - The **issues signal** is broad: an audience statement ticking a family in general (e.g. Institutions) matches every argument with any of its narrower issues.
 - In the first version, all 8 sample statements gave one argument each (confidence 0.15 to 0.35). The split was tested on two test copies that glue two statements together: the announced one split on the marker, the unannounced one at confidence 0.85, close to 0.8.
