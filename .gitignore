@@ -12,3 +12,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Mind map: the manager settings saved by serve.py
+mindmap/.settings.json
