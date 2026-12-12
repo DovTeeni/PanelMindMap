@@ -1,0 +1,719 @@
+{
+  "job": "find-arguments",
+  "made_at": "2026-12-12T20:06:43.493Z",
+  "source": "debate-2.csv",
+  "debate": {
+    "id": "debate_2",
+    "title": "Governance for Performance vs Shared Values",
+    "aspects": {
+      "a": "Performance",
+      "b": "Shared values (equivalent to values: fairness, equity and trustworthiness)"
+    }
+  },
+  "settings": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "splitConfidence": 0.8,
+    "audienceLevels": [
+      "strong"
+    ]
+  },
+  "usage": {
+    "calls": 9,
+    "input": 33150,
+    "output": 7805,
+    "failed": 0
+  },
+  "arguments": [
+    {
+      "id": "A1",
+      "name": "Enforceable, published values standards for journals",
+      "claim": "The association should set a small set of enforceable values-based standards for its journals on reviewing, disclosure and accountability, and publish how each journal meets them, alongside performance metrics.",
+      "reasons": [
+        "Journals are governed by countable performance metrics that do not capture fairness or trustworthiness.",
+        "Symbolic value rules, such as general AI-use declarations, produce compliance rather than information, cannot be policed, and drive use underground.",
+        "Values must be operationalised through accountability mechanisms, such as disclosing material AI use in methods and having genre-specific thresholds."
+      ],
+      "issues": [
+        {
+          "id": "d2_t3",
+          "label": "Journals"
+        },
+        {
+          "id": "d2_t2",
+          "label": "Associations"
+        },
+        {
+          "id": "d2_t12",
+          "label": "AI impact"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 1,
+      "made_at": "2026-12-11T19:16:02.687Z",
+      "evidence": "Our association should set values-based standards for its journals, a small set of principles on reviewing, disclosure and accountability that can actually be enforced.",
+      "source": {
+        "at_mic_id": "c05e0614-42f3-442c-bdd2-8953a667420b",
+        "first_row_id": "4b0e3ef4-18b5-4c9c-9fa8-e25093abfdba"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A2",
+      "name": "Evaluate research by impact, not publication counts",
+      "claim": "Research should be evaluated by what it changes for the field, organisations and society, not mainly by how many papers appear on a journal list, so that researchers regain autonomy to pursue harder questions.",
+      "reasons": [
+        "Publication counts become the goal and constrain researchers' choice of questions from within the academy",
+        "Counts reward safe incremental work and discourage risky, values-oriented research such as equity or fairness",
+        "Recognising impact through a few key contributions, reading the work, and valuing practical and societal impact would remove the career risk"
+      ],
+      "issues": [
+        {
+          "id": "d2_t7",
+          "label": "Research"
+        },
+        {
+          "id": "d2_t5",
+          "label": "Departments"
+        },
+        {
+          "id": "d2_t3",
+          "label": "Journals"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 2,
+      "made_at": "2026-12-11T19:17:31.019Z",
+      "evidence": "What I am saying is that we should evaluate research by what it changes, not only by how much of it is published.",
+      "source": {
+        "at_mic_id": "0fc73c1a-6939-404d-9491-d1bc1d4bc15e",
+        "first_row_id": "39be090f-7fae-4cb8-a09b-18120cee2c8b"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A3",
+      "name": "Fair governance through mentoring, access, teaching recognition",
+      "claim": "Governance in IS should replace the single research-performance yardstick with structured mentoring, open access to resources, and real recognition of teaching in hiring and promotion, because the current standard reproduces inequality for under-resourced early career scholars.",
+      "reasons": [
+        "Hiring and promotion count research while ignoring teaching, which is most of what departments deliver",
+        "Identical rules for unequal starting points reproduce inequality, and AI tools may widen this digital divide",
+        "Developing people and teaching well improves performance over time"
+      ],
+      "issues": [
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t8",
+          "label": "Teaching"
+        },
+        {
+          "id": "d2_t5",
+          "label": "Departments"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 3,
+      "made_at": "2026-12-11T19:18:59.368Z",
+      "evidence": "So what would fair governance look like? I would say three things: mentoring, access, and recognition for teaching.",
+      "source": {
+        "at_mic_id": "58c63f6b-c51d-4b6e-9722-c053e7d146f5",
+        "first_row_id": "16602bab-44ec-4114-9fe1-f5e93bf3c580"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A4",
+      "name": "Radical governance redesign in response to AI",
+      "claim": "Because AI is undermining the assumptions behind our review, teaching and institutional governance faster than incremental reform can respond, the community should pursue and lead a more radical redesign of how it governs itself while it still has legitimacy.",
+      "reasons": [
+        "AI invalidates core assumptions, such as costly writing and scarce reviewing, so adding AI tools only speeds up a broken process",
+        "Incremental reform took decades, while AI allows perhaps two years",
+        "Institutional legitimacy rests on members' acceptance, which could erode quickly if the system seems untrustworthy"
+      ],
+      "issues": [
+        {
+          "id": "d2_t13",
+          "label": "Change"
+        },
+        {
+          "id": "d2_t12",
+          "label": "AI impact"
+        },
+        {
+          "id": "d2_t1",
+          "label": "Institutions"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 4,
+      "made_at": "2026-12-11T19:20:15.940Z",
+      "evidence": "So I think it is time for a more radical change in how our community governs itself, and we should lead that change",
+      "source": {
+        "at_mic_id": "999e7a14-9ba9-487e-9ed8-f09634d9d20c",
+        "first_row_id": "11871430-5355-4cf2-b583-8d0f21723174"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A5",
+      "name": "Narrow publication metrics shape students' priorities",
+      "claim": "Because students learn from faculty what counts, rewarding only top-journal papers will lead them to chase those papers rather than broader values.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t8",
+          "label": "Teaching"
+        },
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t7",
+          "label": "Research"
+        }
+      ],
+      "aspect": "both",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:16:40.479Z",
+      "beyond": "",
+      "source": {
+        "message_id": "f915c3c8-2567-4272-a65e-4d8a27d7358b"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A6",
+      "name": "Counting peer reviewing in promotion",
+      "claim": "Peer reviewing is invisible academic work and should be formally credited in promotion criteria, just as teaching is.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t5",
+          "label": "Departments"
+        },
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t3",
+          "label": "Journals"
+        }
+      ],
+      "aspect": "both",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:20:54.710Z",
+      "beyond": "It extends the call to recognise teaching in hiring and promotion to reviewing work, which is currently uncredited.",
+      "source": {
+        "message_id": "2e567673-1472-46d4-bdd0-866a6485104d"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A3",
+          "relation": "extends"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "AI makes teaching programs outdated first",
+      "claim": "AI will change teaching before other academic activities, and current programs, designed for a world without AI, are already outdated.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t8",
+          "label": "Teaching"
+        },
+        {
+          "id": "d2_t12",
+          "label": "AI impact"
+        }
+      ],
+      "aspect": "neither",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:22:06.959Z",
+      "beyond": "It singles out teaching as the first area AI will transform and says current curricula are already outdated, while A4 argues more generally for a radical governance redesign.",
+      "source": {
+        "message_id": "3ef030d5-6670-4ac4-85f6-e3d838a23658"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A4",
+          "relation": "extends"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "message_id": "0f9c54de-6cb2-4f8d-90b7-29f0c5d411f2",
+      "sent_at": "2026-12-11T19:19:09.534Z",
+      "argument_id": "A3",
+      "relation": "extends",
+      "signals": [
+        "timing",
+        "content"
+      ],
+      "confidence": 0.35,
+      "new_argument": null
+    },
+    {
+      "message_id": "2e567673-1472-46d4-bdd0-866a6485104d",
+      "sent_at": "2026-12-11T19:20:54.710Z",
+      "argument_id": "A3",
+      "relation": "extends",
+      "signals": [
+        "content",
+        "issues"
+      ],
+      "confidence": 0.75,
+      "new_argument": "A6"
+    },
+    {
+      "message_id": "3ef030d5-6670-4ac4-85f6-e3d838a23658",
+      "sent_at": "2026-12-11T19:22:06.959Z",
+      "argument_id": "A4",
+      "relation": "extends",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.75,
+      "new_argument": "A7"
+    }
+  ],
+  "audit": {
+    "statements": [
+      {
+        "statement": 1,
+        "presented_at": "2026-12-11T19:16:02.687Z",
+        "words": 510,
+        "chunks": 13,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A1"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Enforceable, published values standards for journals",
+            "claim": "The association should set a small set of enforceable values-based standards for its journals on reviewing, disclosure and accountability, and publish how each journal meets them, alongside performance metrics.",
+            "reasons": [
+              "Journals are governed by countable performance metrics that do not capture fairness or trustworthiness.",
+              "Symbolic value rules, such as general AI-use declarations, produce compliance rather than information, cannot be policed, and drive use underground.",
+              "Values must be operationalised through accountability mechanisms, such as disclosing material AI use in methods and having genre-specific thresholds."
+            ],
+            "issues": [
+              "d2_t3",
+              "d2_t2",
+              "d2_t12"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "Our association should set values-based standards for its journals, a small set of principles on reviewing, disclosure and accountability that can actually be enforced."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.3,
+          "split": [
+            {
+              "name": "Enforceable, published values standards for journals",
+              "claim": "The association should set a small set of enforceable values-based standards for its journals on reviewing, disclosure and accountability, and publish how each journal meets them, alongside performance metrics.",
+              "reasons": [
+                "Journals are governed by countable performance metrics that do not capture fairness or trustworthiness.",
+                "Symbolic value rules, such as general AI-use declarations, produce compliance rather than information, cannot be policed, and drive use underground.",
+                "Values must be operationalised through accountability mechanisms, such as disclosing material AI use in methods and having genre-specific thresholds."
+              ],
+              "issues": [
+                "d2_t3",
+                "d2_t2",
+                "d2_t12"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "Our association should set values-based standards for its journals, a small set of principles on reviewing, disclosure and accountability that can actually be enforced."
+            }
+          ],
+          "why": "The critique of metric-driven journal governance, the critique of symbolic AI declarations and the case for accountability mechanisms all build toward one final proposal. That proposal is enforceable, published values standards for journals. The speaker uses no explicit claim markers, so this reads as a single chain."
+        }
+      },
+      {
+        "statement": 2,
+        "presented_at": "2026-12-11T19:17:25.133Z",
+        "words": 526,
+        "chunks": 14,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A2"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Evaluate research by impact, not publication counts",
+            "claim": "Research should be evaluated by what it changes for the field, organisations and society, not mainly by how many papers appear on a journal list, so that researchers regain autonomy to pursue harder questions.",
+            "reasons": [
+              "Publication counts become the goal and constrain researchers' choice of questions from within the academy",
+              "Counts reward safe incremental work and discourage risky, values-oriented research such as equity or fairness",
+              "Recognising impact through a few key contributions, reading the work, and valuing practical and societal impact would remove the career risk"
+            ],
+            "issues": [
+              "d2_t7",
+              "d2_t5",
+              "d2_t3"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 2,
+            "evidence": "What I am saying is that we should evaluate research by what it changes, not only by how much of it is published."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.12,
+          "split": [
+            {
+              "name": "Evaluate research by impact, not publication counts",
+              "claim": "Research should be evaluated by what it changes for the field, organisations and society, not mainly by how many papers appear on a journal list, so that researchers regain autonomy to pursue harder questions.",
+              "reasons": [
+                "Publication counts become the goal and constrain researchers' choice of questions from within the academy",
+                "Counts reward safe incremental work and discourage risky, values-oriented research such as equity or fairness",
+                "Recognising impact through a few key contributions, reading the work, and valuing practical and societal impact would remove the career risk"
+              ],
+              "issues": [
+                "d2_t7",
+                "d2_t5",
+                "d2_t3"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 2,
+              "evidence": "What I am saying is that we should evaluate research by what it changes, not only by how much of it is published."
+            }
+          ],
+          "why": "The statement is one chain. The diagnosis that counts become the goal, the link between the two debates (metrics constrain autonomy), and the harms to risky, values-based research all lead to one final claim: evaluate research by impact, which would give researchers back autonomy. \"I also want to make a link\" only changes the topic and does not announce a separate claim."
+        }
+      },
+      {
+        "statement": 3,
+        "presented_at": "2026-12-11T19:18:59.368Z",
+        "words": 473,
+        "chunks": 12,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A3"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Fair governance through mentoring, access, teaching recognition",
+            "claim": "Governance in IS should replace the single research-performance yardstick with structured mentoring, open access to resources, and real recognition of teaching in hiring and promotion, because the current standard reproduces inequality for under-resourced early career scholars.",
+            "reasons": [
+              "Hiring and promotion count research while ignoring teaching, which is most of what departments deliver",
+              "Identical rules for unequal starting points reproduce inequality, and AI tools may widen this digital divide",
+              "Developing people and teaching well improves performance over time"
+            ],
+            "issues": [
+              "d2_t11",
+              "d2_t8",
+              "d2_t5"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "So what would fair governance look like? I would say three things: mentoring, access, and recognition for teaching."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.15,
+          "split": [
+            {
+              "name": "Fair governance through mentoring, access, teaching recognition",
+              "claim": "Governance in IS should replace the single research-performance yardstick with structured mentoring, open access to resources, and real recognition of teaching in hiring and promotion, because the current standard reproduces inequality for under-resourced early career scholars.",
+              "reasons": [
+                "Hiring and promotion count research while ignoring teaching, which is most of what departments deliver",
+                "Identical rules for unequal starting points reproduce inequality, and AI tools may widen this digital divide",
+                "Developing people and teaching well improves performance over time"
+              ],
+              "issues": [
+                "d2_t11",
+                "d2_t8",
+                "d2_t5"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "So what would fair governance look like? I would say three things: mentoring, access, and recognition for teaching."
+            }
+          ],
+          "why": "The statement is a chain: the critique of research-only evaluation, its unequal cost, and the AI-driven divide all lead to one proposal for fair governance. Its three parts (mentoring, access, teaching recognition) are components of that single proposal, not separately announced claims."
+        }
+      },
+      {
+        "statement": 4,
+        "presented_at": "2026-12-11T19:20:15.940Z",
+        "words": 463,
+        "chunks": 13,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A4"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Radical governance redesign in response to AI",
+            "claim": "Because AI is undermining the assumptions behind our review, teaching and institutional governance faster than incremental reform can respond, the community should pursue and lead a more radical redesign of how it governs itself while it still has legitimacy.",
+            "reasons": [
+              "AI invalidates core assumptions, such as costly writing and scarce reviewing, so adding AI tools only speeds up a broken process",
+              "Incremental reform took decades, while AI allows perhaps two years",
+              "Institutional legitimacy rests on members' acceptance, which could erode quickly if the system seems untrustworthy"
+            ],
+            "issues": [
+              "d2_t13",
+              "d2_t12",
+              "d2_t1"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "So I think it is time for a more radical change in how our community governs itself, and we should lead that change"
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.12,
+          "split": [
+            {
+              "name": "Radical governance redesign in response to AI",
+              "claim": "Because AI is undermining the assumptions behind our review, teaching and institutional governance faster than incremental reform can respond, the community should pursue and lead a more radical redesign of how it governs itself while it still has legitimacy.",
+              "reasons": [
+                "AI invalidates core assumptions, such as costly writing and scarce reviewing, so adding AI tools only speeds up a broken process",
+                "Incremental reform took decades, while AI allows perhaps two years",
+                "Institutional legitimacy rests on members' acceptance, which could erode quickly if the system seems untrustworthy"
+              ],
+              "issues": [
+                "d2_t13",
+                "d2_t12",
+                "d2_t1"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "So I think it is time for a more radical change in how our community governs itself, and we should lead that change"
+            }
+          ],
+          "why": "The statement is one chain. AI's pace, the invalidated assumptions, the weighing of incrementalist against reformist views, trial redesigns and the legitimacy risk all build toward the final claim that the community should lead radical governance change."
+        }
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "f915c3c8-2567-4272-a65e-4d8a27d7358b",
+        "sent_at": "2026-12-11T19:16:40.479Z",
+        "text": "Students learn from us what counts. If only top-journal papers count, that is what they will chase.",
+        "ticked": "Teaching, People-centered",
+        "got_mic": true,
+        "signals": {
+          "exchange": "Its sender got the mic at 19:22:01; no panelist answered in the same exchange.",
+          "timing": "When it was sent, a panelist was presenting the statement that had so far made A1.",
+          "issues": "no argument above shares its issues"
+        },
+        "decision": "independent",
+        "new_argument": "A5",
+        "related": [],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Because students learn from faculty what counts in academia, rewarding only top-journal publications teaches them to chase those publications.",
+          "decision": "independent",
+          "related": [],
+          "new_argument": {
+            "name": "Narrow publication metrics shape students' priorities",
+            "claim": "Because students learn from faculty what counts, rewarding only top-journal papers will lead them to chase those papers rather than broader values.",
+            "beyond": "",
+            "issues": [
+              "d2_t8",
+              "d2_t11",
+              "d2_t7"
+            ],
+            "aspect": "both"
+          },
+          "why": "The message makes a claim about how performance-only incentives are passed on to students through teaching. Its timing overlaps A1, but A1 is about values standards for journals, which this message does not address, so it stands as a new argument on the issues."
+        }
+      },
+      {
+        "message_id": "0f9c54de-6cb2-4f8d-90b7-29f0c5d411f2",
+        "sent_at": "2026-12-11T19:19:09.534Z",
+        "text": "None of the issues covers scholars from the Global South: visas, fees and access to data.",
+        "ticked": "Other",
+        "got_mic": true,
+        "signals": {
+          "exchange": "Its sender got the mic at 19:22:19. In the same exchange, a panelist then answered: \"Publication metrics push doctoral students away from values research early; journals and doctoral programs should explicitly make space for such work.\" (that panelist's own statement made A2); and a panelist then answered: \"Senior faculty evaluations should credit mentoring through documented, accountable evidence of contributions and outcomes, not symbolic box-ticking statements.\" (that panelist's own statement made A1).",
+          "timing": "When it was sent, a panelist was presenting the statement that had so far made A3.",
+          "issues": "no argument above shares its issues"
+        },
+        "decision": "not_an_argument",
+        "new_argument": null,
+        "related": [
+          {
+            "argument_id": "A3",
+            "relation": "extends",
+            "signals": [
+              "timing",
+              "content"
+            ],
+            "confidence": 0.35
+          }
+        ],
+        "answer": {
+          "has_claim": false,
+          "claim_reading": "The message notes that the issue list does not cover Global South scholars and names topics (visas, fees, data access), but gives no reason that is itself a claim; it is a request to add an issue.",
+          "decision": "not_an_argument",
+          "related": [
+            {
+              "argument_id": "A3",
+              "relation": "extends",
+              "signals": [
+                "timing",
+                "content"
+              ],
+              "confidence": 0.35
+            }
+          ],
+          "new_argument": {
+            "name": "",
+            "claim": "",
+            "beyond": "",
+            "issues": [],
+            "aspect": "neither"
+          },
+          "why": "The message only points out a gap in the issue list and names topics for it, without asserting a position or a reason, so it is a request to add an issue rather than an argument. It touches on A3's concern with access and inequality for under-resourced scholars, but only loosely."
+        }
+      },
+      {
+        "message_id": "2e567673-1472-46d4-bdd0-866a6485104d",
+        "sent_at": "2026-12-11T19:20:54.710Z",
+        "text": "Reviewing is invisible work. It should count in promotion, like teaching does.",
+        "ticked": "Institutions",
+        "got_mic": true,
+        "signals": {
+          "exchange": "Its sender got the mic at 19:24:17. In the same exchange, a panelist then answered: \"Metrics shape careers and behaviour, so evaluation redesign should ask what conduct measures produce and who bears career risk, not just accuracy.\" (that panelist's own statement made A1); and a panelist then answered: \"AI should openly support overloaded peer review through matching, methods checks and triage, while human reviewers remain accountable for every evaluation.\" (that panelist's own statement made A4).",
+          "timing": "When it was sent, a panelist was presenting the statement that had so far made A4.",
+          "issues": "A1 (Institutions), A2 (Institutions), A3 (Institutions), A4 (Institutions)"
+        },
+        "decision": "builds_on",
+        "new_argument": "A6",
+        "related": [
+          {
+            "argument_id": "A3",
+            "relation": "extends",
+            "signals": [
+              "content",
+              "issues"
+            ],
+            "confidence": 0.75
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Reviewing is invisible, uncredited work and should be formally counted in promotion decisions, as teaching is.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A3",
+              "relation": "extends",
+              "signals": [
+                "content",
+                "issues"
+              ],
+              "confidence": 0.75
+            }
+          ],
+          "new_argument": {
+            "name": "Counting peer reviewing in promotion",
+            "claim": "Peer reviewing is invisible academic work and should be formally credited in promotion criteria, just as teaching is.",
+            "beyond": "It extends the call to recognise teaching in hiring and promotion to reviewing work, which is currently uncredited.",
+            "issues": [
+              "d2_t5",
+              "d2_t11",
+              "d2_t3"
+            ],
+            "aspect": "both"
+          },
+          "why": "The message applies the logic of recognising non-research work in promotion, which A3 makes for teaching, to peer reviewing. That makes it a new claim building on A3. The exchange replies were about metrics and AI in review, not about crediting reviewing, so they do not establish a stronger link to A1 or A4."
+        }
+      },
+      {
+        "message_id": "3ef030d5-6670-4ac4-85f6-e3d838a23658",
+        "sent_at": "2026-12-11T19:22:06.959Z",
+        "text": "AI will change teaching first. Our programs are still designed for a world without it.",
+        "ticked": "Teaching, AI impact",
+        "got_mic": false,
+        "signals": {
+          "exchange": "Its sender did not get the mic.",
+          "timing": "When it was sent, an audience member had the mic.",
+          "issues": "A1 (AI impact), A2 (Teaching), A3 (Teaching), A4 (AI impact), A5 (Teaching)"
+        },
+        "decision": "builds_on",
+        "new_argument": "A7",
+        "related": [
+          {
+            "argument_id": "A4",
+            "relation": "extends",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.75
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "AI will disrupt teaching before other academic activities, and current IS programs are outdated because they were designed for a world without AI.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A4",
+              "relation": "extends",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.75
+            }
+          ],
+          "new_argument": {
+            "name": "AI makes teaching programs outdated first",
+            "claim": "AI will change teaching before other academic activities, and current programs, designed for a world without AI, are already outdated.",
+            "beyond": "It singles out teaching as the first area AI will transform and says current curricula are already outdated, while A4 argues more generally for a radical governance redesign.",
+            "issues": [
+              "d2_t8",
+              "d2_t12"
+            ],
+            "aspect": "neither"
+          },
+          "why": "The message echoes A4's view that AI is undermining teaching assumptions. It adds a specific claim that teaching is hit first and that current programs are already obsolete."
+        }
+      },
+      {
+        "message_id": "34a167fb-0126-451f-bed9-e7a87487d1c4",
+        "sent_at": "2026-12-11T19:24:36.641Z",
+        "text": "Industry partnerships need their own issue: funding, data access and independence.",
+        "ticked": "Other",
+        "got_mic": false,
+        "signals": {
+          "exchange": "Its sender did not get the mic.",
+          "timing": "When it was sent, a panelist was answering in the discussion: \"Metrics shape careers and behaviour, so evaluation redesign should ask what conduct measures produce and who bears career risk, not just accuracy.\".",
+          "issues": "no argument above shares its issues"
+        },
+        "decision": "not_an_argument",
+        "new_argument": null,
+        "related": [],
+        "answer": {
+          "has_claim": false,
+          "claim_reading": "The message asks for industry partnerships to be added as an issue and lists what it would cover (funding, data access, independence); this list names the issue's scope but asserts nothing about it, so there is no claim.",
+          "decision": "not_an_argument",
+          "related": [],
+          "new_argument": {
+            "name": "",
+            "claim": "",
+            "beyond": "",
+            "issues": [],
+            "aspect": "neither"
+          },
+          "why": "This is a request to add an issue. Its scope is given only as a list of topics, not as a reason that is itself a claim. It addresses none of the existing arguments."
+        }
+      }
+    ]
+  }
+}

@@ -7,12 +7,18 @@ A PanelMindMap job: finds the arguments of one debate in a Panel Backchannel Exp
 ## Run it
 
 1. Node 20 or later. In this folder: `npm install`
-2. Credentials: `ant auth login` (or set `ANTHROPIC_API_KEY` in your shell). Never commit a key.
-3. `node find-arguments.mjs ../sample-data/debate-2/debate-2.csv`
+2. Credentials: `ANTHROPIC_API_KEY` in `.env` at the repository root (git-ignored), passed only to the run: `node --env-file=../.env …`. Or `ant auth login`. Never commit a key.
+3. `node --env-file=../.env find-arguments.mjs ../sample-data/debate-2/debate-2.csv`
    - A file with both debates: add `--debate debate_1` or `--debate debate_2`.
    - `--out <folder>` to write elsewhere; `--statements-only` to skip the audience.
 4. Results: `out/<file>-<debate>-arguments.json` (for the map) and `out/<file>-<debate>-report.md` (to read).
 
 The `out/` folder holds the results on the two simulated debates (11 Dec 2026).
+
+## Check a run against the answer key
+
+`node check.mjs <…-arguments.json> [--out check.md]` compares a run with [answer-key.md](answer-key.md), statement by statement: is the `statement_type` right, is the decision right, and does it build on (or ask about) the right statement? The key's first target is required; an extra one is not counted wrong. Relations are shown but not scored.
+
+`runs/` keeps each checked run: its result, its report and its check (`runs/step3-baseline/`: the first version on debate 2, 12 Dec).
 
 Only simulated data belongs in this repository: never a real export.

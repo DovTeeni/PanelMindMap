@@ -18,6 +18,11 @@ A collective mind map of an expert panel's debate: the arguments made, and how t
 - **Question from the floor:** an audience question with no message sent beforehand and no invitation to the mic. In the export it's a `floor` row under the chair's turn, with no `linked_id`. The audience members invited to the mic (by the mic manager) are linked to their Strong statement.
 - Use "Q&A", not "discussion". `SPEC.md`, the prompts and the Word document still use the older words ("message", "discussion"). Bring them in line as each step touches them, with Dov's OK on the wording.
 
+## Working order
+
+- **Debate 2 first** (`sample-data/debate-2/debate-2.csv`): build, run and check everything on debate 2 before debate 1 (Dov, 12 Dec). The map is per debate.
+- **The steps** (one branch and one pull request each): 3 a checker and a baseline run; 4 the spec in today's terms, and audience statements up to the spec; 5 the panelists' answers on one timeline; 6 the extractor writes the map table itself, growing live; 7 later, live with the Panel Backchannel.
+
 ## Where things are
 
 - `PanelMindMap - finding arguments, for discussion (12 Dec 2026).docx`: the high-level description of the arguments job, for discussion. Section 12 lists the columns used.
@@ -28,6 +33,7 @@ A collective mind map of an expert panel's debate: the arguments made, and how t
 ## Rules
 
 - **Only simulated data** goes in this repository (it's public), never a real export.
+- **Keys:** `.env` at the repository root holds Dov's keys (`ANTHROPIC_API_KEY`, and others for later). It's git-ignored: never commit it, and never print, copy or quote its values. Pass it only to the run that needs it: `node --env-file=.env …`.
 - **No names, ever:** never send a person's name to the AI or write one out ("a panelist", "the chair"; audience by row id).
 - **`main` is protected:** work on a branch and open a pull request. Merging needs one approving review.
 - **Commits** use the GitHub no-reply address set in the repository's git config. In Windows PowerShell, a commit message containing quotation marks gets split into separate arguments: write it to a file and use `git commit -F <file>`.
