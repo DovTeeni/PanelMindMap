@@ -1,0 +1,35 @@
+id,label,family,color,text_color
+d1_t1,Institutions,,#2F6FD0,#2959A3
+d1_t2,Associations,d1_t1,#1B4489,#1A396E
+d1_t3,Journals,d1_t1,#2457AA,#204787
+d1_t4,Conferences,d1_t1,#5A8DDC,#4970AC
+d1_t15,Universities,d1_t1,#143466,#142D54
+d1_t5,Departments,d1_t1,#82A9E6,#6785B4
+d1_t6,Action,,#0E9AA7,#107A84
+d1_t7,Research,d1_t6,#075860,#0B484F
+d1_t8,Teaching,d1_t6,#0A7A85,#0D626B
+d1_t9,Practice,d1_t6,#3AAEB9,#318892
+d1_t10,Social action,d1_t6,#5FBDC6,#4D949C
+d1_t11,People-centered,,#8E44AD,#703989
+d1_t12,Feasibility,,#D9731A,#A85C1B
+d1_t13,Change,,#B8860B,#906A10
+d1_t14,Who decides,,#3949AB,#303D88
+d2_t1,Institutions,,#2F6FD0,#2959A3
+d2_t2,Associations,d2_t1,#1B4489,#1A396E
+d2_t3,Journals,d2_t1,#2457AA,#204787
+d2_t4,Conferences,d2_t1,#5A8DDC,#4970AC
+d2_t15,Universities,d2_t1,#143466,#142D54
+d2_t5,Departments,d2_t1,#82A9E6,#6785B4
+d2_t6,Action,,#0E9AA7,#107A84
+d2_t7,Research,d2_t6,#075860,#0B484F
+d2_t8,Teaching,d2_t6,#0A7A85,#0D626B
+d2_t9,Practice,d2_t6,#3AAEB9,#318892
+d2_t10,Social action,d2_t6,#5FBDC6,#4D949C
+d2_t11,People-centered,,#8E44AD,#703989
+d2_t12,AI impact,,#D9731A,#A85C1B
+d2_t13,Change,,#B8860B,#906A10
+d2_t14,Who decides,,#3949AB,#303D88
+d2_bit,Backchannel / IT,,#8D5524,#6F4622
+uncategorized,Other,,#6B7280,#565C67
+d1_ia,Instit-Action,,,
+d2_ia,Instit-Action,,,
