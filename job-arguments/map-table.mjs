@@ -132,22 +132,25 @@ for (const a of result.arguments) {
   entries.push(row);
 }
 
-// Audience statements judged but not made into an argument: "other" for now (the first version had no question
-// decision).
+// Audience statements judged but not made into an argument: a question (beside the map: the question in one
+// sentence, what it asks about, and its lean), or other (the words as written). A first-version result has no
+// question decision, so all of them are other.
 for (const r of result.audit.messages.filter((x) => !x.new_argument && !x.error)) {
   const m = byId.get(r.message_id);
+  const question = r.decision === 'question';
   entries.push({
-    statement_type: 'other', debate: debateId, time: m.timestamp_utc, phase: phaseOf(m.panel_phase), origin: 'audience',
-    name: '', claim: r.text, main_issue: '', family: '', issues: '', instit_action: '', aspect: '',
-    links: links(r.related), beyond: '', lean: '', air_time: m.mic_level, source_rows: m.id,
+    statement_type: question ? 'question' : 'other', debate: debateId, time: m.timestamp_utc, phase: phaseOf(m.panel_phase), origin: 'audience',
+    name: '', claim: question ? r.answer.claim_reading : r.text, main_issue: '', family: '', issues: '', instit_action: '', aspect: '',
+    links: links(r.related), beyond: '', lean: question ? r.question_lean || '' : '', air_time: m.mic_level, source_rows: m.id,
     known_at: knownAtOfMessage(m.timestamp_utc), order: 1,
   });
 }
 
-// The file grows only at its end: rows in the order they become known. Ids for "other" are given in that order.
+// The file grows only at its end: rows in the order they become known. Ids for questions and other are given in
+// that order.
 entries.sort((x, y) => t(x.known_at) - t(y.known_at) || x.order - y.order || t(x.time) - t(y.time));
-let nextOther = 1;
-for (const e of entries) if (!e.id) e.id = `O${nextOther++}`;
+const next = { question: 1, other: 1 };
+for (const e of entries) if (!e.id) e.id = `${e.statement_type === 'question' ? 'Q' : 'O'}${next[e.statement_type]++}`;
 for (let i = 1; i < entries.length; i++) {
   if (t(entries[i].time) < t(entries[i - 1].time)) console.warn(`  note: ${entries[i].id} was made before ${entries[i - 1].id} but becomes known after it`);
 }
