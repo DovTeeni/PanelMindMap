@@ -1,0 +1,1716 @@
+{
+  "job": "find-arguments",
+  "made_at": "2026-12-12T22:19:54.565Z",
+  "source": "debate-2.csv",
+  "debate": {
+    "id": "debate_2",
+    "title": "Governance for Performance vs Shared Values",
+    "aspects": {
+      "a": "Performance",
+      "b": "Shared values (equivalent to values: fairness, equity and trustworthiness)"
+    }
+  },
+  "settings": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "splitConfidence": 0.8,
+    "audienceLevels": [
+      "strong"
+    ]
+  },
+  "usage": {
+    "calls": 14,
+    "input": 57957,
+    "output": 11151,
+    "failed": 0
+  },
+  "arguments": [
+    {
+      "id": "A1",
+      "name": "Enforceable, published values standards for journals",
+      "claim": "The association should set a small set of enforceable values-based standards for its journals on reviewing, disclosure and accountability, and publish how each journal meets them alongside performance metrics.",
+      "reasons": [
+        "Journal metrics such as impact factors and turnaround times do not capture fairness or trustworthiness.",
+        "Symbolic rules such as general AI declarations produce compliance rather than information and cannot be policed.",
+        "Moralising policies drive AI use underground and expose those with the most career risk."
+      ],
+      "issues": [
+        {
+          "id": "d2_t3",
+          "label": "Journals"
+        },
+        {
+          "id": "d2_t12",
+          "label": "AI impact"
+        },
+        {
+          "id": "d2_t2",
+          "label": "Associations"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 1,
+      "made_at": "2026-12-11T19:16:02.687Z",
+      "evidence": "Our association should set values-based standards for its journals, a small set of principles on reviewing, disclosure and accountability that can actually be enforced.",
+      "source": {
+        "at_mic_id": "c05e0614-42f3-442c-bdd2-8953a667420b",
+        "first_row_id": "4b0e3ef4-18b5-4c9c-9fa8-e25093abfdba"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A2",
+      "name": "Evaluating research by impact, not counts",
+      "claim": "Research should be evaluated by what it changes, not only by how many papers appear on a journal list, so that governance gives researchers back their autonomy.",
+      "reasons": [
+        "Publication counts become the goal and internally constrain researchers' choice of questions",
+        "Counts reward safe incremental work and discourage risky, value-oriented research",
+        "Alternatives exist: a few contributions with their impact, committees reading the work, recognising impact on practice and society"
+      ],
+      "issues": [
+        {
+          "id": "d2_t7",
+          "label": "Research"
+        },
+        {
+          "id": "d2_t5",
+          "label": "Departments"
+        },
+        {
+          "id": "d2_t3",
+          "label": "Journals"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 2,
+      "made_at": "2026-12-11T19:17:31.019Z",
+      "evidence": "What I am saying is that we should evaluate research by what it changes, not only by how much of it is published.",
+      "source": {
+        "at_mic_id": "0fc73c1a-6939-404d-9491-d1bc1d4bc15e",
+        "first_row_id": "39be090f-7fae-4cb8-a09b-18120cee2c8b"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A3",
+      "name": "Fair governance through mentoring, access, teaching recognition",
+      "claim": "Academic governance should replace the single research-output yardstick with structured mentoring, open access to resources, and real recognition of teaching in hiring and promotion, because developing people serves both fairness and long-term performance.",
+      "reasons": [
+        "Hiring and promotion count research and treat teaching, the main thing departments deliver, as an afterthought.",
+        "One standard applied to unequal starting points reproduces inequality, and AI tools may widen this digital divide.",
+        "Departments that develop people and teach well perform better over time."
+      ],
+      "issues": [
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t8",
+          "label": "Teaching"
+        },
+        {
+          "id": "d2_t5",
+          "label": "Departments"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 3,
+      "made_at": "2026-12-11T19:18:59.368Z",
+      "evidence": "So what would fair governance look like? I would say three things: mentoring, access, and recognition for teaching.",
+      "source": {
+        "at_mic_id": "58c63f6b-c51d-4b6e-9722-c053e7d146f5",
+        "first_row_id": "16602bab-44ec-4114-9fe1-f5e93bf3c580"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A4",
+      "name": "Radical governance change in response to AI",
+      "claim": "Because AI is undermining the assumptions behind our review, teaching and institutional governance faster than incremental reform can respond, the community should pursue radical change in how it governs itself and lead it while it still has legitimacy.",
+      "reasons": [
+        "AI is changing writing, reviewing and teaching faster than committees, task forces and bylaws can adapt.",
+        "Adding AI tools to processes built on assumptions AI invalidates only makes a broken process faster.",
+        "Institutional legitimacy rests on members' continued acceptance, which could erode quickly if the system seems to reward hidden AI use or untrustworthy review."
+      ],
+      "issues": [
+        {
+          "id": "d2_t13",
+          "label": "Change"
+        },
+        {
+          "id": "d2_t12",
+          "label": "AI impact"
+        },
+        {
+          "id": "d2_t1",
+          "label": "Institutions"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel statement",
+      "statement": 4,
+      "made_at": "2026-12-11T19:20:15.940Z",
+      "evidence": "So I think it is time for a more radical change in how our community governs itself, and we should lead that change",
+      "source": {
+        "at_mic_id": "999e7a14-9ba9-487e-9ed8-f09634d9d20c",
+        "first_row_id": "11871430-5355-4cf2-b583-8d0f21723174"
+      },
+      "builds_on": []
+    },
+    {
+      "id": "A5",
+      "name": "Performance-only metrics shape what students pursue",
+      "claim": "Because students learn from faculty what counts, rewarding only top-journal papers teaches the next generation to chase those publications rather than broader values.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t8",
+          "label": "Teaching"
+        },
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t7",
+          "label": "Research"
+        }
+      ],
+      "aspect": "both",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:16:40.479Z",
+      "beyond": "Carries the case for counting values beyond performance metrics from journal governance into teaching and doctoral training, where the incentives are passed on to students.",
+      "source": {
+        "message_id": "f915c3c8-2567-4272-a65e-4d8a27d7358b"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A1",
+          "relation": "extends"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Global South scholars' barriers in governance",
+      "claim": "Academic governance should address the visa, fee and data-access barriers that exclude scholars from the Global South.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t4",
+          "label": "Conferences"
+        },
+        {
+          "id": "d2_t3",
+          "label": "Journals"
+        }
+      ],
+      "aspect": "B",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:19:09.534Z",
+      "beyond": "It extends the call for fairness and open access to resources to scholars from the Global South, naming the specific barriers they face: visas, fees and data access.",
+      "source": {
+        "message_id": "0f9c54de-6cb2-4f8d-90b7-29f0c5d411f2"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A3",
+          "relation": "extends"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Counting reviewing work in promotion",
+      "claim": "Peer reviewing is invisible work and should be formally credited in promotion criteria, as teaching is.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t5",
+          "label": "Departments"
+        },
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t3",
+          "label": "Journals"
+        }
+      ],
+      "aspect": "both",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:20:54.710Z",
+      "beyond": "It extends the call to recognise teaching in hiring and promotion to reviewing, a form of service work that currently goes uncredited.",
+      "source": {
+        "message_id": "2e567673-1472-46d4-bdd0-866a6485104d"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A3",
+          "relation": "extends"
+        },
+        {
+          "argument_id": "A1",
+          "relation": "extends"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "AI hits teaching first; programs outdated",
+      "claim": "AI will change teaching before other academic activities, and current degree programs, still designed for a world without AI, need redesigning.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t8",
+          "label": "Teaching"
+        },
+        {
+          "id": "d2_t12",
+          "label": "AI impact"
+        }
+      ],
+      "aspect": "neither",
+      "origin": "audience",
+      "made_at": "2026-12-11T19:22:06.959Z",
+      "beyond": "It singles out teaching as the first area AI will transform and says current programs are already out of date, where the related argument speaks of AI undermining governance assumptions in general and calls for radical change in how the community governs itself.",
+      "source": {
+        "message_id": "3ef030d5-6670-4ac4-85f6-e3d838a23658"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A4",
+          "relation": "extends"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "Journal and doctoral support for values research",
+      "claim": "Journals should create special issues or review tracks that assess the research question and design before results, and doctoral programs and consortia should explicitly endorse values research, so students are not steered away from it by publication metrics.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t3",
+          "label": "Journals"
+        },
+        {
+          "id": "d2_t7",
+          "label": "Research"
+        },
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel answer",
+      "made_at": "2026-12-11T19:22:37.356Z",
+      "beyond": "It goes beyond the point that students chase top-journal papers and the call for impact-based evaluation by proposing concrete measures. Journals would add pre-results review tracks and special issues, and doctoral programs would explicitly legitimize values research to protect early-career autonomy.",
+      "source": {
+        "at_mic_id": "b2af1e86-1b46-4f33-ae3e-5df044d85f76"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A5",
+          "relation": "extends"
+        },
+        {
+          "argument_id": "A2",
+          "relation": "extends"
+        },
+        {
+          "argument_id": "A3",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "Evidence-based credit for senior faculty mentoring",
+      "claim": "Senior faculty's mentoring of doctoral students and young researchers should be credited in evaluation and promotion, documented by concrete evidence of whom they mentored, what they contributed and what mentees achieved, rather than by symbolic statements.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t5",
+          "label": "Departments"
+        },
+        {
+          "id": "d2_t14",
+          "label": "Who decides"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel answer",
+      "made_at": "2026-12-11T19:23:12.739Z",
+      "beyond": "It extends structured mentoring and the crediting of invisible work to the evaluation of senior faculty, and requires accountable, outcome-based evidence so the rule does not become a box-ticking declaration.",
+      "source": {
+        "at_mic_id": "52fe7d51-cebb-4d1b-a456-19d385e81439"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A3",
+          "relation": "extends"
+        },
+        {
+          "argument_id": "A7",
+          "relation": "applies"
+        },
+        {
+          "argument_id": "A1",
+          "relation": "supports"
+        },
+        {
+          "argument_id": "A9",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "Association-wide reviewing records for promotion",
+      "claim": "Academic associations should keep a record of members' reviewing across their journals and conferences, recognise its quality and not only volume, and give members a statement they can put in their promotion file.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t2",
+          "label": "Associations"
+        },
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t5",
+          "label": "Departments"
+        }
+      ],
+      "aspect": "neither",
+      "origin": "panel answer",
+      "made_at": "2026-12-11T19:23:53.986Z",
+      "beyond": "Where the floor argued that reviewing should count in promotion, this names the association as the body that should do it and says how: a central record, quality-based recognition and a formal statement replacing scattered, editor-dependent recognition.",
+      "source": {
+        "at_mic_id": "36353445-3000-4e01-a98e-6e7e7eaf2cd2"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A7",
+          "relation": "extends"
+        },
+        {
+          "argument_id": "A1",
+          "relation": "supports"
+        },
+        {
+          "argument_id": "A3",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "Judging metrics by the behaviour they produce",
+      "claim": "Redesigned evaluation metrics should be judged not only by their accuracy but by the behaviour they induce, such as less risk-taking, hidden work or people leaving, and by who carries the career risk, and associations should openly ask this question.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t11",
+          "label": "People-centered"
+        },
+        {
+          "id": "d2_t2",
+          "label": "Associations"
+        },
+        {
+          "id": "d2_t7",
+          "label": "Research"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel answer",
+      "made_at": "2026-12-11T19:24:29.345Z",
+      "beyond": "Earlier arguments propose crediting reviewing, mentoring or impact in evaluation. This adds a test for any new metric: people adapt to measures, as they do to moralising AI policies, so a metric's behavioural effects and the distribution of career risk must be assessed alongside its accuracy.",
+      "source": {
+        "at_mic_id": "a6eaa6f7-05c5-41de-91f2-480da0ca4cea"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A7",
+          "relation": "extends"
+        },
+        {
+          "argument_id": "A2",
+          "relation": "extends"
+        },
+        {
+          "argument_id": "A11",
+          "relation": "qualifies"
+        },
+        {
+          "argument_id": "A3",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "Openly AI-assisted reviewing with human accountability",
+      "claim": "Reviewing should be redesigned so that AI openly handles support tasks such as reviewer matching, method checks, literature summaries and triage, while a named human reviewer remains accountable for and signs every evaluation.",
+      "reasons": [],
+      "issues": [
+        {
+          "id": "d2_t12",
+          "label": "AI impact"
+        },
+        {
+          "id": "d2_t3",
+          "label": "Journals"
+        },
+        {
+          "id": "d2_t7",
+          "label": "Research"
+        }
+      ],
+      "aspect": "both",
+      "origin": "panel answer",
+      "made_at": "2026-12-11T19:25:10.557Z",
+      "beyond": "Where earlier arguments called for disclosure and accountability standards in reviewing and for radical change because AI undermines review, this answer sets out a concrete division of labour: AI does the support work openly, and judging whether a contribution matters cannot be delegated.",
+      "source": {
+        "at_mic_id": "0cc5b308-17b0-4c8f-806c-3214fea91414"
+      },
+      "builds_on": [
+        {
+          "argument_id": "A1",
+          "relation": "extends"
+        },
+        {
+          "argument_id": "A4",
+          "relation": "applies"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "message_id": "f915c3c8-2567-4272-a65e-4d8a27d7358b",
+      "sent_at": "2026-12-11T19:16:40.479Z",
+      "argument_id": "A1",
+      "relation": "extends",
+      "signals": [
+        "timing",
+        "content"
+      ],
+      "confidence": 0.5,
+      "new_argument": "A5"
+    },
+    {
+      "message_id": "0f9c54de-6cb2-4f8d-90b7-29f0c5d411f2",
+      "sent_at": "2026-12-11T19:19:09.534Z",
+      "argument_id": "A3",
+      "relation": "extends",
+      "signals": [
+        "timing",
+        "content"
+      ],
+      "confidence": 0.5,
+      "new_argument": "A6"
+    },
+    {
+      "message_id": "2e567673-1472-46d4-bdd0-866a6485104d",
+      "sent_at": "2026-12-11T19:20:54.710Z",
+      "argument_id": "A3",
+      "relation": "extends",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.75,
+      "new_argument": "A7"
+    },
+    {
+      "message_id": "2e567673-1472-46d4-bdd0-866a6485104d",
+      "sent_at": "2026-12-11T19:20:54.710Z",
+      "argument_id": "A1",
+      "relation": "extends",
+      "signals": [
+        "exchange",
+        "issues",
+        "content"
+      ],
+      "confidence": 0.4,
+      "new_argument": "A7"
+    },
+    {
+      "message_id": "3ef030d5-6670-4ac4-85f6-e3d838a23658",
+      "sent_at": "2026-12-11T19:22:06.959Z",
+      "argument_id": "A4",
+      "relation": "extends",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.7,
+      "new_argument": "A8"
+    },
+    {
+      "at_mic_id": "b2af1e86-1b46-4f33-ae3e-5df044d85f76",
+      "started_at": "2026-12-11T19:22:37.356Z",
+      "argument_id": "A5",
+      "relation": "extends",
+      "signals": [
+        "floor",
+        "content"
+      ],
+      "confidence": 0.85,
+      "new_argument": "A9"
+    },
+    {
+      "at_mic_id": "b2af1e86-1b46-4f33-ae3e-5df044d85f76",
+      "started_at": "2026-12-11T19:22:37.356Z",
+      "argument_id": "A2",
+      "relation": "extends",
+      "signals": [
+        "own statement",
+        "content",
+        "issues"
+      ],
+      "confidence": 0.75,
+      "new_argument": "A9"
+    },
+    {
+      "at_mic_id": "b2af1e86-1b46-4f33-ae3e-5df044d85f76",
+      "started_at": "2026-12-11T19:22:37.356Z",
+      "argument_id": "A3",
+      "relation": "supports",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.3,
+      "new_argument": "A9"
+    },
+    {
+      "at_mic_id": "52fe7d51-cebb-4d1b-a456-19d385e81439",
+      "started_at": "2026-12-11T19:23:12.739Z",
+      "argument_id": "A3",
+      "relation": "extends",
+      "signals": [
+        "content",
+        "issues"
+      ],
+      "confidence": 0.85,
+      "new_argument": "A10"
+    },
+    {
+      "at_mic_id": "52fe7d51-cebb-4d1b-a456-19d385e81439",
+      "started_at": "2026-12-11T19:23:12.739Z",
+      "argument_id": "A7",
+      "relation": "applies",
+      "signals": [
+        "content",
+        "issues"
+      ],
+      "confidence": 0.6,
+      "new_argument": "A10"
+    },
+    {
+      "at_mic_id": "52fe7d51-cebb-4d1b-a456-19d385e81439",
+      "started_at": "2026-12-11T19:23:12.739Z",
+      "argument_id": "A1",
+      "relation": "supports",
+      "signals": [
+        "own statement",
+        "content"
+      ],
+      "confidence": 0.4,
+      "new_argument": "A10"
+    },
+    {
+      "at_mic_id": "52fe7d51-cebb-4d1b-a456-19d385e81439",
+      "started_at": "2026-12-11T19:23:12.739Z",
+      "argument_id": "A9",
+      "relation": "supports",
+      "signals": [
+        "floor",
+        "content"
+      ],
+      "confidence": 0.35,
+      "new_argument": "A10"
+    },
+    {
+      "at_mic_id": "36353445-3000-4e01-a98e-6e7e7eaf2cd2",
+      "started_at": "2026-12-11T19:23:53.986Z",
+      "argument_id": "A7",
+      "relation": "extends",
+      "signals": [
+        "floor",
+        "content",
+        "issues"
+      ],
+      "confidence": 0.9,
+      "new_argument": "A11"
+    },
+    {
+      "at_mic_id": "36353445-3000-4e01-a98e-6e7e7eaf2cd2",
+      "started_at": "2026-12-11T19:23:53.986Z",
+      "argument_id": "A1",
+      "relation": "supports",
+      "signals": [
+        "content",
+        "issues"
+      ],
+      "confidence": 0.4,
+      "new_argument": "A11"
+    },
+    {
+      "at_mic_id": "36353445-3000-4e01-a98e-6e7e7eaf2cd2",
+      "started_at": "2026-12-11T19:23:53.986Z",
+      "argument_id": "A3",
+      "relation": "supports",
+      "signals": [
+        "own statement",
+        "content"
+      ],
+      "confidence": 0.35,
+      "new_argument": "A11"
+    },
+    {
+      "at_mic_id": "a6eaa6f7-05c5-41de-91f2-480da0ca4cea",
+      "started_at": "2026-12-11T19:24:29.345Z",
+      "argument_id": "A7",
+      "relation": "extends",
+      "signals": [
+        "floor",
+        "issues",
+        "content"
+      ],
+      "confidence": 0.85,
+      "new_argument": "A12"
+    },
+    {
+      "at_mic_id": "a6eaa6f7-05c5-41de-91f2-480da0ca4cea",
+      "started_at": "2026-12-11T19:24:29.345Z",
+      "argument_id": "A2",
+      "relation": "extends",
+      "signals": [
+        "content"
+      ],
+      "confidence": 0.6,
+      "new_argument": "A12"
+    },
+    {
+      "at_mic_id": "a6eaa6f7-05c5-41de-91f2-480da0ca4cea",
+      "started_at": "2026-12-11T19:24:29.345Z",
+      "argument_id": "A11",
+      "relation": "qualifies",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.5,
+      "new_argument": "A12"
+    },
+    {
+      "at_mic_id": "a6eaa6f7-05c5-41de-91f2-480da0ca4cea",
+      "started_at": "2026-12-11T19:24:29.345Z",
+      "argument_id": "A3",
+      "relation": "supports",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.45,
+      "new_argument": "A12"
+    },
+    {
+      "at_mic_id": "0cc5b308-17b0-4c8f-806c-3214fea91414",
+      "started_at": "2026-12-11T19:25:10.557Z",
+      "argument_id": "A1",
+      "relation": "extends",
+      "signals": [
+        "issues",
+        "content"
+      ],
+      "confidence": 0.7,
+      "new_argument": "A13"
+    },
+    {
+      "at_mic_id": "0cc5b308-17b0-4c8f-806c-3214fea91414",
+      "started_at": "2026-12-11T19:25:10.557Z",
+      "argument_id": "A4",
+      "relation": "applies",
+      "signals": [
+        "own statement",
+        "issues",
+        "content"
+      ],
+      "confidence": 0.55,
+      "new_argument": "A13"
+    }
+  ],
+  "questions": [],
+  "audit": {
+    "statements": [
+      {
+        "statement": 1,
+        "presented_at": "2026-12-11T19:16:02.687Z",
+        "words": 510,
+        "chunks": 13,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A1"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Enforceable, published values standards for journals",
+            "claim": "The association should set a small set of enforceable values-based standards for its journals on reviewing, disclosure and accountability, and publish how each journal meets them alongside performance metrics.",
+            "reasons": [
+              "Journal metrics such as impact factors and turnaround times do not capture fairness or trustworthiness.",
+              "Symbolic rules such as general AI declarations produce compliance rather than information and cannot be policed.",
+              "Moralising policies drive AI use underground and expose those with the most career risk."
+            ],
+            "issues": [
+              "d2_t3",
+              "d2_t12",
+              "d2_t2"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "Our association should set values-based standards for its journals, a small set of principles on reviewing, disclosure and accountability that can actually be enforced."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.3,
+          "split": [
+            {
+              "name": "Enforceable, published values standards for journals",
+              "claim": "The association should set a small set of enforceable values-based standards for its journals on reviewing, disclosure and accountability, and publish how each journal meets them alongside performance metrics.",
+              "reasons": [
+                "Journal metrics such as impact factors and turnaround times do not capture fairness or trustworthiness.",
+                "Symbolic rules such as general AI declarations produce compliance rather than information and cannot be policed.",
+                "Moralising policies drive AI use underground and expose those with the most career risk."
+              ],
+              "issues": [
+                "d2_t3",
+                "d2_t12",
+                "d2_t2"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "Our association should set values-based standards for its journals, a small set of principles on reviewing, disclosure and accountability that can actually be enforced."
+            }
+          ],
+          "why": "The statement is a chain. Its critique of metric-only governance and of symbolic AI declarations, and its call for accountability over moral rhetoric, all build toward the closing proposal, introduced with \"So here is my proposal\". That proposal is for enforceable, published values standards for journals."
+        }
+      },
+      {
+        "statement": 2,
+        "presented_at": "2026-12-11T19:17:25.133Z",
+        "words": 526,
+        "chunks": 14,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A2"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Evaluating research by impact, not counts",
+            "claim": "Research should be evaluated by what it changes, not only by how many papers appear on a journal list, so that governance gives researchers back their autonomy.",
+            "reasons": [
+              "Publication counts become the goal and internally constrain researchers' choice of questions",
+              "Counts reward safe incremental work and discourage risky, value-oriented research",
+              "Alternatives exist: a few contributions with their impact, committees reading the work, recognising impact on practice and society"
+            ],
+            "issues": [
+              "d2_t7",
+              "d2_t5",
+              "d2_t3"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 2,
+            "evidence": "What I am saying is that we should evaluate research by what it changes, not only by how much of it is published."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.15,
+          "split": [
+            {
+              "name": "Evaluating research by impact, not counts",
+              "claim": "Research should be evaluated by what it changes, not only by how many papers appear on a journal list, so that governance gives researchers back their autonomy.",
+              "reasons": [
+                "Publication counts become the goal and internally constrain researchers' choice of questions",
+                "Counts reward safe incremental work and discourage risky, value-oriented research",
+                "Alternatives exist: a few contributions with their impact, committees reading the work, recognising impact on practice and society"
+              ],
+              "issues": [
+                "d2_t7",
+                "d2_t5",
+                "d2_t3"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 2,
+              "evidence": "What I am saying is that we should evaluate research by what it changes, not only by how much of it is published."
+            }
+          ],
+          "why": "This is one chain. The diagnosis that counts become the goal, the link to autonomy, and the effects on incremental versus risky research all lead to one final claim: evaluate research by its impact. The link between the two debates is introduced as a topic shift, not as a separate claim."
+        }
+      },
+      {
+        "statement": 3,
+        "presented_at": "2026-12-11T19:18:59.368Z",
+        "words": 473,
+        "chunks": 12,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A3"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Fair governance through mentoring, access, teaching recognition",
+            "claim": "Academic governance should replace the single research-output yardstick with structured mentoring, open access to resources, and real recognition of teaching in hiring and promotion, because developing people serves both fairness and long-term performance.",
+            "reasons": [
+              "Hiring and promotion count research and treat teaching, the main thing departments deliver, as an afterthought.",
+              "One standard applied to unequal starting points reproduces inequality, and AI tools may widen this digital divide.",
+              "Departments that develop people and teach well perform better over time."
+            ],
+            "issues": [
+              "d2_t11",
+              "d2_t8",
+              "d2_t5"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "So what would fair governance look like? I would say three things: mentoring, access, and recognition for teaching."
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.25,
+          "split": [
+            {
+              "name": "Fair governance through mentoring, access, teaching recognition",
+              "claim": "Academic governance should replace the single research-output yardstick with structured mentoring, open access to resources, and real recognition of teaching in hiring and promotion, because developing people serves both fairness and long-term performance.",
+              "reasons": [
+                "Hiring and promotion count research and treat teaching, the main thing departments deliver, as an afterthought.",
+                "One standard applied to unequal starting points reproduces inequality, and AI tools may widen this digital divide.",
+                "Departments that develop people and teach well perform better over time."
+              ],
+              "issues": [
+                "d2_t11",
+                "d2_t8",
+                "d2_t5"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "So what would fair governance look like? I would say three things: mentoring, access, and recognition for teaching."
+            }
+          ],
+          "why": "The statement is a chain. The neglect of teaching, the unequal burden on early-career scholars and the AI-driven divide are all reasons for one proposal for fair governance. The three named remedies are parts of that single proposal, not separately announced claims."
+        }
+      },
+      {
+        "statement": 4,
+        "presented_at": "2026-12-11T19:20:15.940Z",
+        "words": 463,
+        "chunks": 13,
+        "rule": "one argument (the default)",
+        "arguments": [
+          "A4"
+        ],
+        "answer": {
+          "as_one": {
+            "name": "Radical governance change in response to AI",
+            "claim": "Because AI is undermining the assumptions behind our review, teaching and institutional governance faster than incremental reform can respond, the community should pursue radical change in how it governs itself and lead it while it still has legitimacy.",
+            "reasons": [
+              "AI is changing writing, reviewing and teaching faster than committees, task forces and bylaws can adapt.",
+              "Adding AI tools to processes built on assumptions AI invalidates only makes a broken process faster.",
+              "Institutional legitimacy rests on members' continued acceptance, which could erode quickly if the system seems to reward hidden AI use or untrustworthy review."
+            ],
+            "issues": [
+              "d2_t13",
+              "d2_t12",
+              "d2_t1"
+            ],
+            "aspect": "both",
+            "starts_at_chunk": 1,
+            "evidence": "So I think it is time for a more radical change in how our community governs itself, and we should lead that change"
+          },
+          "explicit_markers": [],
+          "independent_claims_confidence": 0.12,
+          "split": [
+            {
+              "name": "Radical governance change in response to AI",
+              "claim": "Because AI is undermining the assumptions behind our review, teaching and institutional governance faster than incremental reform can respond, the community should pursue radical change in how it governs itself and lead it while it still has legitimacy.",
+              "reasons": [
+                "AI is changing writing, reviewing and teaching faster than committees, task forces and bylaws can adapt.",
+                "Adding AI tools to processes built on assumptions AI invalidates only makes a broken process faster.",
+                "Institutional legitimacy rests on members' continued acceptance, which could erode quickly if the system seems to reward hidden AI use or untrustworthy review."
+              ],
+              "issues": [
+                "d2_t13",
+                "d2_t12",
+                "d2_t1"
+              ],
+              "aspect": "both",
+              "starts_at_chunk": 1,
+              "evidence": "So I think it is time for a more radical change in how our community governs itself, and we should lead that change"
+            }
+          ],
+          "why": "The statement is one chain. The pace of AI change, the invalidated assumptions, the weakness of the incrementalist view, the reformist experiments and the fragile legitimacy all build toward one final claim for radical, self-led governance change. There are no explicit markers of a separate claim."
+        }
+      }
+    ],
+    "messages": [
+      {
+        "message_id": "f915c3c8-2567-4272-a65e-4d8a27d7358b",
+        "sent_at": "2026-12-11T19:16:40.479Z",
+        "text": "Students learn from us what counts. If only top-journal papers count, that is what they will chase.",
+        "ticked": "Teaching, People-centered",
+        "got_mic": true,
+        "signals": {
+          "exchange": "Its sender got the mic at 19:22:01; no panelist answered in the same exchange.",
+          "timing": "When it was sent, a panelist was presenting the statement that had so far made A1.",
+          "issues": "no argument above shares its issues"
+        },
+        "decision": "builds_on",
+        "statement_type": "argument",
+        "question_lean": null,
+        "new_argument": "A5",
+        "related": [
+          {
+            "argument_id": "A1",
+            "relation": "extends",
+            "signals": [
+              "timing",
+              "content"
+            ],
+            "confidence": 0.5
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Students learn from faculty what counts in academia, so if only top-journal publications count, students will chase those rather than broader values.",
+          "decision": "builds_on",
+          "question_lean": "none",
+          "related": [
+            {
+              "argument_id": "A1",
+              "relation": "extends",
+              "signals": [
+                "timing",
+                "content"
+              ],
+              "confidence": 0.5
+            }
+          ],
+          "new_argument": {
+            "name": "Performance-only metrics shape what students pursue",
+            "claim": "Because students learn from faculty what counts, rewarding only top-journal papers teaches the next generation to chase those publications rather than broader values.",
+            "beyond": "Carries the case for counting values beyond performance metrics from journal governance into teaching and doctoral training, where the incentives are passed on to students.",
+            "issues": [
+              "d2_t8",
+              "d2_t11",
+              "d2_t7"
+            ],
+            "aspect": "both"
+          },
+          "why": "The statement was sent while the panel was presenting the case for publishing values standards alongside performance metrics, and it adds a further reason that this matters. Incentives that count only top-journal papers are passed on to students through teaching."
+        }
+      },
+      {
+        "message_id": "0f9c54de-6cb2-4f8d-90b7-29f0c5d411f2",
+        "sent_at": "2026-12-11T19:19:09.534Z",
+        "text": "None of the issues covers scholars from the Global South: visas, fees and access to data.",
+        "ticked": "Other",
+        "got_mic": true,
+        "signals": {
+          "exchange": "Its sender got the mic at 19:22:19. In the same exchange, a panelist then answered: \"Publication metrics push doctoral students away from values research early; journals and doctoral programs should explicitly make space for such work.\" (that panelist's own statement made A2); and a panelist then answered: \"Senior faculty evaluations should credit mentoring through documented, accountable evidence of contributions and outcomes, not symbolic box-ticking statements.\" (that panelist's own statement made A1).",
+          "timing": "When it was sent, a panelist was presenting the statement that had so far made A3.",
+          "issues": "no argument above shares its issues"
+        },
+        "decision": "builds_on",
+        "statement_type": "argument",
+        "question_lean": null,
+        "new_argument": "A6",
+        "related": [
+          {
+            "argument_id": "A3",
+            "relation": "extends",
+            "signals": [
+              "timing",
+              "content"
+            ],
+            "confidence": 0.5
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "The debate should address scholars from the Global South, who face visa barriers, fees and limited access to data, because none of the current issues covers them.",
+          "decision": "builds_on",
+          "question_lean": "none",
+          "related": [
+            {
+              "argument_id": "A3",
+              "relation": "extends",
+              "signals": [
+                "timing",
+                "content"
+              ],
+              "confidence": 0.5
+            }
+          ],
+          "new_argument": {
+            "name": "Global South scholars' barriers in governance",
+            "claim": "Academic governance should address the visa, fee and data-access barriers that exclude scholars from the Global South.",
+            "beyond": "It extends the call for fairness and open access to resources to scholars from the Global South, naming the specific barriers they face: visas, fees and data access.",
+            "issues": [
+              "d2_t11",
+              "d2_t4",
+              "d2_t3"
+            ],
+            "aspect": "B"
+          },
+          "why": "Saying the issues leave out a group and its problems counts as a claim that the debate should address them. It extends A3's fairness and access argument to Global South scholars and adds specific barriers. The exchange replies seem aimed at other points."
+        }
+      },
+      {
+        "message_id": "2e567673-1472-46d4-bdd0-866a6485104d",
+        "sent_at": "2026-12-11T19:20:54.710Z",
+        "text": "Reviewing is invisible work. It should count in promotion, like teaching does.",
+        "ticked": "Institutions",
+        "got_mic": true,
+        "signals": {
+          "exchange": "Its sender got the mic at 19:24:17. In the same exchange, a panelist then answered: \"Metrics shape careers and behaviour, so evaluation redesign should ask what conduct measures produce and who bears career risk, not just accuracy.\" (that panelist's own statement made A1); and a panelist then answered: \"AI should openly support overloaded peer review through matching, methods checks and triage, while human reviewers remain accountable for every evaluation.\" (that panelist's own statement made A4).",
+          "timing": "When it was sent, a panelist was presenting the statement that had so far made A4.",
+          "issues": "A1 (Institutions), A2 (Institutions), A3 (Institutions), A4 (Institutions), A6 (Institutions)"
+        },
+        "decision": "builds_on",
+        "statement_type": "argument",
+        "question_lean": null,
+        "new_argument": "A7",
+        "related": [
+          {
+            "argument_id": "A3",
+            "relation": "extends",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.75
+          },
+          {
+            "argument_id": "A1",
+            "relation": "extends",
+            "signals": [
+              "exchange",
+              "issues",
+              "content"
+            ],
+            "confidence": 0.4
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Reviewing is invisible academic work and should be formally counted in promotion decisions, as teaching is.",
+          "decision": "builds_on",
+          "question_lean": "none",
+          "related": [
+            {
+              "argument_id": "A3",
+              "relation": "extends",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.75
+            },
+            {
+              "argument_id": "A1",
+              "relation": "extends",
+              "signals": [
+                "exchange",
+                "issues",
+                "content"
+              ],
+              "confidence": 0.4
+            }
+          ],
+          "new_argument": {
+            "name": "Counting reviewing work in promotion",
+            "claim": "Peer reviewing is invisible work and should be formally credited in promotion criteria, as teaching is.",
+            "beyond": "It extends the call to recognise teaching in hiring and promotion to reviewing, a form of service work that currently goes uncredited.",
+            "issues": [
+              "d2_t5",
+              "d2_t11",
+              "d2_t3"
+            ],
+            "aspect": "both"
+          },
+          "why": "The statement takes the argument for recognising teaching in promotion and applies it to reviewing, which is a new claim. It also touches the call for reviewing standards in journals, which the exchange reflects."
+        }
+      },
+      {
+        "message_id": "3ef030d5-6670-4ac4-85f6-e3d838a23658",
+        "sent_at": "2026-12-11T19:22:06.959Z",
+        "text": "AI will change teaching first. Our programs are still designed for a world without it.",
+        "ticked": "Teaching, AI impact",
+        "got_mic": false,
+        "signals": {
+          "exchange": "Its sender did not get the mic.",
+          "timing": "When it was sent, an audience member had the mic.",
+          "issues": "A1 (AI impact), A2 (Teaching), A3 (Teaching), A4 (AI impact), A5 (Teaching)"
+        },
+        "decision": "builds_on",
+        "statement_type": "argument",
+        "question_lean": null,
+        "new_argument": "A8",
+        "related": [
+          {
+            "argument_id": "A4",
+            "relation": "extends",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.7
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "AI will affect teaching before other academic activities, yet current degree programs are still designed for a world without AI and so are out of date.",
+          "decision": "builds_on",
+          "question_lean": "none",
+          "related": [
+            {
+              "argument_id": "A4",
+              "relation": "extends",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.7
+            }
+          ],
+          "new_argument": {
+            "name": "AI hits teaching first; programs outdated",
+            "claim": "AI will change teaching before other academic activities, and current degree programs, still designed for a world without AI, need redesigning.",
+            "beyond": "It singles out teaching as the first area AI will transform and says current programs are already out of date, where the related argument speaks of AI undermining governance assumptions in general and calls for radical change in how the community governs itself.",
+            "issues": [
+              "d2_t8",
+              "d2_t12"
+            ],
+            "aspect": "neither"
+          },
+          "why": "The statement makes a claim about AI outdating teaching programs. This extends the argument that AI is undermining teaching and institutional assumptions by naming teaching as the first area hit and current programs as outdated."
+        }
+      },
+      {
+        "message_id": "34a167fb-0126-451f-bed9-e7a87487d1c4",
+        "sent_at": "2026-12-11T19:24:36.641Z",
+        "text": "Industry partnerships need their own issue: funding, data access and independence.",
+        "ticked": "Other",
+        "got_mic": false,
+        "signals": {
+          "exchange": "Its sender did not get the mic.",
+          "timing": "When it was sent, a panelist was answering in the Q&A: \"Metrics shape careers and behaviour, so evaluation redesign should ask what conduct measures produce and who bears career risk, not just accuracy.\".",
+          "issues": "no argument above shares its issues"
+        },
+        "decision": "not_an_argument",
+        "statement_type": "other",
+        "question_lean": null,
+        "new_argument": null,
+        "related": [],
+        "answer": {
+          "has_claim": false,
+          "claim_reading": "The statement only asks for a new issue on industry partnerships and names what it would cover (funding, data access, independence), without giving a reason that is itself a claim.",
+          "decision": "not_an_argument",
+          "question_lean": "none",
+          "related": [],
+          "new_argument": {
+            "name": "",
+            "claim": "",
+            "beyond": "",
+            "issues": [],
+            "aspect": "neither"
+          },
+          "why": "This is a bare request to add an issue, listing its scope without any supporting claim, so it is not an argument. It does not address any argument already made."
+        }
+      }
+    ],
+    "answers": [
+      {
+        "at_mic_id": "b2af1e86-1b46-4f33-ae3e-5df044d85f76",
+        "started_at": "2026-12-11T19:22:37.356Z",
+        "ended_at": "2026-12-11T19:23:12.739Z",
+        "words": 203,
+        "on_the_floor": "19:21:38 the chair: \"Before we open the floor, let me add one point of my own: our conferences could lead the way, because they change every year and can try new review models with AI before the journals do. Thank you. Let us turn to the audience once more.\"\n19:22:01 an audience member at the mic: \"Students learn from us what counts. If only top-journal papers count, that is what they will chase.\" (became A5)\n19:22:19 an audience member at the mic: \"None of the issues covers scholars from the Global South: visas, fees and access to data.\" (became A6)",
+        "signals": {
+          "issues": "A1 (Journals), A2 (Journals), A3 (Journals, People-centered), A4 (Institutions), A5 (People-centered), A6 (People-centered, Journals), A7 (People-centered, Journals)"
+        },
+        "decision": "builds_on",
+        "statement_type": "argument",
+        "new_argument": "A9",
+        "related": [
+          {
+            "argument_id": "A5",
+            "relation": "extends",
+            "signals": [
+              "floor",
+              "content"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "argument_id": "A2",
+            "relation": "extends",
+            "signals": [
+              "own statement",
+              "content",
+              "issues"
+            ],
+            "confidence": 0.75
+          },
+          {
+            "argument_id": "A3",
+            "relation": "supports",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.3
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Because performance metrics push doctoral students away from values research early on, journals should open special issues or review tracks that judge the question and design before results, and doctoral programs and consortia should explicitly endorse values research as a legitimate path.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A5",
+              "relation": "extends",
+              "signals": [
+                "floor",
+                "content"
+              ],
+              "confidence": 0.85
+            },
+            {
+              "argument_id": "A2",
+              "relation": "extends",
+              "signals": [
+                "own statement",
+                "content",
+                "issues"
+              ],
+              "confidence": 0.75
+            },
+            {
+              "argument_id": "A3",
+              "relation": "supports",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.3
+            }
+          ],
+          "new_argument": {
+            "name": "Journal and doctoral support for values research",
+            "claim": "Journals should create special issues or review tracks that assess the research question and design before results, and doctoral programs and consortia should explicitly endorse values research, so students are not steered away from it by publication metrics.",
+            "beyond": "It goes beyond the point that students chase top-journal papers and the call for impact-based evaluation by proposing concrete measures. Journals would add pre-results review tracks and special issues, and doctoral programs would explicitly legitimize values research to protect early-career autonomy.",
+            "issues": [
+              "d2_t3",
+              "d2_t7",
+              "d2_t11"
+            ],
+            "aspect": "both"
+          },
+          "why": "The answer takes up the floor point that students learn to chase top-journal papers and links it to the panelist's own call for restoring autonomy. Its new claim is a set of concrete journal and doctoral-program measures that neither earlier argument made."
+        }
+      },
+      {
+        "at_mic_id": "52fe7d51-cebb-4d1b-a456-19d385e81439",
+        "started_at": "2026-12-11T19:23:12.739Z",
+        "ended_at": "2026-12-11T19:23:42.207Z",
+        "words": 134,
+        "on_the_floor": "nothing since the previous panelist spoke",
+        "signals": {
+          "issues": "A2 (Departments), A3 (Departments, People-centered), A4 (Institutions), A5 (People-centered), A6 (People-centered), A7 (People-centered, Departments), A9 (Departments, People-centered)"
+        },
+        "decision": "builds_on",
+        "statement_type": "argument",
+        "new_argument": "A10",
+        "related": [
+          {
+            "argument_id": "A3",
+            "relation": "extends",
+            "signals": [
+              "content",
+              "issues"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "argument_id": "A7",
+            "relation": "applies",
+            "signals": [
+              "content",
+              "issues"
+            ],
+            "confidence": 0.6
+          },
+          {
+            "argument_id": "A1",
+            "relation": "supports",
+            "signals": [
+              "own statement",
+              "content"
+            ],
+            "confidence": 0.4
+          },
+          {
+            "argument_id": "A9",
+            "relation": "supports",
+            "signals": [
+              "floor",
+              "content"
+            ],
+            "confidence": 0.35
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Mentoring should count when evaluating senior faculty, but only through accountable, documented evidence of what was contributed and what mentees went on to do, not through symbolic declarations.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A3",
+              "relation": "extends",
+              "signals": [
+                "content",
+                "issues"
+              ],
+              "confidence": 0.85
+            },
+            {
+              "argument_id": "A7",
+              "relation": "applies",
+              "signals": [
+                "content",
+                "issues"
+              ],
+              "confidence": 0.6
+            },
+            {
+              "argument_id": "A1",
+              "relation": "supports",
+              "signals": [
+                "own statement",
+                "content"
+              ],
+              "confidence": 0.4
+            },
+            {
+              "argument_id": "A9",
+              "relation": "supports",
+              "signals": [
+                "floor",
+                "content"
+              ],
+              "confidence": 0.35
+            }
+          ],
+          "new_argument": {
+            "name": "Evidence-based credit for senior faculty mentoring",
+            "claim": "Senior faculty's mentoring of doctoral students and young researchers should be credited in evaluation and promotion, documented by concrete evidence of whom they mentored, what they contributed and what mentees achieved, rather than by symbolic statements.",
+            "beyond": "It extends structured mentoring and the crediting of invisible work to the evaluation of senior faculty, and requires accountable, outcome-based evidence so the rule does not become a box-ticking declaration.",
+            "issues": [
+              "d2_t11",
+              "d2_t5",
+              "d2_t14"
+            ],
+            "aspect": "both"
+          },
+          "why": "The answer goes beyond the call for structured mentoring and for crediting invisible work by applying it to senior faculty evaluation. It also adds the new condition that this credit rest on documented signals of mentoring, not on declarations."
+        }
+      },
+      {
+        "at_mic_id": "36353445-3000-4e01-a98e-6e7e7eaf2cd2",
+        "started_at": "2026-12-11T19:23:53.986Z",
+        "ended_at": "2026-12-11T19:24:17.555Z",
+        "words": 124,
+        "on_the_floor": "19:23:42 the chair: \"The gentleman at the back, who has not written in. The question from the floor is whether reviewing should finally count in promotion decisions, the way teaching does, since it is invisible work that keeps our journals running. a panelist?\"",
+        "signals": {
+          "issues": "A1 (Journals, Associations), A2 (Journals, Associations), A3 (Journals, Associations), A4 (Institutions), A6 (Journals), A7 (Journals), A9 (Journals, Associations)"
+        },
+        "decision": "builds_on",
+        "statement_type": "argument",
+        "new_argument": "A11",
+        "related": [
+          {
+            "argument_id": "A7",
+            "relation": "extends",
+            "signals": [
+              "floor",
+              "content",
+              "issues"
+            ],
+            "confidence": 0.9
+          },
+          {
+            "argument_id": "A1",
+            "relation": "supports",
+            "signals": [
+              "content",
+              "issues"
+            ],
+            "confidence": 0.4
+          },
+          {
+            "argument_id": "A3",
+            "relation": "supports",
+            "signals": [
+              "own statement",
+              "content"
+            ],
+            "confidence": 0.35
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Associations should formalize reviewer recognition by recording members' reviewing across their journals and conferences, recognising quality as well as volume, and issuing statements members can use in promotion files.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A7",
+              "relation": "extends",
+              "signals": [
+                "floor",
+                "content",
+                "issues"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "argument_id": "A1",
+              "relation": "supports",
+              "signals": [
+                "content",
+                "issues"
+              ],
+              "confidence": 0.4
+            },
+            {
+              "argument_id": "A3",
+              "relation": "supports",
+              "signals": [
+                "own statement",
+                "content"
+              ],
+              "confidence": 0.35
+            }
+          ],
+          "new_argument": {
+            "name": "Association-wide reviewing records for promotion",
+            "claim": "Academic associations should keep a record of members' reviewing across their journals and conferences, recognise its quality and not only volume, and give members a statement they can put in their promotion file.",
+            "beyond": "Where the floor argued that reviewing should count in promotion, this names the association as the body that should do it and says how: a central record, quality-based recognition and a formal statement replacing scattered, editor-dependent recognition.",
+            "issues": [
+              "d2_t2",
+              "d2_t11",
+              "d2_t5"
+            ],
+            "aspect": "neither"
+          },
+          "why": "The answer responds to the floor's question (A7) and adds a concrete mechanism: association-level recording and certification of reviewing. That mechanism goes beyond the bare claim that reviewing should count in promotion."
+        }
+      },
+      {
+        "at_mic_id": "a6eaa6f7-05c5-41de-91f2-480da0ca4cea",
+        "started_at": "2026-12-11T19:24:29.345Z",
+        "ended_at": "2026-12-11T19:24:58.783Z",
+        "words": 125,
+        "on_the_floor": "19:24:17 an audience member at the mic: \"Reviewing is invisible work. It should count in promotion, like teaching does.\" (became A7)",
+        "signals": {
+          "issues": "A1 (AI impact), A3 (People-centered), A4 (AI impact), A5 (People-centered), A6 (People-centered), A7 (People-centered), A8 (AI impact), A9 (People-centered), A10 (People-centered), A11 (People-centered)"
+        },
+        "decision": "builds_on",
+        "statement_type": "argument",
+        "new_argument": "A12",
+        "related": [
+          {
+            "argument_id": "A7",
+            "relation": "extends",
+            "signals": [
+              "floor",
+              "issues",
+              "content"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "argument_id": "A2",
+            "relation": "extends",
+            "signals": [
+              "content"
+            ],
+            "confidence": 0.6
+          },
+          {
+            "argument_id": "A11",
+            "relation": "qualifies",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.5
+          },
+          {
+            "argument_id": "A3",
+            "relation": "supports",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.45
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "When the community redesigns how it evaluates people, it should judge each metric not only by its accuracy but by the behaviour it produces and who bears the career risk, and associations should openly raise this question.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A7",
+              "relation": "extends",
+              "signals": [
+                "floor",
+                "issues",
+                "content"
+              ],
+              "confidence": 0.85
+            },
+            {
+              "argument_id": "A2",
+              "relation": "extends",
+              "signals": [
+                "content"
+              ],
+              "confidence": 0.6
+            },
+            {
+              "argument_id": "A11",
+              "relation": "qualifies",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.5
+            },
+            {
+              "argument_id": "A3",
+              "relation": "supports",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.45
+            }
+          ],
+          "new_argument": {
+            "name": "Judging metrics by the behaviour they produce",
+            "claim": "Redesigned evaluation metrics should be judged not only by their accuracy but by the behaviour they induce, such as less risk-taking, hidden work or people leaving, and by who carries the career risk, and associations should openly ask this question.",
+            "beyond": "Earlier arguments propose crediting reviewing, mentoring or impact in evaluation. This adds a test for any new metric: people adapt to measures, as they do to moralising AI policies, so a metric's behavioural effects and the distribution of career risk must be assessed alongside its accuracy.",
+            "issues": [
+              "d2_t11",
+              "d2_t2",
+              "d2_t7"
+            ],
+            "aspect": "both"
+          },
+          "why": "The answer responds to the floor point on invisible reviewing work (A7). It goes beyond the existing proposals to change what is counted by adding a new criterion for designing metrics: their behavioural effects and who bears the career risk, a question it says associations should raise."
+        }
+      },
+      {
+        "at_mic_id": "0cc5b308-17b0-4c8f-806c-3214fea91414",
+        "started_at": "2026-12-11T19:25:10.557Z",
+        "ended_at": "2026-12-11T19:26:09.051Z",
+        "words": 107,
+        "on_the_floor": "19:24:58 the chair: \"I also see a message on the screen asking who is accountable when AI writes a review, which nobody has mentioned yet. a panelist, briefly?\"",
+        "signals": {
+          "issues": "A1 (AI impact, Journals), A2 (Journals), A3 (Journals), A4 (AI impact, Institutions), A6 (Journals), A7 (Journals), A8 (AI impact), A9 (Journals), A12 (Journals)"
+        },
+        "decision": "builds_on",
+        "statement_type": "argument",
+        "new_argument": "A13",
+        "related": [
+          {
+            "argument_id": "A1",
+            "relation": "extends",
+            "signals": [
+              "issues",
+              "content"
+            ],
+            "confidence": 0.7
+          },
+          {
+            "argument_id": "A4",
+            "relation": "applies",
+            "signals": [
+              "own statement",
+              "issues",
+              "content"
+            ],
+            "confidence": 0.55
+          }
+        ],
+        "answer": {
+          "has_claim": true,
+          "claim_reading": "Peer reviewing should be designed so that AI openly does support work (matching, method checks, literature summaries, triage) while a human reviewer stays accountable for, and signs, every evaluation.",
+          "decision": "builds_on",
+          "related": [
+            {
+              "argument_id": "A1",
+              "relation": "extends",
+              "signals": [
+                "issues",
+                "content"
+              ],
+              "confidence": 0.7
+            },
+            {
+              "argument_id": "A4",
+              "relation": "applies",
+              "signals": [
+                "own statement",
+                "issues",
+                "content"
+              ],
+              "confidence": 0.55
+            }
+          ],
+          "new_argument": {
+            "name": "Openly AI-assisted reviewing with human accountability",
+            "claim": "Reviewing should be redesigned so that AI openly handles support tasks such as reviewer matching, method checks, literature summaries and triage, while a named human reviewer remains accountable for and signs every evaluation.",
+            "beyond": "Where earlier arguments called for disclosure and accountability standards in reviewing and for radical change because AI undermines review, this answer sets out a concrete division of labour: AI does the support work openly, and judging whether a contribution matters cannot be delegated.",
+            "issues": [
+              "d2_t12",
+              "d2_t3",
+              "d2_t7"
+            ],
+            "aspect": "both"
+          },
+          "why": "The answer responds to the floor question on who is accountable when AI writes a review. It proposes a specific design for AI-assisted reviewing with human accountability, which applies and extends the earlier calls for reviewing accountability standards and for change driven by AI."
+        }
+      }
+    ]
+  }
+}
