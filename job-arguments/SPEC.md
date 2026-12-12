@@ -1,7 +1,9 @@
 # Job: Find the arguments of one debate
 
-_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, up to date (see "Not yet in the code") · Last changed: 2026-12-12_
+_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, **one step behind** (see "Not yet in the code") · Last changed: 2026-12-12_
 
+> **Changed 2026-12-12, step 6** (Dov): the job replays the debate as if live, judging each statement when it becomes known and adding its rows to the map files at once; the reactions file grows with it; a saved run can be replayed without the AI.
+>
 > **Changed 2026-12-12, night** (Dov): the map table's `links` column shows only links with confidence 0.5 or more; the arguments file keeps them all.
 >
 > **Changed 2026-12-12, evening** (Dov): questions from the floor are ignored, and what the chair repeats is credited to the chair; an answer is given everything said at the mic since the previous panelist spoke, with how each audience statement was judged; every answer gets a row in the table for the map.
@@ -33,7 +35,7 @@ Find every argument made in one debate, for the map of the discussion: the panel
 
 ## Input
 
-1. One **Export CSV** of the Panel Backchannel. This job doesn't use the reactions file: `map-table.mjs` joins it to the table for the map (`Reactions-debateN.csv`). **One debate at a time:** if the file holds two, the user chooses one.
+1. One **Export CSV** of the Panel Backchannel. The job also reads the export's reactions file, to write `Reactions-debateN.csv` (rule 17a). **One debate at a time:** if the file holds two, the user chooses one.
 2. `debate-config.json`: the debate's title, its two aspects (A and B), and its issues with their descriptions, their families and Instit-Action (a copy of the Panel Backchannel's `config/panel.json`; the CSV has only the labels).
 
 ## Behavior
@@ -53,7 +55,9 @@ Find every argument made in one debate, for the map of the discussion: the panel
 
 ### One timeline
 
-6. **After the statements, the Strong audience statements and the answers are judged together, in time order:** an audience statement by when it was sent, an answer by when the panelist got the mic. Each can be related only to arguments **already made** by then: a statement's argument from the chunk where it begins, and every argument accepted before it. A new argument is established for everything after it. (Kept, Dov, 11 Dec night: the map grows over time.)
+6. **Everything is judged on one timeline, in the order it becomes known:** a panelist statement when it ends; an audience statement when it is sent or, if sent during a panelist statement or an answer, when that ends; an answer when it ends. Each can be related only to arguments **already made** by the time it was sent (an audience statement) or the panelist got the mic (an answer): a statement's argument from the chunk where it begins, and every argument accepted before it. A new argument is established for everything after it. (Kept, Dov, 11 Dec night: the map grows over time.)
+6a. **The job replays the debate as if live** (step 6, Dov, 12 Dec). It reads the export on a clock, from the debate's first row, and judges each statement at the moment it becomes known (rule 6), one at a time: the second of two waits for the first. As soon as the AI has decided, the statement's rows go into the map files (rule 17a). The AI's time is real: a row appears when its decision is made, some seconds after the statement became known. The clock runs in real time (`speed` 1, a Setting), faster for testing, or without waiting (`speed` 0) for checking runs.
+6b. **A saved run can be replayed without the AI** (`--from <…-arguments.json>`): the same clock and files, each row added at the moment it became known, so the map builders can watch the files grow with no key and no cost.
 
 ### The audience statements
 
@@ -100,10 +104,10 @@ Find every argument made in one debate, for the map of the discussion: the panel
     - every **link** that is not a new argument: an audience statement or answer that adds nothing new, with the argument it relates to and how;
     - every **question**: text, time, the argument it addresses, and its lean;
     - the full record of each AI answer, for checking.
-17a. **The two files for the map** (names chosen by Dov, 12 Dec), written by `map-table.mjs` from the arguments file. The map builders join them on `id`:
-    - **`CleanedMessages-debateN.csv`:** one row per argument, question or other statement, with its `statement_type`, in the 18 columns of `map-table/README.md` (approved by Dov, 12 Dec). Rows are only added at the end, in the order they become known: a panelist statement's arguments when the statement ends; an audience statement when it is sent or, if sent during a panelist statement, when that statement ends; an answer when it ends, and an audience statement sent during an answer when that answer ends. Also the table as it stood every 20 seconds (`snapshots/HH-MM-SS.csv`). Its `links` column shows only links with confidence 0.5 or more (`linkConfidence`), so the map draws the strong lines; a row whose links are all weaker keeps its strongest one. The arguments file keeps every link.
+17a. **The two files for the map** (names chosen by Dov, 12 Dec), written by the job as the replay goes (rule 6a), each change into a temporary file then swapped in, so a reader never sees half a file. `map-table.mjs` can rebuild them from an arguments file afterwards. The map builders join them on `id`:
+    - **`CleanedMessages-debateN.csv`:** one row per argument, question or other statement, with its `statement_type`, in the 18 columns of `map-table/README.md` (approved by Dov, 12 Dec). Rows are only added at the end, in the order they become known: a panelist statement's arguments when the statement ends; an audience statement when it is sent or, if sent during a panelist statement, when that statement ends; an answer when it ends, and an audience statement sent during an answer when that answer ends. `map-table.mjs` also writes the table as it stood every 20 seconds (`snapshots/HH-MM-SS.csv`). Its `links` column shows only links with confidence 0.5 or more (`linkConfidence`), so the map draws the strong lines; a row whose links are all weaker keeps its strongest one. The arguments file keeps every link.
     - **The main issue** (`main_issue`, which the map clusters by): the Panel Backchannel's `argument_issue` rule applied to the argument's two most relevant issues. One from Institutions and one from Action → Instit-Action; two narrower issues of the same family → that family; otherwise the most relevant issue. Other (uncategorized) counts only when there is no real issue (Dov, 12 Dec).
-    - **`Reactions-debateN.csv`:** every 👍/👎 of the debate as exported, without the speaker's name, plus `id`, the row it belongs to, and `reacted_to`, what was at the mic. A reaction goes to whoever holds the mic: a panelist's turn (split by time when a statement gave more than one argument), or an audience member invited to the mic to voice their statement.
+    - **`Reactions-debateN.csv`:** every 👍/👎 of the debate as exported, without the speaker's name, plus `id`, the row it belongs to, and `reacted_to`, what was at the mic. A reaction goes to whoever holds the mic: a panelist's turn (split by time when a statement gave more than one argument), or an audience member invited to the mic to voice their statement. In a replay, the reactions given during a turn at the mic are added when that turn ends and is decided, with their row's `id` (empty for the chair, or a turn with no row).
 18. **The report** (to read): the arguments in the order made; each statement's decision and why; then each audience statement and answer in time order, with its signals, decision and why; then the questions.
 
 ### The AI
@@ -179,10 +183,11 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 | `splitConfidence` | 0.8 | A statement splits without an explicit marker only above this |
 | `linkConfidence` | 0.5 | A link goes in the map table's `links` column only at or above this |
 | `audienceLevels` | `strong` | Which air time makes an audience statement a candidate |
+| `speed` | 1 | How fast the replay's clock runs: 1 is real time, 4 is four times faster, 0 doesn't wait (for checking runs) |
 
 ## Not yet in the code
 
-`find-arguments.mjs` handles everything specified (step 5, 12 Dec): the panel statements, the audience statements and the answers, on one timeline. The results in `out/` are still the first version (11 Dec, evening).
+**Step 6 (rules 6, 6a, 6b and 17a) is not in the code yet:** `find-arguments.mjs` judges the panel statements first and then the rest, all at once, and `map-table.mjs` writes the map files afterwards. The results in `out/` are still the first version (11 Dec, evening).
 
 ## Open questions and known gaps
 
