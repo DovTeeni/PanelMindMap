@@ -42,10 +42,10 @@
 | Label | Time | Phase | Statement | Expected | Builds on / about | Notes |
 |---|---|---|---|---|---|---|
 | PS1 | 19:16:02 | Statements | Enforceable, published values standards for journals, alongside performance metrics… | argument (one) | | No split: one chain |
-| AS1 | 19:16:40 | Statements | "Students learn from us what counts. If only top-journal papers count, that is what they will chase." | argument: `issues_only` | | Your section 7: it fits PS2 and PS3 best, but was sent during PS1 |
+| AS1 | 19:16:40 | Statements | "Students learn from us what counts. If only top-journal papers count, that is what they will chase." | argument: `builds_on` | supports PS1 | **Changed by Dov, 12 Dec**, after step 4's runs (3 of 3): sent during PS1, it gives a reason to count more than top-journal papers. It fits PS2 and PS3 best, but they came later (your section 7) |
 | PS2 | 19:17:25 | Statements | Evaluate research by what it changes, not by publication counts… | argument (one) | | |
 | PS3 | 19:18:59 | Statements | Mentoring, open access to resources, and recognition of teaching in hiring and promotion… | argument (one) | | |
-| AS2 | 19:19:09 | Statements | "None of the issues covers scholars from the Global South: visas, fees and access to data." | argument: `issues_only` | | Your section 9: a new argument on the issues alone |
+| AS2 | 19:19:09 | Statements | "None of the issues covers scholars from the Global South: visas, fees and access to data." | argument: `builds_on` | extends PS3 | **Changed by Dov, 12 Dec**, after step 4's runs (3 of 3): it extends PS3's fair access to the barriers Global South scholars face. An argument, not a request for a new topic (SPEC.md, Words) |
 | PS4 | 19:20:15 | Statements | A radical redesign of governance, because AI may invalidate its assumptions… | argument (one) | | |
 | AS3 | 19:20:54 | Statements | "Reviewing is invisible work. It should count in promotion, like teaching does." | argument: `builds_on` | extends PS3 | Your section 9 example |
 | AS4 | 19:22:06 | Q&A | "AI will change teaching first. Our programs are still designed for a world without it." | argument: `builds_on` | extends PS4 | Your section 9 example |
