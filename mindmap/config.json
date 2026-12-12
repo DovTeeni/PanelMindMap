@@ -42,6 +42,8 @@
     ],
     "lineColor": "#1F85BC"
   },
+  "bubbleTint": 0.8,
+  "bubbleTintNote": "How strongly argument bubbles are filled with their main issue's colour: 0 = the full colour, 1 = white. Around 0.8 keeps the dark text readable.",
   "defaults": {
     "focus": false,
     "focus_issue": "auto",

@@ -1,6 +1,6 @@
 // Draws a laid-out map as SVG markup.
 import { FONT } from './layout.js';
-import { textOn } from './colors.js';
+import { textOn, shade } from './colors.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -25,7 +25,7 @@ const micIcon = (x, y) => `
     <line x1="3" y1="12.8" x2="8" y2="12.8" stroke="#1C2230" stroke-width="1.2"/>
   </g>`;
 
-function argMarkup(n, color, cls, tipId) {
+function argMarkup(n, color, cls, tipId, fill) {
   const { w, h } = n;
   const c = n.content;
   const cx0 = n.x + (w - c.w) / 2;
@@ -33,10 +33,10 @@ function argMarkup(n, color, cls, tipId) {
   const panel = n.source === 'panel';
   let shape;
   if (panel) {
-    shape = `<rect x="${n.x}" y="${n.y}" width="${w}" height="${h}" rx="3" fill="#fff" stroke="${color}" stroke-width="2.2"/>`;
+    shape = `<rect x="${n.x}" y="${n.y}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${color}" stroke-width="2.2"/>`;
   } else {
     const rx = w / 2, ry = h / 2, ex = n.x + rx, ey = n.y + ry;
-    shape = `<ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}" fill="#fff" stroke="${color}" stroke-width="2.2"/>`;
+    shape = `<ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${color}" stroke-width="2.2"/>`;
   }
   const withClaim = n.claimLines.length > 0;
   const lineTop = cy0 + (c.textH - c.nameH - c.claimH) / 2;
@@ -85,7 +85,9 @@ function issueMarkup(n, cls, tipId) {
   </g>`;
 }
 
-export function renderMap(map, { issues, newIds, latestId, currentIssue, focus }) {
+export function renderMap(map, { issues, newIds, latestId, currentIssue, focus, tint = 0.8 }) {
+  // Bubbles are filled with a light tint of their main issue's colour (config: bubbleTint, 0 = full colour, 1 = white).
+  const fillOf = color => shade(color, tint);
   const tips = new Map();
   const iaIssue = [...issues.values()].find(i => i.isIA);
   const iaArc = iaIssue ? `<linearGradient id="ia-arc" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="${iaIssue.iaColors[0]}"/><stop offset="1" stop-color="${iaIssue.iaColors[1]}"/></linearGradient>` : '';
@@ -115,7 +117,7 @@ export function renderMap(map, { issues, newIds, latestId, currentIssue, focus }
     if (n.id === latestId) cls += ' latest';
     tips.set(tipId, { kind: 'arg', arg: n.arg, reactions: n.reactions });
     const color = issues.get(n.issue)?.color || '#6B7280';
-    return argMarkup(n, color, cls, tipId);
+    return argMarkup(n, color, cls, tipId, fillOf(color));
   }).join('');
 
   const svg = `<defs>${defs}</defs>

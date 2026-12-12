@@ -364,7 +364,7 @@ async function start() {
     const newIds = new Set(visible.map(a => a.id).filter(id => !seen.has(id)));
     const firstPaint = seen.size === 0 && !s.replay?.playing;
     const { svg: markup, tips } = renderMap(map, {
-      issues: model.issues,
+      issues: model.issues, tint: config.bubbleTint ?? 0.8,
       newIds: firstPaint ? new Set() : newIds, latestId: latest?.id, currentIssue: dynamic ? currentIssue : null, focus: dynamic,
     });
     visible.forEach(a => seen.add(a.id));
