@@ -25,7 +25,8 @@ PanelMindMap builds a collective mind map of those conversations. It helps parti
 |---|---|
 | `HackaPitchRecruit.docx` | The hackathon pitch |
 | `PanelMindMap - *.docx` | Working notes: finding the arguments, and the issues and their colors |
-| `sample-data/` | Simulated Panel Backchannel exports (CSV): two debates and a whole run, each with audience reactions |
+| `sample-data/` | Simulated Panel Backchannel exports (CSV): two debates and a whole run, each with audience reactions, and a `-clean.csv` of each export |
+| `clean-export/` | Turns an Export CSV into the clean CSV the jobs work from: 16 columns, no names, plus `statement_type` (argument, question or other). See its [README](clean-export/README.md) |
 | `job-arguments/` | `find-arguments`: a Node job that uses Claude to find the arguments of one debate. See its [README](job-arguments/README.md) and [SPEC](job-arguments/SPEC.md) |
 | `printMM/` | Spec and prompts for printing the mind map |
 
