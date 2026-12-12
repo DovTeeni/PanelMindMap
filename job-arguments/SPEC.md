@@ -56,7 +56,7 @@ Find every argument made in one debate, for the map of the discussion: the panel
 7. **Candidates:** the debate's audience statements with **Strong** air time (`mic_level` = strong; a Setting), whether or not they got the mic. Not Maybe, not unrated, and not the questions from the floor or the messages read from the screen (Dov, 12 Dec: "stick to the strong only").
 8. **Three signals, worked out by the app** and given to the AI, which decides by the content:
    - **Exchange:** if the sender got the mic, the panelists who answered in the same exchange, their answers' summaries, and the arguments of those panelists' own statements. The answer may have been meant for an earlier floor speaker.
-   - **Timing:** who held the mic when the message was sent; if a panelist was presenting, the arguments of that statement so far.
+   - **Timing:** who held the mic when the statement was sent; if a panelist was presenting, the arguments of that statement so far.
    - **Issues:** the established arguments that share an issue with the statement: the same issue, an issue and its family, or Instit-Action with either family.
    - Also, as a hint: the earlier automatic reading of the statement's ideas (`ideas_detail`), when there is one.
 9. **One AI call per audience statement** (`place-message.md`). The AI decides in this order:
@@ -89,18 +89,22 @@ Find every argument made in one debate, for the map of the discussion: the panel
 
 ### Output
 
-17. **The arguments file** (for the map), one debate:
+17. **The arguments file** (`…-arguments.json`, the job's full result), one debate:
     - every **argument**: id, name, claim, reasons (statements only), issues, aspect, origin (panel statement, panel answer, or audience), the time it was made, the rows it came from (row ids, never names), what it builds on (argument ids with the relation), and what it adds ("beyond");
-    - every **link** that is not a new argument: a message or answer that adds nothing new, with the argument it relates to and how;
+    - every **link** that is not a new argument: an audience statement or answer that adds nothing new, with the argument it relates to and how;
     - every **question**: text, time, the argument it addresses, and its lean;
     - the full record of each AI answer, for checking.
-18. **The report** (to read): the arguments in the order made; each statement's decision and why; then each message and answer in time order, with its signals, decision and why; then the questions.
+17a. **The two files for the map** (names chosen by Dov, 12 Dec), written by `map-table.mjs` from the arguments file. The map builders join them on `id`:
+    - **`CleanedMessages-debateN.csv`:** one row per argument, question or other statement, with its `statement_type`, in the 18 columns of `map-table/README.md` (approved by Dov, 12 Dec). Rows are only added at the end, in the order they become known: a panelist statement's arguments when the statement ends; an audience statement when it is sent or, if sent during a panelist statement, when that statement ends. Also the table as it stood every 20 seconds (`snapshots/HH-MM-SS.csv`).
+    - **The main issue** (`main_issue`, which the map clusters by): the Panel Backchannel's `argument_issue` rule applied to the argument's two most relevant issues. One from Institutions and one from Action → Instit-Action; two narrower issues of the same family → that family; otherwise the most relevant issue. Other (uncategorized) counts only when there is no real issue (Dov, 12 Dec).
+    - **`Reactions-debateN.csv`:** every 👍/👎 of the debate as exported, without the speaker's name, plus `id`, the row it belongs to, and `reacted_to`, what was at the mic. A reaction goes to whoever holds the mic: a panelist's turn (split by time when a statement gave more than one argument), or an audience member invited to the mic to voice their statement.
+18. **The report** (to read): the arguments in the order made; each statement's decision and why; then each audience statement and answer in time order, with its signals, decision and why; then the questions.
 
 ### The AI
 
 19. **Model:** Claude Opus 5.5 (`claude-opus-5-5`), effort high, its answer in a fixed format (below). If Claude declines a request, a fallback model answers it.
-20. **Calls:** one per statement, one per Strong message and one per answer: about 14 a debate in the samples (4 + 5 + 5), about $0.40 a debate.
-21. **If a call fails,** that statement, message or answer is recorded as failed, and the job goes on.
+20. **Calls:** one per panelist statement, one per Strong audience statement and one per answer: about 14 a debate in the samples (4 + 5 + 5), about $0.40 a debate.
+21. **If a call fails,** that panelist statement, audience statement or answer is recorded as failed, and the job goes on.
 
 ## The three prompts: blanks and answers
 
@@ -182,5 +186,5 @@ The prompts are the new ones, so the old script would now ask for a `question_le
 ## Open questions and known gaps
 
 - **"Made only of questions"** (rule 9, Dov agreed): a rhetorical question alone ("Is that integration or decoration?") is a question, not an argument, to keep the map small. A message that states a claim before its question is judged by the claim.
-- The **issues signal** is broad: a message ticking a family in general (e.g. Institutions) matches every argument with any of its narrower issues.
+- The **issues signal** is broad: an audience statement ticking a family in general (e.g. Institutions) matches every argument with any of its narrower issues.
 - In the first version, all 8 sample statements gave one argument each (confidence 0.15 to 0.35). The split was tested on two test copies that glue two statements together: the announced one split on the marker, the unannounced one at confidence 0.85, close to 0.8.
