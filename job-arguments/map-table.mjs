@@ -168,22 +168,40 @@ for (let at = first; at <= last; at += step) {
   snapshots++;
 }
 
-// The reactions: every 👍/👎 of this debate, as exported, without the speaker's name (no names, ever), and with the id
-// of the table row it belongs to. A reaction is given to whoever is at the mic: a panelist's turn is the row's
-// source_rows; an audience member invited to the mic is linked (linked_id) to the audience statement that is the row.
-// Empty id: a turn with no row (the chair, or an answer not yet in the table).
+// The reactions: every 👍/👎 of this debate, as exported, without the speaker's name (no names, ever), plus two
+// columns: id, the table row it belongs to, and reacted_to, what was at the mic. A reaction is given to whoever holds
+// the mic: a panelist's turn is the row's source_rows (a split statement's reactions go to the argument being made
+// when each was given); an audience member invited to the mic is linked (linked_id) to the audience statement that
+// is the row. Empty id: a turn with no row (the chair, a question from the floor, an answer not yet in the table).
 if (reactionsFile) {
-  const rowOfTurn = new Map();
+  const rowsOfTurn = new Map(); // turn id -> its rows, in time order
+  const addRow = (turnId, e) => rowsOfTurn.set(turnId, [...(rowsOfTurn.get(turnId) || []), e].sort((x, y) => t(x.time) - t(y.time)));
   for (const e of entries) {
-    if (e.origin === 'panelist') rowOfTurn.set(e.source_rows, e.id);
-    else for (const turn of rows.filter((r) => r.kind === 'at_mic' && r.linked_id === e.source_rows)) rowOfTurn.set(turn.id, e.id);
+    if (e.origin === 'panelist') addRow(e.source_rows, e);
+    else for (const turn of rows.filter((r) => r.kind === 'at_mic' && r.linked_id === e.source_rows)) addRow(turn.id, e);
   }
+  const rowOf = (r) => {
+    const list = rowsOfTurn.get(r.at_mic_id);
+    if (!list) return '';
+    return [...list].reverse().find((e) => t(e.time) <= t(r.given_at))?.id || list[0].id;
+  };
+  const reactedTo = (turnId) => {
+    const turn = byId.get(turnId);
+    const inside = rows.filter((x) => x.at_mic_id === turnId);
+    if (!turn) return '';
+    if (turn.role === 'panelist') return turn.panel_phase.endsWith('_statements') ? 'panelist statement' : 'answer';
+    if (turn.role === 'audience') return 'audience statement';
+    if (inside.some((x) => x.kind === 'floor')) return 'question from the floor';
+    if (inside.some((x) => x.kind === 'screen')) return 'message from the screen';
+    return 'chair';
+  };
   const reactions = parseCsv(fs.readFileSync(reactionsFile, 'utf8')).filter((r) => r.debate === debateId);
   if (!reactions.length || !('at_mic_id' in reactions[0] && 'reaction' in reactions[0])) throw new Error(`${reactionsFile}: no reactions for ${debateId}`);
-  const columns = ['id', ...Object.keys(reactions[0]).filter((c) => c !== 'speaker_name')];
-  writeTable(path.join(outDir, `Reactions-${fileTag}.csv`), reactions.map((r) => ({ ...r, id: rowOfTurn.get(r.at_mic_id) || '' })), columns);
-  const on = reactions.filter((r) => rowOfTurn.has(r.at_mic_id));
-  console.log(`  ${reactions.length} reactions, ${on.length} on ${new Set(on.map((r) => rowOfTurn.get(r.at_mic_id))).size} rows of the table`);
+  const columns = ['id', 'reacted_to', ...Object.keys(reactions[0]).filter((c) => c !== 'speaker_name')];
+  const out = reactions.map((r) => ({ ...r, id: rowOf(r), reacted_to: reactedTo(r.at_mic_id) }));
+  writeTable(path.join(outDir, `Reactions-${fileTag}.csv`), out, columns);
+  const on = out.filter((r) => r.id);
+  console.log(`  ${out.length} reactions, ${on.length} on ${new Set(on.map((r) => r.id)).size} rows of the table`);
 }
 
 const count = (type) => entries.filter((e) => e.statement_type === type).length;
