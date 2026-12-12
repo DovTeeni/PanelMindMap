@@ -14,12 +14,23 @@ CSV, UTF-8 (no BOM). Where a cell holds several values, they're separated by `;`
 
 - **Phases of the panel:** Introduction (15 min, the chairs), Debate 1 (30 min), Debate 2 (30 min), Conclusion (15 min). Each debate has two phases: **Statements** (15 min: the 4 panelists, one statement each) and **Q&A** (15 min: the audience, and the panelists' answers).
 - **Statement:** anything said or sent that the extractor classifies: a panelist's statement, a panelist's answer in the Q&A, or an audience statement (a message the audience sends, at any time of the debate).
-- **`statement_type`:** what the map does with a statement.
-  - An **argument** is a new line on the map: a panelist statement's argument, a claim that builds on an argument already made, or an audience claim on the issues alone.
-  - A **question** goes beside the map.
-  - **Other** is everything else: no claim; a claim already made (a repeat, which may still link to its argument); or an answer's claim that builds on no argument (dropped).
+- **`statement_type`:** what the map does with a statement: see the table below.
 - **Argument:** a claim about one or more of the debate's issues, with any reasons given for it.
 - **One map per debate.** The Introduction and the Conclusion are never in it, nor anything sent during them.
+
+### What each statement becomes
+
+| Statement | Decision | Makes a claim? | New? | On the map | `statement_type` |
+|---|---|---|---|---|---|
+| **Panelist statement** | always an argument (split into two or more only if announced or the AI is very confident) | yes | yes | **a new line**, pointing at its main issue | argument |
+| Audience statement or answer | `builds_on` | yes | yes: goes beyond an argument already made | **a new line**, linked to that argument | argument |
+| Audience statement | `issues_only` | yes | yes: related to no argument yet | **a new line**, no link | argument |
+| Audience statement or answer | `adds_nothing_new` | yes | no: already said | no new line; at most a link | other |
+| Answer | `unrelated_claim` | yes | yes, but builds on nothing | dropped | other |
+| Audience statement | `question` | no | – | beside the map | question |
+| Audience statement or answer | `not_an_argument` | no | – | nothing | other |
+
+**`argument` means a new line on the map** (Dov). Lines between arguments only come from audience statements and answers: one panelist's statement is never linked to another's.
 
 ## The columns
 
