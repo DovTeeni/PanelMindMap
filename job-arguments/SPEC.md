@@ -10,7 +10,7 @@ _Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-mess
 
 ## Purpose
 
-Find every argument made in one debate, for the map of the discussion: the panel's arguments in the four statements, the new claims in the panelists' answers, and the arguments the audience adds with Strong air time. For each argument that builds on another, say which one and what it adds. List the audience's questions apart. The map is per debate, is kept to a minimum, and never shows who made an argument.
+Find every argument made in one debate, for the map of the discussion: the panel's arguments in the four statements, the new claims in the panelists' answers, and the arguments the audience adds in its statements with Strong air time. For each argument that builds on another, say which one and what it adds. List the audience's questions apart. The map is per debate, is kept to a minimum, and never shows names: only whether a panelist or the audience made an argument.
 
 ## Words
 
@@ -29,7 +29,7 @@ Find every argument made in one debate, for the map of the discussion: the panel
 
 ## Input
 
-1. One **Export CSV** of the Panel Backchannel. Export reactions is not used. **One debate at a time:** if the file holds two, the user chooses one.
+1. One **Export CSV** of the Panel Backchannel. This job doesn't use the reactions file: `map-table.mjs` joins it to the table for the map (`Reactions-debateN.csv`). **One debate at a time:** if the file holds two, the user chooses one.
 2. `debate-config.json`: the debate's title, its two aspects (A and B), and its issues with their descriptions, their families and Instit-Action (a copy of the Panel Backchannel's `config/panel.json`; the CSV has only the labels).
 
 ## Behavior
@@ -49,22 +49,24 @@ Find every argument made in one debate, for the map of the discussion: the panel
 
 ### One timeline
 
-6. **After the statements, the Strong messages and the answers are judged together, in time order:** a message by when it was sent, an answer by when the panelist got the mic. Each can be related only to arguments **already made** by then: a statement's argument from the chunk where it begins, and every argument accepted before it. A new argument is established for everything after it. (Kept, Dov, 11 Dec night: the map grows over time.)
+6. **After the statements, the Strong audience statements and the answers are judged together, in time order:** an audience statement by when it was sent, an answer by when the panelist got the mic. Each can be related only to arguments **already made** by then: a statement's argument from the chunk where it begins, and every argument accepted before it. A new argument is established for everything after it. (Kept, Dov, 11 Dec night: the map grows over time.)
 
-### The audience's messages
+### The audience statements
 
-7. **Candidates:** the debate's audience messages with **Strong** air time (`mic_level` = strong; a Setting), whether or not they got the mic.
+7. **Candidates:** the debate's audience statements with **Strong** air time (`mic_level` = strong; a Setting), whether or not they got the mic. Not Maybe, not unrated, and not the questions from the floor or the messages read from the screen (Dov, 12 Dec: "stick to the strong only").
 8. **Three signals, worked out by the app** and given to the AI, which decides by the content:
    - **Exchange:** if the sender got the mic, the panelists who answered in the same exchange, their answers' summaries, and the arguments of those panelists' own statements. The answer may have been meant for an earlier floor speaker.
    - **Timing:** who held the mic when the message was sent; if a panelist was presenting, the arguments of that statement so far.
-   - **Issues:** the established arguments that share an issue with the message: the same issue, an issue and its family, or Instit-Action with either family.
-   - Also, as a hint: the earlier automatic reading of the message's ideas (`ideas_detail`), when there is one.
-9. **One AI call per message** (`place-message.md`). The AI decides in this order:
+   - **Issues:** the established arguments that share an issue with the statement: the same issue, an issue and its family, or Instit-Action with either family.
+   - Also, as a hint: the earlier automatic reading of the statement's ideas (`ideas_detail`), when there is one.
+9. **One AI call per audience statement** (`place-message.md`). The AI decides in this order:
    1. Only questions → **question** (rule 16).
-   2. No claim → **not an argument**. A request to add an issue with no claim as its reason is one of these.
+   2. No claim → **not an argument**. A request for a new topic with no claim as its reason is one of these; a statement saying the issues leave out people or a problem they face is not (see Words).
    3. Related to an established argument with no new claim (it only agrees or repeats) → **adds nothing new**: a link only.
    4. Related, with a new claim → **builds on**: a new argument stating only what is new, with "beyond" saying what it adds.
    5. A claim related to no established argument, but about the issues → **issues only**: a new argument (Dov's "second case").
+
+   Their `statement_type`: question for 1; other for 2 and 3; argument for 4 and 5.
 
 ### The panelists' answers
 
@@ -165,7 +167,7 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 | `model` | `claude-opus-5-5` | The AI |
 | `effort` | `high` | How hard it thinks |
 | `splitConfidence` | 0.8 | A statement splits without an explicit marker only above this |
-| `audienceLevels` | `strong` | Which air time makes a message a candidate |
+| `audienceLevels` | `strong` | Which air time makes an audience statement a candidate |
 
 ## Not yet in the code
 
