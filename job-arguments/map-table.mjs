@@ -71,6 +71,21 @@ const top = (id) => family(id) || id;
 const IA = debate.instit_action.families;
 const isInstitAction = (ids) => ids.some((i) => top(i) === IA[0]) && ids.some((i) => top(i) === IA[1]);
 
+// The main issue: where an argument's line points first. The Panel Backchannel's rule for argument_issue
+// (Instit-Action, then the family), applied to the argument's two most relevant issues (Dov, 12 Dec):
+// 1. one from Institutions and one from Action -> Instit-Action;
+// 2. two narrower issues of the same family -> that family;
+// 3. otherwise -> the most relevant issue.
+// Other (uncategorized) counts only when there is no real issue.
+function mainIssue(ids) {
+  const real = ids.filter((i) => i !== 'uncategorized');
+  if (!real.length) return ids[0] || '';
+  const two = real.slice(0, 2);
+  if (isInstitAction(two)) return debate.instit_action.id;
+  if (two.length === 2 && family(two[0]) && family(two[0]) === family(two[1])) return family(two[0]);
+  return two[0];
+}
+
 function phaseOf(panelPhase) {
   if (panelPhase.endsWith('_statements')) return 'statements';
   if (panelPhase.endsWith('_audience')) return 'Q&A';
@@ -96,11 +111,11 @@ const entries = [];
 
 for (const a of result.arguments) {
   const ids = a.issues.map((i) => i.id);
-  const main = ids[0] || '';
+  const main = mainIssue(ids);
   const row = {
     id: a.id, statement_type: 'argument', debate: debateId, time: a.made_at, origin: a.origin.startsWith('panel') ? 'panelist' : 'audience',
     name: a.name, claim: a.claim, main_issue: main, family: main ? top(main) : '', issues: ids.join(';'),
-    instit_action: isInstitAction(ids) ? 'yes' : 'no', aspect: a.aspect, links: links(a.builds_on), beyond: a.beyond || '',
+    instit_action: main === debate.instit_action.id ? 'yes' : 'no', aspect: a.aspect, links: links(a.builds_on), beyond: a.beyond || '',
   };
   if (a.origin === 'panel statement') {
     const turn = byId.get(a.source.at_mic_id);

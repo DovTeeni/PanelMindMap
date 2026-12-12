@@ -1,6 +1,6 @@
 # The map table
 
-What the map reads: **one row per argument, question or other item** of one debate, as the arguments job decided them. Each row is ready to cluster by issue. The map never shows names, and the table holds none.
+What the map reads: **one row per argument, question or other item** of one debate, as the arguments job decided them. On the map, issues are the nodes and each argument is a line pointing at its main issue. The map never shows names, and the table holds none.
 
 | File | What it is |
 |---|---|
@@ -30,10 +30,10 @@ CSV, UTF-8 (no BOM). Where a cell holds several values, they're separated by `;`
 | 6 | `origin` | `panelist` or `audience`. With `phase`: a panelist in `statements` made it in their statement, a panelist in `Q&A` in an answer | `audience` |
 | 7 | `name` | The node's label, at most 8 words. Arguments only | Count reviewing work in promotion decisions |
 | 8 | `claim` | One sentence. For a question, the question; for other, the words of the statement | Peer reviewing is invisible academic work and should be formally credited in promotion criteria, just as teaching is. |
-| 9 | `main_issue` | **The cluster:** the argument's most relevant issue (an id from `issues.csv`) | `d2_t5` (Departments) |
-| 10 | `family` | The main issue's family; the main issue itself when it has none. For clusters of clusters | `d2_t1` (Institutions) |
-| 11 | `issues` | Up to 3 issue ids, most relevant first: the main issue, then pulls toward other clusters | `d2_t5;d2_t11;d2_t3` |
-| 12 | `instit_action` | `yes` when the issues span both families, Institutions and Action: a candidate to sit between them | `no` |
+| 9 | `main_issue` | **Where the argument's line points first:** an id from `issues.csv`, which can be Instit-Action (see *The main issue* below) | `d2_t5` (Departments) |
+| 10 | `family` | The main issue's family; the main issue itself when it has none (a family, a main issue, or Instit-Action) | `d2_t1` (Institutions) |
+| 11 | `issues` | Up to 3 issue ids, most relevant first. For now only the main issue is used; the others may get lines later | `d2_t5;d2_t11;d2_t3` |
+| 12 | `instit_action` | `yes` when the main issue is Instit-Action | `no` |
 | 13 | `aspect` | `A`, `B`, `both` or `neither`: which of the debate's two aspects it's about | `both` |
 | 14 | `links` | The map's lines: `argument id:relation`. For an argument, the arguments it builds on; for a question, the argument it asks about; for other, the argument it relates to without adding anything. Relations: `supports`, `challenges`, `extends`, `qualifies`, `applies`, `repeats`, `asks_about` | `A3:extends;A1:extends` |
 | 15 | `beyond` | What a building-on argument adds to the ones it links to | Extends the call to recognise teaching… |
@@ -42,6 +42,18 @@ CSV, UTF-8 (no BOM). Where a cell holds several values, they're separated by `;`
 | 18 | `source_rows` | Export row ids, to trace a row back: a panelist's turn at the mic, or the audience statement | `2e567673-…` |
 
 Columns 7–13 and 15 are empty for `other` rows: they aren't arguments, so they aren't clustered. `links` says what an `other` row relates to, if anything.
+
+## The main issue
+
+**Issues are the map's nodes, and arguments are lines** (perhaps arrows) that point at issues. Each argument's line links first to its main issue; lines to its other issues may come later.
+
+The main issue follows the Panel Backchannel's own rule for `argument_issue` ("Instit-Action, then the family"), applied to **the argument's two most relevant issues** (Dov, 12 Dec):
+
+1. One from Institutions and one from Action → **Instit-Action** (`d1_ia`, `d2_ia`): where the two families meet.
+2. Two narrower issues of the same family → **that family**. For example, Departments and Associations → Institutions.
+3. Otherwise → **the most relevant issue**.
+
+Other (`uncategorized`) counts only when an argument has no real issue. In the examples, 3 of the 15 lines point at Instit-Action and 4 at a family. Instit-Action has no color: the map must choose one, for example half blue and half teal.
 
 ## Reading it every 20 seconds
 

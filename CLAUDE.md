@@ -13,13 +13,15 @@ A collective mind map of an expert panel's debate: the arguments made, and how t
 - **Statement:** anything the extractor classifies: a panelist's statement, a panelist's answer in the Q&A, or an audience statement (what the older documents call a "message"). Each has a `statement_type`: argument, question or other.
 - **Argument:** unchanged (a claim about the debate's issues, with any reasons given for it).
 - **One map per debate:** the Introduction and the Conclusion are never mapped, nor anything sent during them.
+- **What the extractor classifies:** the 4 panelist statements, the panelists' answers in the Q&A, and audience statements with **Strong** air time only. Not Maybe, not unrated, and not the questions from the floor or the screen (Dov, 12 Dec: "stick to the strong only").
+- **Question from the floor:** an audience question with no message sent beforehand and no invitation to the mic. In the export it's a `floor` row under the chair's turn, with no `linked_id`. The audience members invited to the mic (by the mic manager) are linked to their Strong statement.
 - Use "Q&A", not "discussion". `SPEC.md`, the prompts and the Word document still use the older words ("message", "discussion"). Bring them in line as each step touches them, with Dov's OK on the wording.
 
 ## Where things are
 
 - `PanelMindMap - finding arguments, for discussion (12 Dec 2026).docx`: the high-level description of the arguments job, for discussion. Section 12 lists the columns used.
 - `job-arguments/SPEC.md`: the exact rules. `job-arguments/prompts/`: the exact words sent to Claude. `find-arguments.mjs`: the code, which can lag behind the spec.
-- `map-table/`: what the map reads (one row per argument, question or other item; 18 columns approved by Dov on 12 Dec), `issues.csv`, and examples with 20-second snapshots. The colleague building the map clusters by issue and refreshes every 20 seconds. `job-arguments/map-table.mjs` writes it.
+- `map-table/`: what the map reads (one row per argument, question or other item; 18 columns approved by Dov on 12 Dec), `issues.csv`, and examples with 20-second snapshots. The colleague building the map clusters by issue and refreshes every 20 seconds. On the map, **issues are nodes and arguments are lines** pointing first at their `main_issue`: the app's `argument_issue` rule (Instit-Action, then the family) applied to the argument's two most relevant issues (Dov, 12 Dec). `job-arguments/map-table.mjs` writes it.
 - `sample-data/`: simulated exports only.
 
 ## Rules
