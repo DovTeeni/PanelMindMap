@@ -179,11 +179,7 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 
 ## Not yet in the code
 
-`find-arguments.mjs` handles the panel statements and the audience statements as specified (step 4, 12 Dec); the results in `out/` are still the first version (11 Dec, evening). It does not yet:
-- send the answers (rules 10–15, `place-answer.md`);
-- judge audience statements and answers on one timeline (rule 6).
-
-It never fills `place-answer.md`.
+`find-arguments.mjs` handles everything specified (step 5, 12 Dec): the panel statements, the audience statements and the answers, on one timeline. The results in `out/` are still the first version (11 Dec, evening).
 
 ## Open questions and known gaps
 

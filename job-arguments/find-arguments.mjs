@@ -129,7 +129,11 @@ const system = fill(prompt('system'), {
 // ---- Calling Claude -------------------------------------------------------------------------------------
 const client = new Anthropic();
 const usage = { calls: 0, input: 0, output: 0, failed: 0 };
+// --dry-run builds every prompt but sends none: they are written to <out>/<name>-prompts.txt, for checking.
+const dryRun = argv.includes('--dry-run');
+const dryPrompts = [];
 async function ask(userText, schema) {
+  if (dryRun) { dryPrompts.push(userText); throw new Error('dry run: not sent'); }
   const res = await client.beta.messages.create({
     model: SETTINGS.model,
     max_tokens: 16000,
@@ -218,6 +222,33 @@ const placeSchema = (knownIds) => ({
   },
 });
 
+const answerSchema = (knownIds) => ({
+  type: 'object',
+  additionalProperties: false,
+  required: ['has_claim', 'claim_reading', 'decision', 'related', 'new_argument', 'why'],
+  properties: {
+    has_claim: { type: 'boolean' },
+    claim_reading: { type: 'string' },
+    decision: { type: 'string', enum: ['not_an_argument', 'adds_nothing_new', 'builds_on', 'unrelated_claim'] },
+    related: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['argument_id', 'relation', 'signals', 'confidence'],
+        properties: {
+          argument_id: { type: 'string', enum: knownIds.length ? knownIds : ['none'] },
+          relation: { type: 'string', enum: ['repeats', 'supports', 'challenges', 'extends', 'qualifies', 'applies'] },
+          signals: { type: 'array', items: { type: 'string', enum: ['floor', 'own statement', 'issues', 'content'] } },
+          confidence: { type: 'number' },
+        },
+      },
+    },
+    new_argument: placeSchema([]).properties.new_argument,
+    why: { type: 'string' },
+  },
+});
+
 // ---- The panel's speech -------------------------------------------------------------------------------
 // A panelist's own words only: the chair's interjections under their time at the mic are left out (trap 1).
 const isStatements = (phase) => phase.endsWith('_statements');
@@ -237,7 +268,7 @@ for (const u of words.filter((r) => isStatements(r.panel_phase))) {
 }
 
 const args = []; // the arguments, in the order made
-const audit = { statements: [], messages: [] };
+const audit = { statements: [], messages: [], answers: [] };
 let nextId = 1;
 const newId = () => `A${nextId++}`;
 
@@ -282,9 +313,14 @@ for (const [k, s] of statements.entries()) {
   audit.statements.push(record);
 }
 
-// ---- The audience statements with Strong air time, in the order sent -------------------------------------------------
-// --statements-only skips the audience (for testing the split rule).
-const candidates = argv.includes('--statements-only') ? [] : items.filter((r) => r.kind === 'audience' && SETTINGS.audienceLevels.includes(r.mic_level));
+// ---- One timeline: the Strong audience statements and the answers, in time order (rule 6) -------------------
+// An audience statement by when it was sent, an answer by when the panelist got the mic. Each can relate only to
+// the arguments already made by then. --statements-only skips both (for testing the split rule).
+const statementsOnly = argv.includes('--statements-only');
+const candidates = statementsOnly ? [] : items.filter((r) => r.kind === 'audience' && SETTINGS.audienceLevels.includes(r.mic_level));
+// Answers (rule 10): a panelist's time at the mic in the Q&A, with at least one word of their own.
+const ownWords = (turn) => words.filter((u) => u.at_mic_id === turn.id && u.speaker_id === turn.speaker_id);
+const answerTurns = statementsOnly ? [] : atMics.filter((a) => a.role === 'panelist' && !isStatements(a.panel_phase) && ownWords(a).length);
 const statementArgsOf = (seat, before) => args.filter((a) => a.origin === 'panel statement' && a.source.seat === seat && t(a.made_at) <= before);
 const ideasOf = (m) =>
   m.ideas_detail
@@ -293,16 +329,39 @@ const ideasOf = (m) =>
         return `${type}, aspect ${aspect}, ${stance} with the panel, novelty ${novelty}/2: "${scrub(w.join(' · '))}"`;
       }).join('; ')
     : 'none';
+const establishedLine = (a, seat) => `${a.id} · ${a.name} · ${a.claim} · issues: ${labels(a.issues)} · made at ${hms(a.made_at)} ${
+  a.origin === 'panel statement' ? (seat && a.source.seat === seat ? 'in a panel statement (own statement)' : 'in a panel statement') : a.origin === 'panel answer' ? 'in a panelist\'s answer' : 'by the audience'}`;
 
-console.log(`${candidates.length} audience statements with air time ${SETTINGS.audienceLevels.join('/')}`);
-for (const m of candidates) {
+// No names in the chair's words (rule 11): the panel's and the chair's names (rule 1), and the audience's, as
+// "an audience member" (full names, and first names of three letters or more).
+const audiencePairs = [];
+for (const n of new Set(all.filter((r) => r.role === 'audience' && r.speaker_name).map((r) => r.speaker_name))) {
+  audiencePairs.push([n, 'an audience member']);
+  const first = n.split(/\s+/)[0];
+  if (first.length > 2) audiencePairs.push([first, 'an audience member']);
+}
+audiencePairs.sort((a, b) => b[0].length - a[0].length);
+const scrubAll = (s) => audiencePairs.reduce((txt, [n, rep]) => txt.replace(new RegExp(`(?<![\\p{L}])${esc(n)}(?![\\p{L}])`, 'gu'), rep), scrub(s));
+
+const events = [
+  ...candidates.map((m) => ({ kind: 'statement', at: t(m.timestamp_utc), m })),
+  ...answerTurns.map((turn) => ({ kind: 'answer', at: t(turn.timestamp_utc), turn })),
+].sort((x, y) => x.at - y.at);
+const judged = new Map(); // audience statement id -> how it was judged, for the answers that follow
+
+console.log(`${candidates.length} audience statements with air time ${SETTINGS.audienceLevels.join('/')}, ${answerTurns.length} answers, on one timeline`);
+for (const ev of events) {
+  if (ev.kind === 'statement') await judgeStatement(ev.m);
+  else await judgeAnswer(ev.turn);
+}
+
+async function judgeStatement(m) {
   const sent = t(m.timestamp_utc);
   const established = args.filter((a) => t(a.made_at) <= sent);
 
   // Exchange: the sender's own time at the mic, and the panelists who then answered in that exchange.
   const own = atMics.find((a) => a.linked_id === m.id);
   let exchange = 'Its sender did not get the mic.';
-  const exchangeArgs = [];
   if (own) {
     const answers = atMics.filter((a) => a.body_id === own.body_id && a.role === 'panelist' && t(a.timestamp_utc) >= t(own.timestamp_utc));
     if (!answers.length) exchange = `Its sender got the mic at ${hms(own.timestamp_utc)}; no panelist answered in the same exchange.`;
@@ -310,7 +369,6 @@ for (const m of candidates) {
       exchange = `Its sender got the mic at ${hms(own.timestamp_utc)}. In the same exchange, ` +
         answers.map((a) => {
           const theirs = statementArgsOf(a.speaker_id, Infinity).map((x) => x.id);
-          exchangeArgs.push(...theirs);
           return `a panelist then answered: "${summaryOf(a) || '(no summary)'}" (that panelist's own statement made ${theirs.join(', ') || 'no argument'})`;
         }).join('; and ') + '.';
     }
@@ -335,9 +393,7 @@ for (const m of candidates) {
     'ticked issues': labels(tags),
     sent: hms(m.timestamp_utc),
     phase: phaseLabel(m.panel_phase),
-    established: established.length
-      ? established.map((a) => `${a.id} · ${a.name} · ${a.claim} · issues: ${labels(a.issues)} · made at ${hms(a.made_at)} ${a.origin === 'panel statement' ? 'in a panel statement' : 'by the audience'}`).join('\n')
-      : '(none yet)',
+    established: established.length ? established.map((a) => establishedLine(a)).join('\n') : '(none yet)',
     exchange,
     timing,
     'issue matches': issueText,
@@ -361,20 +417,93 @@ for (const m of candidates) {
     // statement_type (rule 9): question; argument for builds_on and issues_only; other for the rest.
     const statementType = decision === 'question' ? 'question' : id ? 'argument' : 'other';
     Object.assign(record, { decision, statement_type: statementType, question_lean: decision === 'question' ? ans.question_lean : null, new_argument: id, related, answer: ans });
-    console.log(`  ${hms(m.timestamp_utc)} ${decision}${decision === 'question' ? ` (${ans.question_lean})` : ''}${id ? ` -> ${id}` : ''}${related.length ? ` (${related.map((r) => `${r.relation} ${r.argument_id}`).join(', ')})` : ''}`);
+    const about = related.map((r) => r.argument_id).join(', ');
+    judged.set(m.id, id ? `became ${id}` : decision === 'question' ? `a question${about ? ` about ${about}` : ''}` : decision === 'adds_nothing_new' ? `adds nothing new${about ? ` to ${about}` : ''}` : 'not an argument');
+    console.log(`  ${hms(m.timestamp_utc)} statement: ${decision}${decision === 'question' ? ` (${ans.question_lean})` : ''}${id ? ` -> ${id}` : ''}${related.length ? ` (${related.map((r) => `${r.relation} ${r.argument_id}`).join(', ')})` : ''}`);
   } catch (err) {
     usage.failed++;
     Object.assign(record, { error: err.message });
-    console.error(`  ${hms(m.timestamp_utc)} FAILED (${err.message})`);
+    judged.set(m.id, 'not judged');
+    console.error(`  ${hms(m.timestamp_utc)} statement: FAILED (${err.message})`);
   }
   audit.messages.push(record);
+}
+
+// What was said at the mic since the previous panelist spoke (rule 11): each invited audience member's statement
+// voiced at the mic, with how it was judged, and the chair's words. The uninvited floor is ignored: what the chair
+// repeats from it is in the chair's words (Dov, 12 Dec).
+function saidSince(turn) {
+  const start = t(turn.timestamp_utc);
+  const before = atMics.filter((a) => a.role === 'panelist' && t(a.timestamp_utc) < start && a.id !== turn.id && ownWords(a).length);
+  const from = before.length ? t(before[before.length - 1].timestamp_utc) : -Infinity;
+  const between = atMics.filter((a) => a.role !== 'panelist' && t(a.timestamp_utc) > from && t(a.timestamp_utc) < start);
+  const lines = [];
+  for (const a of between) {
+    if (a.role === 'audience') {
+      const statement = a.linked_id && byId.get(a.linked_id);
+      if (!statement) continue; // not invited by the mic manager: ignored
+      const voiced = items.find((r) => r.kind === 'voiced' && r.at_mic_id === a.id);
+      const how = judged.get(statement.id) || 'not classified';
+      lines.push(`${hms(a.timestamp_utc)} an audience member at the mic: "${scrub(voiced?.text || statement.text)}" (${how})`);
+    } else if (a.role === 'chair') {
+      const said = items.filter((r) => r.kind === 'utterance' && r.at_mic_id === a.id && r.role === 'chair').map((r) => scrubAll(r.text)).join(' ');
+      if (said) lines.push(`${hms(a.timestamp_utc)} the chair: "${said}"`);
+    }
+  }
+  return lines.length ? lines.join('\n') : 'nothing since the previous panelist spoke';
+}
+
+async function judgeAnswer(turn) {
+  const start = t(turn.timestamp_utc);
+  const own = ownWords(turn);
+  const established = args.filter((a) => t(a.made_at) <= start);
+  const tags = [...new Set(own.flatMap((u) => splitIds(u.issue_tags)))];
+  const matches = established.map((a) => ({ a, hits: issuesMatch(tags, a.issues) })).filter((x) => x.hits.length);
+  const issueText = matches.length ? matches.map((x) => `${x.a.id} (${x.hits.join(', ')})`).join(', ') : 'no argument above shares its issues';
+  const floor = saidSince(turn);
+  const end = turn.ended_at || own[own.length - 1].timestamp_utc;
+  const user = fill(prompt('place-answer'), {
+    answer: own.map((u) => scrub(u.text)).join(' '),
+    'on the floor': floor,
+    start: hms(turn.timestamp_utc),
+    end: hms(end),
+    established: established.length ? established.map((a) => establishedLine(a, turn.speaker_id)).join('\n') : '(none yet)',
+    'issue matches': issueText,
+  });
+  const record = { at_mic_id: turn.id, started_at: turn.timestamp_utc, ended_at: end, words: own.reduce((n, u) => n + u.text.split(/\s+/).length, 0), on_the_floor: floor, signals: { issues: issueText } };
+  try {
+    const ans = await ask(user, answerSchema(established.map((a) => a.id)));
+    const related = ans.related.filter((r) => established.some((a) => a.id === r.argument_id));
+    // The app's rule: builds_on with no related argument left becomes unrelated_claim.
+    const decision = ans.decision === 'builds_on' && !related.length ? 'unrelated_claim' : ans.decision;
+    let id = null;
+    if (ans.has_claim && decision === 'builds_on') {
+      id = newId();
+      args.push({
+        id, name: ans.new_argument.name, claim: ans.new_argument.claim, reasons: [], issues: ans.new_argument.issues.length ? ans.new_argument.issues : tags.filter((x) => issues.has(x)),
+        aspect: ans.new_argument.aspect, origin: 'panel answer', made_at: turn.timestamp_utc, beyond: ans.new_argument.beyond || '',
+        source: { at_mic_id: turn.id, seat: turn.speaker_id }, builds_on: related.map((r) => ({ argument_id: r.argument_id, relation: r.relation })),
+      });
+    }
+    // statement_type (rule 12): argument for builds_on; other for the rest.
+    Object.assign(record, { decision, statement_type: id ? 'argument' : 'other', new_argument: id, related, answer: ans });
+    console.log(`  ${hms(turn.timestamp_utc)} answer: ${decision}${id ? ` -> ${id}` : ''}${related.length ? ` (${related.map((r) => `${r.relation} ${r.argument_id}`).join(', ')})` : ''}`);
+  } catch (err) {
+    usage.failed++;
+    Object.assign(record, { error: err.message });
+    console.error(`  ${hms(turn.timestamp_utc)} answer: FAILED (${err.message})`);
+  }
+  audit.answers.push(record);
 }
 
 // ---- Output -------------------------------------------------------------------------------------------------
 fs.mkdirSync(outDir, { recursive: true });
 const base = `${path.basename(csvFile, '.csv')}-${debateId}`;
 const withLabels = (a) => ({ ...a, issues: a.issues.map((id) => ({ id, label: label(id) })), source: Object.fromEntries(Object.entries(a.source).filter(([k]) => k !== 'seat')) });
-const links = audit.messages.flatMap((r) => (r.related || []).map((x) => ({ message_id: r.message_id, sent_at: r.sent_at, argument_id: x.argument_id, relation: x.relation, signals: x.signals, confidence: x.confidence, new_argument: r.new_argument })));
+const links = [
+  ...audit.messages.flatMap((r) => (r.related || []).map((x) => ({ message_id: r.message_id, sent_at: r.sent_at, argument_id: x.argument_id, relation: x.relation, signals: x.signals, confidence: x.confidence, new_argument: r.new_argument }))),
+  ...audit.answers.flatMap((r) => (r.related || []).map((x) => ({ at_mic_id: r.at_mic_id, started_at: r.started_at, argument_id: x.argument_id, relation: x.relation, signals: x.signals, confidence: x.confidence, new_argument: r.new_argument }))),
+];
 const result = {
   job: 'find-arguments', made_at: new Date().toISOString(), source: path.basename(csvFile), debate: { id: debateId, title: debate.title, aspects: debate.aspects },
   settings: SETTINGS, usage, arguments: args.map(withLabels), links,
@@ -382,6 +511,7 @@ const result = {
   audit,
 };
 fs.writeFileSync(path.join(outDir, `${base}-arguments.json`), JSON.stringify(result, null, 2));
+if (dryRun) fs.writeFileSync(path.join(outDir, `${base}-prompts.txt`), dryPrompts.join('\n\n==========\n\n'));
 
 // The readable report: what Claude decided and why, statement by statement and message by message.
 const L = [];
@@ -407,6 +537,17 @@ for (const r of audit.messages) {
   L.push(`- **Claim read:** ${r.answer.claim_reading}`);
   L.push(`- **Decision:** ${r.decision}${r.decision === 'question' ? ` (lean: ${r.question_lean})` : ''} · statement_type ${r.statement_type}${r.new_argument ? ` → new argument ${r.new_argument}: "${r.answer.new_argument.name}": ${r.answer.new_argument.claim}` : ''}`);
   if (r.answer.new_argument.beyond) L.push(`- **Beyond the established argument:** ${r.answer.new_argument.beyond}`);
+  if (r.related.length) L.push(`- **Related:** ${r.related.map((x) => `${x.relation} ${x.argument_id} (signals: ${x.signals.join(', ')}; confidence ${x.confidence})`).join('; ')}`);
+  L.push(`- **Why:** ${r.answer.why}`, '');
+}
+L.push('## 3. The panelists\' answers in the Q&A', '');
+for (const r of audit.answers) {
+  L.push(`### Answer from ${hms(r.started_at)} to ${hms(r.ended_at)} (${r.words} words)`, '');
+  L.push('Said at the mic since the previous panelist spoke:', '', ...r.on_the_floor.split('\n').map((x) => `> ${x}`), '');
+  if (r.error) { L.push(`- Failed: ${r.error}`, ''); continue; }
+  L.push(`- **Claim read:** ${r.answer.claim_reading}`);
+  L.push(`- **Decision:** ${r.decision} · statement_type ${r.statement_type}${r.new_argument ? ` → new argument ${r.new_argument}: "${r.answer.new_argument.name}": ${r.answer.new_argument.claim}` : ''}`);
+  if (r.answer.new_argument.beyond) L.push(`- **Beyond:** ${r.answer.new_argument.beyond}`);
   if (r.related.length) L.push(`- **Related:** ${r.related.map((x) => `${x.relation} ${x.argument_id} (signals: ${x.signals.join(', ')}; confidence ${x.confidence})`).join('; ')}`);
   L.push(`- **Why:** ${r.answer.why}`, '');
 }

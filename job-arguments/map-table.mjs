@@ -98,16 +98,18 @@ function phaseOf(panelPhase) {
   throw new Error(`Phase "${panelPhase}" is not part of a debate`);
 }
 
-// When a row becomes known (for the snapshots): a panelist statement's arguments when it ends; an audience statement
-// when it is sent, but one sent during a panelist statement waits until that ends (it is judged against it).
+// When a row becomes known (for the snapshots, rule 17a): a panelist statement's arguments when it ends; an answer when
+// it ends; an audience statement when it is sent, but one sent during a panelist statement or an answer waits until
+// that ends.
 const statementTurns = result.arguments.filter((a) => a.origin === 'panel statement').map((a) => byId.get(a.source.at_mic_id));
 const endOfTurn = (turn) => {
   if (turn.ended_at) return turn.ended_at;
   const words = rows.filter((r) => r.kind === 'utterance' && r.at_mic_id === turn.id);
   return words[words.length - 1].timestamp_utc;
 };
+const answerTurns = (result.audit.answers || []).filter((r) => !r.error).map((r) => byId.get(r.at_mic_id));
 function knownAtOfMessage(sent) {
-  const during = statementTurns.find((turn) => t(turn.timestamp_utc) <= t(sent) && t(sent) < t(endOfTurn(turn)));
+  const during = [...statementTurns, ...answerTurns].find((turn) => t(turn.timestamp_utc) <= t(sent) && t(sent) < t(endOfTurn(turn)));
   return during ? endOfTurn(during) : sent;
 }
 
@@ -125,6 +127,9 @@ for (const a of result.arguments) {
   if (a.origin === 'panel statement') {
     const turn = byId.get(a.source.at_mic_id);
     Object.assign(row, { phase: 'statements', air_time: '', source_rows: turn.id, known_at: endOfTurn(turn), order: 0 });
+  } else if (a.origin === 'panel answer') {
+    const turn = byId.get(a.source.at_mic_id);
+    Object.assign(row, { phase: 'Q&A', air_time: '', source_rows: turn.id, known_at: endOfTurn(turn), order: 0 });
   } else {
     const m = byId.get(a.source.message_id);
     Object.assign(row, { phase: phaseOf(m.panel_phase), air_time: m.mic_level, source_rows: m.id, known_at: knownAtOfMessage(m.timestamp_utc), order: 1 });
@@ -143,6 +148,17 @@ for (const r of result.audit.messages.filter((x) => !x.new_argument && !x.error)
     name: '', claim: question ? r.answer.claim_reading : r.text, main_issue: '', family: '', issues: '', instit_action: '', aspect: '',
     links: links(r.related), beyond: '', lean: question ? r.question_lean || '' : '', air_time: m.mic_level, source_rows: m.id,
     known_at: knownAtOfMessage(m.timestamp_utc), order: 1,
+  });
+}
+
+// Answers that make no new argument: other, so the reactions to them have a row (rule 10). Their claim is the answer's
+// main claim in one sentence, as Claude read it (an answer runs to a hundred words or more).
+for (const r of (result.audit.answers || []).filter((x) => !x.new_argument && !x.error)) {
+  const turn = byId.get(r.at_mic_id);
+  entries.push({
+    statement_type: 'other', debate: debateId, time: turn.timestamp_utc, phase: 'Q&A', origin: 'panelist',
+    name: '', claim: r.answer.claim_reading, main_issue: '', family: '', issues: '', instit_action: '', aspect: '',
+    links: links(r.related), beyond: '', lean: '', air_time: '', source_rows: turn.id, known_at: endOfTurn(turn), order: 0,
   });
 }
 
