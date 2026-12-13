@@ -1,5 +1,5 @@
 // Draws a laid-out map as SVG markup.
-import { FONT } from './layout.js';
+import { FONT, METRICS_FONT } from './layout.js';
 import { textOn, shade } from './colors.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -60,6 +60,24 @@ function argMarkup(n, color, cls, tipId, fill) {
   return `<g class="node arg ${panel ? 'panel' : 'audience'} ${cls}" data-key="${esc(n.key)}" data-branch="${esc(n.branch)}" data-tip="${esc(tipId)}" tabindex="0">${shape}${badge}${text}${extras}</g>`;
 }
 
+// Issue metrics chip: arguments connected, audience messages, reactions (likes + dislikes).
+const metricIcon = {
+  args: (x, m) => `<rect x="${x}" y="${m - 3.5}" width="10" height="7" rx="1.5" fill="none" stroke="#4B5563" stroke-width="1.2"/>`,
+  msgs: (x, m) => `<path d="M${x},${m - 4} h10 v6.5 h-5.5 l-2.5,2.5 v-2.5 h-2 z" fill="none" stroke="#4B5563" stroke-width="1.2" stroke-linejoin="round"/>`,
+  reacts: (x, m) => `<text x="${x}" y="${m + 3.2}" font-size="8.5">👍👎</text>`,
+};
+function metricsMarkup(n) {
+  const { x, y, w, h } = n.mbox, mid = y + h / 2;
+  let cx = x + 7, out = `<rect class="chip" x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}"/>`;
+  for (const p of n.metricParts) {
+    out += metricIcon[p.icon](cx, mid);
+    cx += p.iw + 3;
+    out += `<text x="${cx}" y="${mid + 3.7}" font-size="${METRICS_FONT}" font-weight="600" fill="#374151">${p.value}</text>`;
+    cx += p.tw + 9;
+  }
+  return `<g class="metrics">${out}</g>`;
+}
+
 function issueMarkup(n, cls, tipId) {
   const { x, y, w, h } = n;
   const r = h / 2;
@@ -82,6 +100,7 @@ function issueMarkup(n, cls, tipId) {
   return `<g class="node issue ${n.level === 0 ? 'root' : 'sub'} ${cls}" data-key="${esc(n.key)}" data-branch="${esc(n.branch)}" data-tip="${esc(tipId)}" data-issue="${esc(is.code)}" tabindex="0">
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>
     <text x="${x + w / 2}" y="${y + h / 2 + (n.level === 0 ? 5.2 : 4.5)}" text-anchor="middle" font-size="${n.font.size}" font-weight="${n.font.weight}" fill="${txt}">${esc(n.label)}</text>
+    ${n.mbox ? metricsMarkup(n) : ''}
   </g>`;
 }
 
@@ -110,7 +129,7 @@ export function renderMap(map, { issues, newIds, latestId, currentIssue, focus, 
     if (n.kind === 'issue') {
       if (n.code && n.code === currentIssue) cls += ' current';
       if (n.proposal) tips.set(tipId, { kind: 'proposal', p: n.proposal });
-      else if (n.issue) tips.set(tipId, { kind: 'issue', issue: n.issue });
+      else if (n.issue) tips.set(tipId, { kind: 'issue', issue: n.issue, metrics: n.metrics });
       return issueMarkup(n, cls, tipId);
     }
     if (newIds.has(n.id)) cls += ' enter';

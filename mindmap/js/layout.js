@@ -50,6 +50,21 @@ function sizeIssue(node, opts = {}) {
   node.h = opts.rim ? (root ? 26 : 22) : root ? 34 : 28;
 }
 
+// Issue metrics chip: [arguments] n  [messages] n  👍👎 n
+export const METRICS_H = 18, METRICS_FONT = 10.5;
+const METRIC_ICON = { args: 10, msgs: 10, reacts: 19 };
+export const metricItems = m => [
+  { icon: 'args', value: m.args },
+  { icon: 'msgs', value: m.msgs },
+  { icon: 'reacts', value: m.likes + m.dislikes },
+];
+function sizeMetrics(node, m) {
+  node.metrics = m;
+  node.metricParts = metricItems(m).map(p => ({ ...p, iw: METRIC_ICON[p.icon], tw: Math.ceil(measure(String(p.value), METRICS_FONT, 600)) }));
+  node.mw = 14 + node.metricParts.reduce((t, p) => t + p.iw + 3 + p.tw, 0) + 9 * (node.metricParts.length - 1);
+}
+const NO_METRICS = { args: 0, panel: 0, audience: 0, main: 0, likes: 0, dislikes: 0, msgs: 0 };
+
 export const CLAIM_FONT = 11.5, CLAIM_LINE_H = 15;
 function sizeArg(node, opts) {
   const panel = node.source === 'panel';
@@ -83,7 +98,7 @@ function argNode(a, reactions) {
     secondary: a.secondary, saidAloud: a.aloudNow ?? a.saidAloud, reactions: reactions?.(a) || null, children: [],
   };
 }
-export function layoutMap({ visible, issues, proposals, settings, reactions, currentIssue, force, aspect = 1.6 }) {
+export function layoutMap({ visible, issues, proposals, settings, reactions, metrics, currentIssue, force, aspect = 1.6 }) {
   let args = settings.show_audience ? visible : visible.filter(a => a.source === 'panel');
   const byId = new Map(args.map(a => [a.id, a]));
 
@@ -154,10 +169,13 @@ export function layoutMap({ visible, issues, proposals, settings, reactions, cur
     let y = 0, w = 0;
     const place = (n, depth) => {
       n.depth = depth;
-      if (n.kind === 'issue') { n.level = Math.min(depth, 1); sizeIssue(n, opts); } else sizeArg(n, opts);
+      if (n.kind === 'issue') {
+        n.level = Math.min(depth, 1); sizeIssue(n, opts);
+        if (metrics && n.issue && !n.proposal) sizeMetrics(n, metrics.get(n.code) || NO_METRICS);
+      } else sizeArg(n, opts);
       n.lx = depth * STEP; n.ly = y;
       y += n.h + SIB_GAP;
-      w = Math.max(w, n.lx + n.w);
+      w = Math.max(w, n.lx + n.w + (n.mw ? n.mw + 8 : 0)); // under issues: the metrics sit right of the issue
       n.children.forEach(c => place(c, depth + 1));
     };
     place(b, 0);
@@ -274,6 +292,21 @@ export function layoutMap({ visible, issues, proposals, settings, reactions, cur
       const b = branchBox.get(n.branch);
       b.x1 = Math.min(b.x1, n.x); b.y1 = Math.min(b.y1, n.y); b.x2 = Math.max(b.x2, n.x + n.w); b.y2 = Math.max(b.y2, n.y + n.h);
     }
+  }
+
+  // Issue metrics: right of the issue (under issues), below it (free), outside the rim (issues around, placed by rimLayout).
+  for (const n of nodes) {
+    if (!n.metrics) continue;
+    if (settings.layout === 'rim' && n.mbox) { extendBox(n); continue; } // placed with the rim
+    const cx = n.x + n.w / 2, cy = n.y + n.h / 2, mw = n.mw, mh = METRICS_H;
+    let x = cx - mw / 2, y = n.y + n.h + 5;
+    if (settings.layout !== 'force') { x = n.x + n.w + 8; y = cy - mh / 2; }
+    n.mbox = { x, y, w: mw, h: mh };
+    extendBox(n);
+  }
+  function extendBox(n) {
+    const b = branchBox.get(n.branch), m = n.mbox;
+    if (b) { b.x1 = Math.min(b.x1, m.x); b.y1 = Math.min(b.y1, m.y); b.x2 = Math.max(b.x2, m.x + m.w); b.y2 = Math.max(b.y2, m.y + m.h); }
   }
 
   const bbox = { x1: Infinity, y1: Infinity, x2: -Infinity, y2: -Infinity };

@@ -9,6 +9,10 @@ import { LISTED_COLOR } from './layout.js';
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const jitter = (key, k) => (((hash(key + k) % 1000) / 1000) - 0.5) * 80;
 
+// An issue with its metrics chip below takes that room too (kept symmetric, so lines meet the issue's centre).
+const boxW = n => Math.max(n.w, n.mw || 0);
+const boxH = n => n.h + (n.mw ? 2 * 23 : 0);
+
 export function forceLayout({ nodes, issues, issueBox, settings, prev, pins }) {
   const byKey = new Map(nodes.map(n => [n.key, n]));
   const issueNode = code => issueBox.get(code) || null;
@@ -80,7 +84,7 @@ export function forceLayout({ nodes, issues, issueBox, settings, prev, pins }) {
       for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
         const a = nodes[i], b = nodes[j];
         const dx = P[j].x - P[i].x, dy = P[j].y - P[i].y;
-        const sx = (a.w + b.w) / 2 + 22, sy = (a.h + b.h) / 2 + 16;
+        const sx = (boxW(a) + boxW(b)) / 2 + 22, sy = (boxH(a) + boxH(b)) / 2 + 16;
         const ox = sx - Math.abs(dx), oy = sy - Math.abs(dy);
         if (ox <= 0 || oy <= 0) continue;
         const wi = fixed[i] ? 0 : fixed[j] ? 1 : 0.5, wj = 1 - wi;
@@ -139,7 +143,8 @@ export function rimLayout({ nodes, issues, issueBox, settings, prev, pins, aspec
   // Inner ellipse big enough for the arguments; rim big enough for the labels.
   const area = args.reduce((s, n) => s + (n.w + 34) * (n.h + 28), 0);
   let a = Math.max(360, Math.sqrt((1.35 * area * rho) / Math.PI));
-  const extent = (n, t) => Math.abs(Math.sin(t)) * n.w + Math.abs(Math.cos(t)) * n.h; // size along the rim
+  // size along the rim (with the metrics chip outside the label: as wide as the wider of the two at the top and bottom)
+  const extent = (n, t) => Math.abs(Math.sin(t)) * Math.max(n.w, n.mw || 0) + Math.abs(Math.cos(t)) * n.h;
   const GAP = 16, FAMILY_GAP = 46;
   let placed;
   for (let tries = 0; tries < 12; tries++) {
@@ -191,7 +196,18 @@ export function rimLayout({ nodes, issues, issueBox, settings, prev, pins, aspec
     break;
   }
   const A = placed.A, B = placed.B;
-  for (const p of placed) { p.n.x = p.x - p.n.w / 2; p.n.y = p.y - p.n.h / 2; }
+  for (const p of placed) {
+    p.n.x = p.x - p.n.w / 2; p.n.y = p.y - p.n.h / 2;
+    // which side of the label is outside the rim (for the metrics chip)
+    const n = p.n, side = Math.abs(p.y) / B >= 0.45 ? (p.y < 0 ? 'above' : 'below') : p.x < 0 ? 'left' : 'right';
+    if (n.mw) {
+      const mh = 18, cy = n.y + n.h / 2;
+      n.mbox = side === 'above' ? { x: p.x - n.mw / 2, y: n.y - 6 - mh }
+        : side === 'below' ? { x: p.x - n.mw / 2, y: n.y + n.h + 6 }
+        : side === 'left' ? { x: n.x - 8 - n.mw, y: cy - mh / 2 } : { x: n.x + n.w + 8, y: cy - mh / 2 };
+      Object.assign(n.mbox, { w: n.mw, h: mh });
+    }
+  }
 
   // Family arcs, behind everything.
   const backdrop = [];
@@ -232,7 +248,8 @@ export function rimLayout({ nodes, issues, issueBox, settings, prev, pins, aspec
   const warm = args.every(n => prev.has(n.key) || pins.has(n.key));
   const ITER = warm ? 140 : 380;
   const V = args.map(() => ({ x: 0, y: 0 }));
-  const labels = placed.map(p => p.n);
+  // obstacles for the arguments: the issue labels and their metrics chips
+  const labels = [...placed.map(p => p.n), ...placed.filter(p => p.n.mbox).map(p => p.n.mbox)];
   for (let it = 0; it < ITER; it++) {
     const alpha = 1 - it / ITER;
     const F = args.map((n, i) => ({ x: (T[i].x - pts[i].x) * 0.035, y: (T[i].y - pts[i].y) * 0.035 }));

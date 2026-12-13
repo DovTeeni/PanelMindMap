@@ -128,6 +128,7 @@ export function buildArguments(mapRows, debateId, exportRows, reactionRows) {
       issueRank: [main, ...issues.filter(x => x !== main)],
       links: splitList(r.links).map(l => { const [id, relation] = l.split(':'); return { id, relation }; }),
       beyond: r.beyond,
+      aspect: String(r.aspect || '').trim().toUpperCase(), // A, B, BOTH or NEITHER
       reactionKeys,
       order: args.length,
     });
@@ -149,6 +150,63 @@ export function reactionsAt(arg, reactions, now) {
     }
   }
   return any ? { likes, dislikes } : null;
+}
+
+// ---------- Map analytics ----------
+// Audience messages sent through the app (from the export), with the issues each is about:
+// its issue tags, plus the issue the Panel Backchannel gave it (argument_issue, e.g. Instit-Action).
+export function buildMessages(exportRows, debateId, issues) {
+  const byLabel = new Map([...issues.values()].map(i => [i.label, i.code]));
+  const out = [];
+  for (const r of exportRows || []) {
+    if (r.kind !== 'audience' || r.debate !== debateId) continue;
+    if (['filtered', 'rejected'].includes(r.moderation_status)) continue;
+    const codes = new Set(splitList(r.issue_tags).filter(c => issues.has(c)));
+    if (byLabel.has(r.argument_issue)) codes.add(byLabel.get(r.argument_issue));
+    const t = toEpoch(r.timestamp_utc);
+    if (codes.size && !Number.isNaN(t)) out.push({ t, codes });
+  }
+  return out;
+}
+
+// Per issue, at time `now`: the arguments connected to it (main issue or one of its issues),
+// the likes and dislikes on those arguments, and the audience messages about it.
+export function issueMetrics(visibleArgs, messages, reactions, now) {
+  const m = new Map();
+  const get = c => {
+    if (!m.has(c)) m.set(c, { args: 0, panel: 0, audience: 0, main: 0, likes: 0, dislikes: 0, msgs: 0 });
+    return m.get(c);
+  };
+  for (const a of visibleArgs) {
+    const r = reactionsAt(a, reactions, now);
+    for (const c of new Set(a.issueRank)) {
+      const x = get(c);
+      x.args++;
+      x[a.source === 'panel' ? 'panel' : 'audience']++;
+      if (c === a.issue) x.main++;
+      if (r) { x.likes += r.likes; x.dislikes += r.dislikes; }
+    }
+  }
+  for (const msg of messages || []) if (msg.t <= now) for (const c of msg.codes) get(c).msgs++;
+  return m;
+}
+
+// Which of the debate's two aspects the room favours, at time `now`. Only the arguments about
+// one aspect count (aspect A or B, not both or neither): a 👍 on an argument counts for its
+// aspect, a 👎 counts for the other one.
+export function aspectLean(visibleArgs, reactions, now) {
+  const side = () => ({ args: 0, likes: 0, dislikes: 0, score: 0 });
+  const s = { A: side(), B: side() };
+  for (const a of visibleArgs) {
+    if (a.aspect !== 'A' && a.aspect !== 'B') continue;
+    const own = s[a.aspect], other = s[a.aspect === 'A' ? 'B' : 'A'];
+    own.args++;
+    const r = reactionsAt(a, reactions, now);
+    if (!r) continue;
+    own.likes += r.likes; own.dislikes += r.dislikes;
+    own.score += r.likes; other.score += r.dislikes;
+  }
+  return s;
 }
 
 // ---------- Proposals (new issues suggested by the audience) ----------

@@ -39,7 +39,11 @@ Then open **http://localhost:8765/mindmap/** and choose:
   - **Issues around, arguments in the centre:** the issues are the frame. Their labels, made smaller, sit fixed on an ellipse in the usual order, with a faint arc in each family's colour. The arguments, made bigger, fill the middle. Each is pulled toward the average place of its issues (the main issue counts most), so an argument about two issues settles between them. Builds-on links pull arguments together.
 
   In the two free layouts the manager can drag an argument to place it (double-click it to let it go). **Reset the layout** starts over. Dragged positions stay in the manager's browser; audience screens run the same layout without them.
-- **Show**: **high detail**, the claim in each bubble under its name; lines to the other issues (dashed); the audience arguments; likes/dislikes; and the issues the audience proposed.
+- **Show**: **high detail**, the claim in each bubble under its name; lines to the other issues (dashed); the audience arguments; and the issues the audience proposed.
+- **Map analytics**: one switch turns the whole group on or off; it shows grey when only some are on. Defaults: likes/dislikes on, issue metrics on, debate winner off.
+  - **Likes / dislikes** under each argument.
+  - **Debate winner**: a bar at the top of the map, the debate's first aspect on the left and the second on the right, the side in favour in green. Only the arguments about one aspect count (`aspect` is `A` or `B`, not `both` or `neither`): a 👍 on an argument counts for its aspect, a 👎 for the other one.
+  - **Issue metrics**: a small chip by each issue with the arguments connected to it (main issue or one of its issues), the audience messages about it (from the export: its issue tags, or the Panel Backchannel's `argument_issue`; filtered messages left out), and the likes + dislikes on its arguments. Each issue counts only itself, not its sub-issues. The chip sits right of the issue in *Under issues*, under it in *Free*, and outside the rim in *Issues around*, where the arguments keep clear of it. The issue's tooltip gives the details.
 - **Replay**: plays the debate back at 1–30× speed, because the sample data is past. Audience screens follow the replay too.
 
 **Audience view.** The map the manager chose, static or dynamic, with a status chip. There are no controls.

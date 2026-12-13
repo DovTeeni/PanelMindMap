@@ -48,10 +48,12 @@
     "focus": false,
     "focus_issue": "auto",
     "layout": "tree",
-    "show_reactions": false,
+    "show_reactions": true,
     "show_claim": false,
     "show_secondary": true,
     "show_audience": true,
-    "show_proposals": false
+    "show_proposals": false,
+    "show_metrics": true,
+    "show_winner": false
   }
 }
