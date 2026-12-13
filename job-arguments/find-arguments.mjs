@@ -1,15 +1,22 @@
 // PanelMindMap · Job "Find the arguments of one debate" (see SPEC.md).
-// Reads one Export CSV of the Panel Backchannel, finds the panel's arguments in the four statements and
-// places each Strong audience statement against them, with Claude. Writes out/<name>-arguments.json and
-// out/<name>-report.md. Never sends or writes a person's name.
+// Reads one Export CSV of the Panel Backchannel and replays the debate as if live (rule 6a): on a clock, it judges
+// each statement with Claude at the moment it becomes known (a panelist statement when it ends, a Strong audience
+// statement when it is sent, an answer when it ends), and adds its rows to the two files for the map at once
+// (CleanedMessages-debateN.csv, and Reactions-debateN.csv with the export's reactions). At the end it writes
+// <name>-arguments.json and <name>-report.md. Never sends or writes a person's name.
 //
-// Usage: node find-arguments.mjs <export.csv> [--debate debate_2] [--out out] [--statements-only]
+// Usage: node find-arguments.mjs <export.csv> [--debate debate_2] [--out out] [--speed 1] [--reactions <file>]
+//          [--from <…-arguments.json>] [--statements-only] [--dry-run]
+//   --speed: 1 real time (the default), 4 four times faster, 0 no waiting (for checking runs).
+//   --reactions: the export's reactions file; by default <export>-reactions.csv beside it, if there is one.
+//   --from: replay a saved run's decisions without Claude (rule 6b): only the two files for the map are written.
 // Credentials: `ant auth login`, or set ANTHROPIC_API_KEY.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
+import { parseCsv, writeTable, tableOf, reactionColumns } from './table.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,6 +26,7 @@ const SETTINGS = {
   effort: 'high',
   splitConfidence: 0.8, // a statement splits without explicit markers only above this
   audienceLevels: ['strong'], // which air time levels are candidates
+  speed: 1, // the replay's clock: 1 real time, 4 four times faster, 0 no waiting
 };
 
 // ---- Arguments ----------------------------------------------------------------------------------------
@@ -33,28 +41,12 @@ if (!csvFile) {
   process.exit(1);
 }
 const outDir = path.resolve(opt('out') || path.join(here, 'out'));
+if (opt('speed') !== null) SETTINGS.speed = Number(opt('speed'));
+if (!(SETTINGS.speed >= 0)) throw new Error('--speed must be 0 or more');
+const fromFile = opt('from');
+const saved = fromFile ? JSON.parse(fs.readFileSync(fromFile, 'utf8')) : null;
 
 // ---- Reading the CSV ------------------------------------------------------------------------------------
-function parseCsv(text) {
-  text = text.replace(/^﻿/, '');
-  const rows = [];
-  let row = [], cell = '', q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) {
-      if (c === '"') {
-        if (text[i + 1] === '"') { cell += '"'; i++; } else q = false;
-      } else cell += c;
-    } else if (c === '"') q = true;
-    else if (c === ',') { row.push(cell); cell = ''; }
-    else if (c === '\r') { /* CRLF */ }
-    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
-    else cell += c;
-  }
-  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
-  const [head, ...body] = rows;
-  return body.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
-}
 const all = parseCsv(fs.readFileSync(csvFile, 'utf8'));
 const t = (s) => (s ? Date.parse(s) : NaN);
 const hms = (s) => (s ? s.slice(11, 19) : '');
@@ -255,7 +247,8 @@ const isStatements = (phase) => phase.endsWith('_statements');
 const words = items.filter((r) => r.kind === 'utterance' && r.role === 'panelist');
 const atMics = items.filter((r) => r.kind === 'at_mic');
 const endOf = (a) => t(a.ended_at) || Infinity;
-const summaryOf = (a) => items.filter((r) => r.kind === 'summary' && r.at_mic_id === a.id && r.speaker_id === a.speaker_id).map((r) => scrub(r.text)).join(' ');
+// A turn's summaries written by `now`: a replay uses only the past (rule 6a).
+const summaryOf = (a, now = Infinity) => items.filter((r) => r.kind === 'summary' && r.at_mic_id === a.id && r.speaker_id === a.speaker_id && t(r.timestamp_utc) <= now).map((r) => scrub(r.text)).join(' ');
 
 // One statement per panelist: all their words in the statements phase, in order. A time at the mic with no
 // words (the panelist still holding the mic when the debate began, trap 4) gives none.
@@ -272,8 +265,13 @@ const audit = { statements: [], messages: [], answers: [] };
 let nextId = 1;
 const newId = () => `A${nextId++}`;
 
-console.log(`${debate.title}: ${statements.length} statements, ${csvFile}`);
-for (const [k, s] of statements.entries()) {
+// One AI call per statement (rules 3-5); the app decides the split. Called by the replay when the statement ends.
+async function judgeSplit(s, k) {
+  if (saved) {
+    const rec = saved.audit.statements.find((r) => r.statement === k + 1);
+    if (rec) { audit.statements.push(rec); for (const id of rec.arguments || []) args.push(saved.arguments.find((a) => a.id === id)); }
+    return rec;
+  }
   const user = fill(prompt('split-statement'), {
     statement: s.chunks.map((c) => `[${c.n}] ${c.text}`).join('\n'),
     tags: labels([...s.tags]),
@@ -311,11 +309,13 @@ for (const [k, s] of statements.entries()) {
     console.error(`  statement ${k + 1}: FAILED (${err.message})`);
   }
   audit.statements.push(record);
+  return record;
 }
 
-// ---- One timeline: the Strong audience statements and the answers, in time order (rule 6) -------------------
-// An audience statement by when it was sent, an answer by when the panelist got the mic. Each can relate only to
-// the arguments already made by then. --statements-only skips both (for testing the split rule).
+// ---- The Strong audience statements and the answers (rules 6-12) ----------------------------------------------
+// Each is judged by the replay below, when it becomes known. Each can relate only to the arguments already made by
+// the time it was sent (an audience statement) or the panelist got the mic (an answer). --statements-only skips
+// both (for testing the split rule).
 const statementsOnly = argv.includes('--statements-only');
 const candidates = statementsOnly ? [] : items.filter((r) => r.kind === 'audience' && SETTINGS.audienceLevels.includes(r.mic_level));
 // Answers (rule 10): a panelist's time at the mic in the Q&A, with at least one word of their own.
@@ -343,33 +343,30 @@ for (const n of new Set(all.filter((r) => r.role === 'audience' && r.speaker_nam
 audiencePairs.sort((a, b) => b[0].length - a[0].length);
 const scrubAll = (s) => audiencePairs.reduce((txt, [n, rep]) => txt.replace(new RegExp(`(?<![\\p{L}])${esc(n)}(?![\\p{L}])`, 'gu'), rep), scrub(s));
 
-const events = [
-  ...candidates.map((m) => ({ kind: 'statement', at: t(m.timestamp_utc), m })),
-  ...answerTurns.map((turn) => ({ kind: 'answer', at: t(turn.timestamp_utc), turn })),
-].sort((x, y) => x.at - y.at);
 const judged = new Map(); // audience statement id -> how it was judged, for the answers that follow
 
-console.log(`${candidates.length} audience statements with air time ${SETTINGS.audienceLevels.join('/')}, ${answerTurns.length} answers, on one timeline`);
-for (const ev of events) {
-  if (ev.kind === 'statement') await judgeStatement(ev.m);
-  else await judgeAnswer(ev.turn);
-}
-
-async function judgeStatement(m) {
+// now: when the replay judges it. Its signals use only what has happened by then (rule 6a).
+async function judgeStatement(m, now) {
+  if (saved) {
+    const rec = saved.audit.messages.find((r) => r.message_id === m.id);
+    if (rec) { audit.messages.push(rec); if (rec.new_argument) args.push(saved.arguments.find((a) => a.id === rec.new_argument)); }
+    return rec;
+  }
   const sent = t(m.timestamp_utc);
   const established = args.filter((a) => t(a.made_at) <= sent);
 
-  // Exchange: the sender's own time at the mic, and the panelists who then answered in that exchange.
-  const own = atMics.find((a) => a.linked_id === m.id);
-  let exchange = 'Its sender did not get the mic.';
+  // Exchange: the sender's own time at the mic, and the panelists who then answered in that exchange, as far as they
+  // have happened by now: in a replay, nothing yet, since a sender gets the mic after sending (rule 8).
+  const own = atMics.find((a) => a.linked_id === m.id && t(a.timestamp_utc) <= now);
+  let exchange = 'Its sender has not had the mic yet.';
   if (own) {
-    const answers = atMics.filter((a) => a.body_id === own.body_id && a.role === 'panelist' && t(a.timestamp_utc) >= t(own.timestamp_utc));
+    const answers = atMics.filter((a) => a.body_id === own.body_id && a.role === 'panelist' && t(a.timestamp_utc) >= t(own.timestamp_utc) && t(a.timestamp_utc) <= now);
     if (!answers.length) exchange = `Its sender got the mic at ${hms(own.timestamp_utc)}; no panelist answered in the same exchange.`;
     else {
       exchange = `Its sender got the mic at ${hms(own.timestamp_utc)}. In the same exchange, ` +
         answers.map((a) => {
           const theirs = statementArgsOf(a.speaker_id, Infinity).map((x) => x.id);
-          return `a panelist then answered: "${summaryOf(a) || '(no summary)'}" (that panelist's own statement made ${theirs.join(', ') || 'no argument'})`;
+          return `a panelist then answered: "${summaryOf(a, now) || '(no summary yet)'}" (that panelist's own statement made ${theirs.join(', ') || 'no argument'})`;
         }).join('; and ') + '.';
     }
   }
@@ -380,7 +377,7 @@ async function judgeStatement(m) {
   if (holder?.role === 'panelist' && isStatements(holder.panel_phase)) {
     const so = statementArgsOf(holder.speaker_id, sent).map((x) => x.id);
     timing = `When it was sent, a panelist was presenting the statement that had so far made ${so.join(', ') || 'no argument yet'}.`;
-  } else if (holder?.role === 'panelist') timing = `When it was sent, a panelist was answering in the Q&A: "${summaryOf(holder) || '(no summary)'}".`;
+  } else if (holder?.role === 'panelist') timing = `When it was sent, a panelist was answering in the Q&A: "${summaryOf(holder, now) || '(no summary yet)'}".`;
   else if (holder?.role === 'chair') timing = 'When it was sent, the chair had the mic.';
   else if (holder?.role === 'audience') timing = 'When it was sent, an audience member had the mic.';
 
@@ -427,6 +424,7 @@ async function judgeStatement(m) {
     console.error(`  ${hms(m.timestamp_utc)} statement: FAILED (${err.message})`);
   }
   audit.messages.push(record);
+  return record;
 }
 
 // What was said at the mic since the previous panelist spoke (rule 11): each invited audience member's statement
@@ -454,6 +452,11 @@ function saidSince(turn) {
 }
 
 async function judgeAnswer(turn) {
+  if (saved) {
+    const rec = saved.audit.answers.find((r) => r.at_mic_id === turn.id);
+    if (rec) { audit.answers.push(rec); if (rec.new_argument) args.push(saved.arguments.find((a) => a.id === rec.new_argument)); }
+    return rec;
+  }
   const start = t(turn.timestamp_utc);
   const own = ownWords(turn);
   const established = args.filter((a) => t(a.made_at) <= start);
@@ -494,10 +497,124 @@ async function judgeAnswer(turn) {
     console.error(`  ${hms(turn.timestamp_utc)} answer: FAILED (${err.message})`);
   }
   audit.answers.push(record);
+  return record;
 }
 
-// ---- Output -------------------------------------------------------------------------------------------------
+// ---- The replay (rules 6a and 6b): the debate on a clock, each statement judged when it becomes known -------------
+// A panelist statement becomes known when its last turn at the mic ends, an answer when it ends, and an audience
+// statement when it is sent or, if sent during a panelist statement or an answer, when that ends. They are judged
+// one at a time in that order; as soon as one is decided, its rows go into the map files, and the reactions given
+// during a turn at the mic go in once that turn has ended and been decided (rule 17a).
+const table = tableOf(debate, items);
+const endT = (turn) => t(table.endOfTurn(turn));
+const eventOfTurn = new Map(); // turn id -> the panel statement or answer it belongs to
+const events = [];
+for (const [k, s] of statements.entries()) {
+  const turns = [...new Set(s.chunks.map((c) => c.at_mic_id))].map((id) => byId.get(id));
+  const ev = { kind: 'statement', s, k, at: t(s.chunks[0].at), known: Math.max(...turns.map(endT)), order: 0 };
+  events.push(ev);
+  for (const turn of turns) eventOfTurn.set(turn.id, ev);
+}
+for (const turn of answerTurns) {
+  const ev = { kind: 'answer', turn, at: t(turn.timestamp_utc), known: endT(turn), order: 0 };
+  events.push(ev);
+  eventOfTurn.set(turn.id, ev);
+}
+for (const m of candidates) {
+  const sent = t(m.timestamp_utc);
+  const during = [...eventOfTurn].find(([id]) => t(byId.get(id).timestamp_utc) <= sent && sent < endT(byId.get(id)));
+  events.push({ kind: 'audience', m, at: sent, known: during ? during[1].known : sent, order: 1 });
+}
+events.sort((x, y) => x.known - y.known || x.order - y.order || x.at - y.at);
+
+// The two files for the map, in --out, there from the start.
 fs.mkdirSync(outDir, { recursive: true });
+const fileTag = debateId.replace('_', ''); // debate_2 -> debate2
+const tableFile = path.join(outDir, `CleanedMessages-${fileTag}.csv`);
+const reactionsFile = path.join(outDir, `Reactions-${fileTag}.csv`);
+const reactionsIn = opt('reactions') || [csvFile.replace(/\.csv$/i, '-reactions.csv')].find((f) => f !== csvFile && fs.existsSync(f));
+const reactions = reactionsIn ? parseCsv(fs.readFileSync(reactionsIn, 'utf8')).filter((r) => r.debate === debateId).sort((a, b) => t(a.given_at) - t(b.given_at)) : [];
+if (reactionsIn && (!reactions.length || !('at_mic_id' in reactions[0] && 'reaction' in reactions[0]))) throw new Error(`${reactionsIn}: no reactions for ${debateId}`);
+const tableRows = [];
+const reactionRows = [];
+const join = table.reactions();
+const nextOther = { question: 1, other: 1 };
+writeTable(tableFile, tableRows);
+if (reactions.length) writeTable(reactionsFile, reactionRows, reactionColumns(reactions));
+
+// The rows a decision adds: a statement's arguments; or the audience statement's or answer's argument, else its
+// question or other row. A failed call adds none (rule 21).
+function rowsOf(ev, rec) {
+  if (!rec || rec.error) return [];
+  const argOf = (id) => args.find((a) => a.id === id);
+  if (ev.kind === 'statement') return (rec.arguments || []).map((id) => table.argumentRow(argOf(id)));
+  const confidence = (x) => rec.related?.find((r) => r.argument_id === x.argument_id)?.confidence;
+  if (rec.new_argument) return [table.argumentRow(argOf(rec.new_argument), confidence)];
+  return [ev.kind === 'audience' ? table.audienceRow(rec) : table.answerRow(rec)];
+}
+
+// A reaction goes in once its turn at the mic has ended and been decided: the turn of a panel statement or an answer
+// when that is decided; any other turn (the chair, an audience member at the mic, a turn with no words) when it ends.
+const pending = [...reactions];
+function addReactions(now) {
+  let added = 0;
+  for (let i = 0; i < pending.length;) {
+    const r = pending[i];
+    const ev = eventOfTurn.get(r.at_mic_id);
+    const turn = byId.get(r.at_mic_id);
+    const ready = ev ? ev.done : (turn ? endT(turn) : t(r.given_at)) <= now;
+    if (ready && t(r.given_at) <= now) {
+      reactionRows.push({ ...r, id: join.idOf(r), reacted_to: join.reactedTo(r.at_mic_id) });
+      pending.splice(i, 1);
+      added++;
+    } else i++;
+  }
+  if (added) writeTable(reactionsFile, reactionRows, reactionColumns(reactions));
+}
+
+// The clock: debate time, from the debate's first row. At speed 0 it moves from one step to the next without waiting.
+const clock0 = t(items[0].timestamp_utc);
+const wall0 = Date.now();
+const clockNow = (floor) => (SETTINGS.speed > 0 ? Math.max(floor, clock0 + (Date.now() - wall0) * SETTINGS.speed) : floor);
+async function waitUntil(at) {
+  if (SETTINGS.speed <= 0) return;
+  const ms = (at - clock0) / SETTINGS.speed - (Date.now() - wall0);
+  if (ms > 0) await new Promise((resolve) => setTimeout(resolve, ms));
+}
+const releases = [...new Set(reactions.filter((r) => !eventOfTurn.has(r.at_mic_id)).map((r) => {
+  const turn = byId.get(r.at_mic_id);
+  return Math.max(t(r.given_at), turn ? endT(turn) : 0);
+}))];
+const steps = [...events.map((ev) => ({ at: ev.known, ev })), ...releases.map((at) => ({ at }))].sort((x, y) => x.at - y.at || (x.ev ? 0 : 1) - (y.ev ? 0 : 1));
+
+const replayLog = [];
+console.log(`${debate.title}: ${statements.length} panel statements, ${candidates.length} audience statements with air time ${SETTINGS.audienceLevels.join('/')}, ${answerTurns.length} answers; ${reactions.length} reactions`);
+console.log(`  replay${saved ? ` of ${path.basename(fromFile)}, without Claude` : ''} at speed ${SETTINGS.speed}${SETTINGS.speed > 0 ? ` (about ${Math.round((Math.max(...steps.map((x) => x.at)) - clock0) / SETTINGS.speed / 60000)} min)` : ''}; the map files: ${outDir}`);
+for (const step of steps) {
+  await waitUntil(step.at);
+  if (step.ev) {
+    const ev = step.ev;
+    const rec = ev.kind === 'statement' ? await judgeSplit(ev.s, ev.k) : ev.kind === 'audience' ? await judgeStatement(ev.m, ev.known) : await judgeAnswer(ev.turn);
+    const decided = clockNow(ev.known);
+    ev.done = true;
+    const added = rowsOf(ev, rec);
+    for (const row of added) {
+      if (!row.id) row.id = `${row.statement_type === 'question' ? 'Q' : 'O'}${nextOther[row.statement_type]++}`;
+      tableRows.push(row);
+      join.add(row);
+    }
+    if (added.length) writeTable(tableFile, tableRows);
+    const what = ev.kind === 'statement' ? `panel statement ${ev.k + 1}` : ev.kind === 'audience' ? 'audience statement' : 'answer';
+    replayLog.push({ what, at: new Date(ev.at).toISOString(), known_at: new Date(ev.known).toISOString(), decided_at: new Date(decided).toISOString(), lag_s: Math.round((decided - ev.known) / 100) / 10, rows: added.map((r) => r.id) });
+    console.log(`  ${hms(new Date(decided).toISOString())} ${what} (from ${hms(new Date(ev.at).toISOString())}): ${added.length ? `rows ${added.map((r) => r.id).join(', ')}` : rec?.error ? 'failed, no row' : 'no row'}${SETTINGS.speed > 0 ? `, ${Math.round((decided - ev.known) / 1000)} s after it became known` : ''}`);
+  }
+  addReactions(clockNow(step.at));
+}
+addReactions(Infinity);
+console.log(`  the map files: ${tableRows.length} rows, ${reactionRows.length} reactions (${reactionRows.filter((r) => r.id).length} on a row)`);
+if (saved) process.exit(0); // rule 6b: a saved run's replay writes only the two files for the map
+
+// ---- Output -------------------------------------------------------------------------------------------------
 const base = `${path.basename(csvFile, '.csv')}-${debateId}`;
 const withLabels = (a) => ({ ...a, issues: a.issues.map((id) => ({ id, label: label(id) })), source: Object.fromEntries(Object.entries(a.source).filter(([k]) => k !== 'seat')) });
 const links = [
@@ -509,6 +626,7 @@ const result = {
   settings: SETTINGS, usage, arguments: args.map(withLabels), links,
   questions: audit.messages.filter((r) => r.decision === 'question').map((r) => ({ message_id: r.message_id, sent_at: r.sent_at, text: r.text, question: r.answer.claim_reading, asks_about: r.related.map((x) => x.argument_id), lean: r.question_lean })),
   audit,
+  replay: { speed: SETTINGS.speed, map_files: [path.basename(tableFile), ...(reactions.length ? [path.basename(reactionsFile)] : [])], events: replayLog },
 };
 fs.writeFileSync(path.join(outDir, `${base}-arguments.json`), JSON.stringify(result, null, 2));
 if (dryRun) fs.writeFileSync(path.join(outDir, `${base}-prompts.txt`), dryPrompts.join('\n\n==========\n\n'));
@@ -517,6 +635,10 @@ if (dryRun) fs.writeFileSync(path.join(outDir, `${base}-prompts.txt`), dryPrompt
 const L = [];
 L.push(`# Arguments of the debate "${debate.title}"`, '');
 L.push(`From \`${path.basename(csvFile)}\`, made ${result.made_at.slice(0, 16).replace('T', ' ')} UTC with ${SETTINGS.model} (effort ${SETTINGS.effort}). ${usage.calls} calls to Claude, ${usage.input} tokens in, ${usage.output} out${usage.failed ? `, ${usage.failed} failed` : ''}. Split threshold ${SETTINGS.splitConfidence}; audience: air time ${SETTINGS.audienceLevels.join('/')}.`, '');
+const lags = replayLog.map((e) => e.lag_s);
+L.push('## The replay', '', SETTINGS.speed > 0 ? `At speed ${SETTINGS.speed}: each row went into the map files ${Math.min(...lags)} to ${Math.max(...lags)} s after its statement became known (median ${[...lags].sort((a, b) => a - b)[Math.floor(lags.length / 2)]} s).` : 'At speed 0 (no waiting): the order is the replay\'s, the times are not.', '', '| Known at | What | From | Decided at | Rows |', '|---|---|---|---|---|');
+for (const e of replayLog) L.push(`| ${hms(e.known_at)} | ${e.what} | ${hms(e.at)} | ${hms(e.decided_at)} | ${e.rows.join(', ') || 'none'} |`);
+L.push('');
 L.push('## The arguments, in the order made', '', '| Id | Made at | Origin | Name | Claim | Issues | Aspect | Builds on |', '|---|---|---|---|---|---|---|---|');
 for (const a of [...args].sort((x, y) => t(x.made_at) - t(y.made_at))) L.push(`| ${a.id} | ${hms(a.made_at)} | ${a.origin} | ${a.name} | ${a.claim} | ${labels(a.issues)} | ${a.aspect} | ${a.builds_on.map((b) => `${b.relation} ${b.argument_id}`).join(', ') || ''} |`);
 L.push('', '## 1. The panel statements', '');
