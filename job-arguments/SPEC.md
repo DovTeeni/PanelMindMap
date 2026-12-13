@@ -1,6 +1,6 @@
 # Job: Find the arguments of one debate
 
-_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, **one step behind** (see "Not yet in the code") · Last changed: 2026-12-12_
+_Prompts: `prompts/system.md`, `prompts/split-statement.md`, `prompts/place-message.md`, `prompts/place-answer.md` · Issues: `debate-config.json` · Code: `find-arguments.mjs`, up to date (see "Not yet in the code") · Last changed: 2026-12-12_
 
 > **Changed 2026-12-12, step 6** (Dov): the job replays the debate as if live, judging each statement when it becomes known and adding its rows to the map files at once; the reactions file grows with it; a saved run can be replayed without the AI.
 >
@@ -187,7 +187,7 @@ All three share `prompts/system.md`. Its blanks: `{panel title}`, `{debate title
 
 ## Not yet in the code
 
-**Step 6 (rules 6, 6a, 6b and 17a) is not in the code yet:** `find-arguments.mjs` judges the panel statements first and then the rest, all at once, and `map-table.mjs` writes the map files afterwards. The results in `out/` are still the first version (11 Dec, evening).
+`find-arguments.mjs` handles everything specified (step 6, 13 Dec): the replay on a clock, the panel statements, the audience statements and the answers, and the two files for the map. The results in `out/` are still the first version (11 Dec, evening).
 
 ## Open questions and known gaps
 

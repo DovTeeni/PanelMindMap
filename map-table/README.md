@@ -99,6 +99,16 @@ Other (`uncategorized`) counts only when an argument has no real issue. In the e
 - **A row appears once it's decided.** A panelist's statement gives its arguments when it ends. An audience statement sent during it waits until then, because it's judged against that statement.
 - **Rows are in the order they become known** (approved by Dov). That's almost always the order of `time`. The exception is an audience statement sent in the few seconds between a panelist getting the mic and their first words: it's judged after that panelist's statement, so it comes after its argument. Debate 1 has one: `A5` (19:10:24) comes after `A4` (19:10:27).
 
+## Watching the table grow
+
+The job writes the two files as the debate goes, as it will during the panel. To watch it without a key, replay step 5's run 1 on the clock: after `npm install` in `job-arguments/`,
+
+```
+node job-arguments/find-arguments.mjs sample-data/debate-2/debate-2.csv --from job-arguments/runs/step5-run1/debate-2-debate_2-arguments.json --out <folder>
+```
+
+`<folder>` then holds `CleanedMessages-debate2.csv` and `Reactions-debate2.csv`, growing in real time (about 11 minutes for debate 2; add `--speed 4` for four times faster). Point the map at them and refresh every 20 seconds. A turn's reactions arrive when that turn ends and is decided, with their row's `id`.
+
 ## `issues.csv`
 
 | Column | What it holds |
