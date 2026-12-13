@@ -49,8 +49,10 @@ select { font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var
 .seg { display: flex; border: 1px solid var(--line); border-radius: 9px; padding: 2px; background: var(--bg); }
 .seg button { flex: 1; font: inherit; font-size: 13px; border: 0; background: transparent; padding: 6px 10px; border-radius: 7px; cursor: pointer; color: var(--muted); }
 .seg button[aria-checked="true"] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-.toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; line-height: 1.3; }
-.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; line-height: 1.3; }
+/* The real checkbox stays inside its row: placed against the page, a low one made the page taller than the
+   window, and focusing it scrolled the whole page, header and debate name out of view. */
+.toggle input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .switch { flex: none; width: 32px; height: 18px; border-radius: 999px; background: #CDD2DA; position: relative; transition: background .2s; }
 .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
 .toggle input:checked + .switch { background: var(--ink); }
