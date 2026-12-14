@@ -5,6 +5,9 @@ node_modules/
 .env
 .env.*
 
+# The real panel's exports and everything made from them: never in this public repository
+private-data/
+
 # Office lock files (created while a .docx is open in Word)
 ~$*
 

@@ -32,7 +32,7 @@ PanelMindMap builds a collective mind map of those conversations. It helps parti
 
 ## Data
 
-Only **simulated** data belongs in this repository (`is_sim = true`), never a real export.
+Only **simulated** data belongs in this repository (`is_sim = true`), never a real export. The extractor may run on the real panel's export on a laptop, in the git-ignored `private-data/` folder: nothing made from it is committed.
 
 ## Working as a team
 

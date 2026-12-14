@@ -25,3 +25,22 @@ The `out/` folder holds the results on the two simulated debates (11 Dec 2026).
 `runs/` keeps each checked run: its result, its report and its check (`runs/step3-baseline/`: the first version on debate 2, 12 Dec: 8 of 14 against the key as it was then; `runs/step4-run1` to `run3`: step 4, three runs of debate 2: 9 of 14 each, all but the 5 answers, which come in step 5; `runs/step5-run1` to `run3`: step 5, three runs with the answers: 14, 13 and 14 of 14, against the key with AN5 changed after these runs; `runs/step6-run1` to `run3`: step 6, the replay without waiting: 13, 14 and 14 of 14, each with the two files for the map as the replay wrote them; `runs/step6-realtime`: the replay in real time, 13 of 14, each row 5 to 22 s after its statement became known, median 11 s).
 
 Only simulated data belongs in this repository: never a real export.
+
+## On the real panel (16 Dec)
+
+Anat runs it on her own laptop while Dov moderates. The export and everything made from it stay in `private-data/` at the repository root, which git ignores: never commit or push them.
+
+**Before the day**
+
+1. Node 20 or later. Clone the repository, then in `job-arguments/`: `npm install`
+2. Create `.env` at the repository root with one line, `ANTHROPIC_API_KEY=` followed by the key Dov gave you. Git ignores this file: never commit or share it.
+3. Rehearse on the simulated debate 1: `node --env-file=../.env find-arguments.mjs ../sample-data/debate-1/debate-1.csv --speed 0 --out ../private-data/rehearsal`. It should end with `CleanedMessages-debate1.csv` and `Reactions-debate1.csv` in `private-data/rehearsal/`.
+
+**Once Debate 2 has started** (Debate 1's Q&A is over)
+
+4. In a browser, open these two links, with the moderator passcode Dov gave you in place of `PASSCODE`. Each downloads a file. Don't open the dashboard: the links don't touch the live panel.
+   - `https://panel-backchannel.onrender.com/api/mod/export.csv?key=PASSCODE`
+   - `https://panel-backchannel.onrender.com/api/mod/reactions.csv?key=PASSCODE`
+5. Move both files (`panel-2026-12-16.csv` and `panel-2026-12-16-reactions.csv`) into `private-data/`.
+6. In `job-arguments/`: `node --env-file=../.env find-arguments.mjs ../private-data/panel-2026-12-16.csv --debate debate_1 --speed 0 --out ../private-data/debate-1`
+7. Send `CleanedMessages-debate1.csv` and `Reactions-debate1.csv` from `private-data/debate-1/` to the map builders by email, never through GitHub.

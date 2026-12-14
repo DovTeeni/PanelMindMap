@@ -32,7 +32,7 @@ A collective mind map of an expert panel's debate: the arguments made, and how t
 
 ## Rules
 
-- **Only simulated data** goes in this repository (it's public), never a real export.
+- **Only simulated data** goes in this repository (it's public), never a real export. **The extractor may run on the real panel's export** (Dov, 14 Dec): on a laptop, in the git-ignored `private-data/` folder, which also holds its results. Nothing made from real data is committed or pushed: not the export, not the map files, not a run's report.
 - **Keys:** `.env` at the repository root holds Dov's keys (`ANTHROPIC_API_KEY`, and others for later). It's git-ignored: never commit it, and never print, copy or quote its values. Pass it only to the run that needs it: `node --env-file=.env …`.
 - **No names, ever:** never send a person's name to the AI or write one out ("a panelist", "the chair"; audience by row id).
 - **`main` is protected:** work on a branch and open a pull request. Merging needs one approving review, except for Dov (repository admin), who may merge without one: `gh pr merge --squash --admin` (Dov, 12 Dec).
