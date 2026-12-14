@@ -36,7 +36,7 @@ Anat runs it on her own laptop while Dov moderates. The export and everything ma
 2. Create `.env` at the repository root with one line, `ANTHROPIC_API_KEY=` followed by the key Dov gave you. Git ignores this file: never commit or share it.
 3. Rehearse on the simulated debate 1: `node --env-file=../.env find-arguments.mjs ../sample-data/debate-1/debate-1.csv --speed 0 --out ../private-data/rehearsal`. It should end with `CleanedMessages-debate1.csv` and `Reactions-debate1.csv` in `private-data/rehearsal/`.
 
-**Once Debate 2 has started** (Debate 1's Q&A is over)
+**At the end of Debate 1**, once its Q&A is closed: the header of the back screen (https://panel-backchannel.onrender.com/display) then reads "Between phases" or "Debate 2 — Panel statements". Exporting earlier cuts off the last answer.
 
 4. In a browser, open these two links, with the moderator passcode Dov gave you in place of `PASSCODE`. Each downloads a file. Don't open the dashboard: the links don't touch the live panel.
    - `https://panel-backchannel.onrender.com/api/mod/export.csv?key=PASSCODE`
