@@ -28,6 +28,7 @@ PanelMindMap builds a collective mind map of those conversations. It helps parti
 | `sample-data/` | Simulated Panel Backchannel exports (CSV): two debates and a whole run, each with audience reactions |
 | `job-arguments/` | `find-arguments`: a Node job that uses Claude to find the arguments of one debate. See its [README](job-arguments/README.md) and [SPEC](job-arguments/SPEC.md). `map-table.mjs` writes its result as the map table |
 | `map-table/` | **What the map reads:** one row per argument, question or other item, ready to cluster by issue; `issues.csv` (labels, families, colors); examples with a snapshot every 20 seconds. See its [README](map-table/README.md) |
+| `mindmap/` | **The mind map:** reads the map table and shows the arguments as they emerge, with a manager view and an audience view. See its [README](mindmap/README.md) |
 | `printMM/` | Spec and prompts for printing the mind map |
 
 ## Data

@@ -1,0 +1,59 @@
+{
+  "note": "Mind map configuration. Paths are relative to mindmap/index.html. Per debate: messages = the cleaned messages (one row per argument, already merged), reactions = every like/dislike joined on the row id. export is optional: it adds the issues proposed by the audience and how many people follow each issue. Issue colors: set the colour of each top-level issue here; sub-issues get shades of their parent automatically unless they are listed too.",
+  "defaultDebate": "debate_2",
+  "refreshSeconds": 20,
+  "issues": "../map-table/issues.csv",
+  "debateConfig": "../job-arguments/debate-config.json",
+  "debates": {
+    "debate_1": {
+      "label": "Debate 1",
+      "messages": "../map-table/examples/debate-1/map-table.csv",
+      "export": "../sample-data/debate-1/debate-1.csv",
+      "reactions": "../sample-data/debate-1/debate-1-reactions.csv"
+    },
+    "debate_2": {
+      "label": "Debate 2",
+      "messages": "../map-table/examples/debate-2/CleanedMessages-debate2.csv",
+      "reactions": "../map-table/examples/debate-2/Reactions-debate2.csv",
+      "export": "../sample-data/debate-2/debate-2.csv"
+    }
+  },
+  "issueColors": {
+    "d1_t1": "#2F6FD0",
+    "d1_t6": "#0E9AA7",
+    "d1_t11": "#8E44AD",
+    "d1_t12": "#D9731A",
+    "d1_t13": "#B8860B",
+    "d1_t14": "#3949AB",
+    "d2_t1": "#2F6FD0",
+    "d2_t6": "#0E9AA7",
+    "d2_t11": "#8E44AD",
+    "d2_t12": "#D9731A",
+    "d2_t13": "#B8860B",
+    "d2_t14": "#3949AB",
+    "d2_bit": "#8D5524",
+    "uncategorized": "#6B7280"
+  },
+  "institAction": {
+    "note": "Instit-Action has no colour of its own: it is drawn half Institutions, half Action. Its lines use the mix.",
+    "colors": [
+      "#2F6FD0",
+      "#0E9AA7"
+    ],
+    "lineColor": "#1F85BC"
+  },
+  "bubbleTint": 0.8,
+  "bubbleTintNote": "How strongly argument bubbles are filled with their main issue's colour: 0 = the full colour, 1 = white. Around 0.8 keeps the dark text readable.",
+  "defaults": {
+    "focus": false,
+    "focus_issue": "auto",
+    "layout": "tree",
+    "show_reactions": true,
+    "show_claim": false,
+    "show_secondary": true,
+    "show_audience": true,
+    "show_proposals": false,
+    "show_metrics": true,
+    "show_winner": false
+  }
+}

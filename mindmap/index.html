@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanelMindMap</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Shown when no view is chosen -->
+  <section id="chooser" hidden>
+    <h1>PanelMindMap</h1>
+    <p>A live mind map of the panel's arguments.</p>
+    <div class="choices">
+      <a class="choice" href="?view=manager"><strong>Manager view</strong><span>All the settings in a panel on the left: static or dynamic, what to show, and the replay.</span></a>
+      <a class="choice" href="?view=audience"><strong>Audience view</strong><span>Follows the manager's choices. No controls.</span></a>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <!-- Manager: every control in one panel on the left -->
+    <aside id="panel" class="panel" hidden aria-label="Map settings">
+      <div class="brand"><span class="logo" aria-hidden="true"></span><span>PanelMindMap</span><span class="role">Manager</span></div>
+
+      <section>
+        <h2>Debate</h2>
+        <select id="debate" aria-label="Debate"></select>
+      </section>
+
+      <section>
+        <h2>Map</h2>
+        <div class="seg" role="radiogroup" aria-label="Map">
+          <button data-mode="static" role="radio">Static</button>
+          <button data-mode="dynamic" role="radio">Dynamic</button>
+        </div>
+        <p class="hint" id="mode-hint"></p>
+      </section>
+
+      <section>
+        <h2>Layout</h2>
+        <div class="seg seg-stack" role="radiogroup" aria-label="Layout">
+          <button data-layout="tree" role="radio">Under issues</button>
+          <button data-layout="force" role="radio">Free (forces)</button>
+          <button data-layout="rim" role="radio">Issues around, arguments in the centre</button>
+        </div>
+        <p class="hint" id="layout-hint"></p>
+        <button id="reset-layout" class="text-btn" type="button">Reset the layout</button>
+      </section>
+
+      <section>
+        <h2>Show</h2>
+        <label class="toggle"><input type="checkbox" data-opt="show_claim"><span class="switch"></span>High detail: the claim in each bubble</label>
+        <label class="toggle"><input type="checkbox" data-opt="show_secondary"><span class="switch"></span>Lines to other issues (dashed)</label>
+        <label class="toggle"><input type="checkbox" data-opt="show_audience"><span class="switch"></span>Audience arguments</label>
+        <label class="toggle"><input type="checkbox" data-opt="show_proposals"><span class="switch"></span>Issues proposed by the audience</label>
+      </section>
+
+      <section>
+        <label class="toggle group-head"><input type="checkbox" id="analytics-all"><span class="switch"></span><span class="group-title">Map analytics</span></label>
+        <div class="subgroup">
+          <label class="toggle"><input type="checkbox" data-opt="show_reactions"><span class="switch"></span>Likes / dislikes</label>
+          <label class="toggle"><input type="checkbox" data-opt="show_winner"><span class="switch"></span>Debate winner</label>
+          <label class="toggle"><input type="checkbox" data-opt="show_metrics"><span class="switch"></span>Issue metrics</label>
+        </div>
+        <p class="hint" id="analytics-hint"></p>
+      </section>
+
+      <section>
+        <h2>Replay</h2>
+        <div class="row">
+          <button id="play" class="icon" aria-label="Play">▶</button>
+          <select id="speed" aria-label="Replay speed">
+            <option value="1">1×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option>
+          </select>
+        </div>
+        <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Replay position">
+        <div id="clock" class="clock"></div>
+      </section>
+
+      <section class="foot">
+        <div id="sync" class="sync"></div>
+        <a href="?view=audience" target="_blank" rel="noopener">Open the audience view ↗</a>
+      </section>
+    </aside>
+
+    <div class="main-col">
+      <header id="bar">
+        <div>
+          <h1 class="title" id="title">PanelMindMap</h1>
+          <div class="sub" id="sub"></div>
+        </div>
+        <div class="status-chip" id="chip"></div>
+      </header>
+
+      <main id="stage">
+        <svg id="map" role="img" aria-label="Mind map of the panel's arguments"></svg>
+        <div id="winner" class="winner" hidden></div>
+        <div id="empty" class="empty" hidden>Waiting for the first argument…</div>
+        <aside class="legend" id="legend">
+          <div><svg width="26" height="16"><rect x="1" y="1" width="24" height="14" rx="2" fill="#fff" stroke="#1C2230" stroke-width="1.5"/></svg> Panel</div>
+          <div><svg width="26" height="16"><ellipse cx="13" cy="8" rx="12" ry="7" fill="#fff" stroke="#1C2230" stroke-width="1.5"/></svg> Audience</div>
+          <div><svg width="18" height="18"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#1C2230" stroke-width="1.5"/><text x="9" y="13" text-anchor="middle" font-size="11" font-weight="800">P</text></svg> Panelist</div>
+          <div><svg width="18" height="18"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#1C2230" stroke-width="1.3" stroke-dasharray="2.2 1.6"/><circle cx="9" cy="6.6" r="2.5" fill="#1C2230"/><path d="M4.6,14.2 C4.9,10.9 13.1,10.9 13.4,14.2 Z" fill="#1C2230"/></svg> Audience member</div>
+          <div><svg width="12" height="14"><rect x="3.3" y="0" width="4.4" height="8" rx="2.2" fill="#1C2230"/><path d="M1.2,5.6 C1.2,10.4 9.8,10.4 9.8,5.6" fill="none" stroke="#1C2230" stroke-width="1.2"/><line x1="5.5" y1="10" x2="5.5" y2="12.6" stroke="#1C2230" stroke-width="1.2"/></svg> Said out loud</div>
+          <div><svg width="30" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="#1C2230" stroke-width="2"/></svg> Main issue</div>
+          <div><svg width="30" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="#1C2230" stroke-width="1.6" stroke-dasharray="5 4"/></svg> Other issues</div>
+          <div><svg width="30" height="10"><line x1="1" y1="5" x2="29" y2="5" stroke="#A3ABB8" stroke-width="1.8" stroke-dasharray="1.5 3.5" stroke-linecap="round"/></svg> Builds on</div>
+          <div id="legend-metrics" hidden><svg width="112" height="18" aria-hidden="true"><rect x="0.5" y="0.5" width="111" height="17" rx="8.5" fill="#fff" stroke="#C9CED7"/><rect x="7" y="5.5" width="10" height="7" rx="1.5" fill="none" stroke="#4B5563" stroke-width="1.2"/><text x="20" y="13" font-size="10.5" font-weight="600" fill="#374151">3</text><path d="M37,5 h10 v6.5 h-5.5 l-2.5,2.5 v-2.5 h-2 z" fill="none" stroke="#4B5563" stroke-width="1.2" stroke-linejoin="round"/><text x="50" y="13" font-size="10.5" font-weight="600" fill="#374151">12</text><text x="67" y="12.5" font-size="8.5">👍👎</text><text x="89" y="13" font-size="10.5" font-weight="600" fill="#374151">40</text></svg> Issue: arguments · messages · reactions</div>
+        </aside>
+        <div class="stage-tools">
+          <button id="zoom-in" aria-label="Zoom in">+</button>
+          <button id="zoom-out" aria-label="Zoom out">−</button>
+          <button id="fit" title="Show the whole map again">Fit</button>
+        </div>
+        <div id="tip" class="tip" hidden></div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
